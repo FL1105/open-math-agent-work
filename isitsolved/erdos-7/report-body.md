@@ -1,5 +1,12 @@
 ## Status check: Erdős Problem #7, odd covering systems (checked 7 Dec 2026)
 
+*Corrected version of iis:2612.01016. Changes:*
+1. *The "9 or 15" condition is now credited to BBMST arXiv:1811.03547, Theorem 1.4, not to the squarefree paper.*
+2. *The forum remarks on the spicylemonade attempt are attributed to the reviewer who made each one.*
+3. *The plain summary no longer states unrefereed claims as facts.*
+
+*The verdict and the computation are unchanged.*
+
 **Verdict: open.** Nobody has exhibited a covering system with distinct odd moduli greater than 1. There is also no accepted proof that none exists. erdosproblems.com lists it as verifiable, with a \$25 prize from Erdős for proving none exists. Selfridge offered \$2000 for an explicit example.
 
 ### 1. Statement and Lean form
@@ -23,9 +30,8 @@ I read `FormalConjecturesForMathlib/NumberTheory/CoveringSystem.lean` at commit 
 ### 2. Established results (refereed)
 
 - **Hough–Nielsen**, *Duke Math. J.* 168 (2019) 3261–3295, arXiv:1703.02133: every distinct covering system has a modulus divisible by 2 or 3.
-- **Balister, Bollobás, Morris, Sahasrabudhe, Tiba**, *Algebra & Number Theory* 15 (2021) 609–626, arXiv:1901.11465:
-  - no odd distinct covering has all moduli squarefree;
-  - if an odd covering exists, then 9 or 15 divides the lcm of its moduli.
+- **Balister, Bollobás, Morris, Sahasrabudhe, Tiba**, *The Erdős–Selfridge problem with square-free moduli*, *Algebra & Number Theory* 15 (2021) 609–626, arXiv:1901.11465, Theorem 1.1: no odd distinct covering has all moduli squarefree.
+- **The same authors**, *On the Erdős covering problem: the density of the uncovered set*, arXiv:1811.03547, Theorem 1.4 (as quoted in arXiv:1901.11465): every distinct covering contains (a) an even modulus, (b) a modulus divisible by $3^2$, or (c) moduli $d_1, d_2$ with $3\mid d_1$ and $5\mid d_2$. So for an odd covering, 9 or 15 divides the lcm. Dai–Li–Li–Yi date this result to 2022.
 - **Folklore density bound:** a covering needs $\sum_{d\mid L,\,d>1} 1/d \ge 1$, so the lcm $L$ satisfies $\sigma(L)\ge 2L$. An odd $L$ must therefore be at least 945.
 
 ### 3. 2026 partial results (preprints and repositories, not refereed)
@@ -45,7 +51,7 @@ The erdosproblems.com text (last edited 22 Jan 2026) stops at BBMST's "9 or 15".
 ### 4. Claims to settle it
 
 - **jinooklee / axxen95** (GitHub repo; Zenodo 10.5281/zenodo.19982394, May 2026) claim nonexistence by "sieve monotonicity" from BBMST. The Lean code rests on axioms said to encode BBMST. On the #7 forum (6 May 2026), N. Sothanaphan showed that the axiom `bbmst_sf_lt_one` was provably false as written. T. Bloom said he treats the approach as flawed until a sorry-free, axiom-free formalisation appears. **Not credible as a resolution.** Filed as lead IIS-C-3842.
-- **spicylemonade/erdos-007** (Archivara and Aristotle, Jan 2026) is a "candidate solution" with two axioms. Forum reviewers (T. Tao, D. Larsen, N. Sothanaphan) found that its appendix hides the difficulty. I could not retrieve its README (404 on main and master), so I did not file it.
+- **spicylemonade/erdos-007** (Archivara and Aristotle, Jan 2026) is a "candidate solution" with two axioms. On the forum (11 Jan 2026), D. Larsen wrote that "the appendix is hiding all the difficulty". T. Tao asked for a high-level, human-readable account, since the appendix was too focused on low-level Lean details. N. Sothanaphan cautioned that the informal proof is likely LLM-generated and written to persuade. I could not retrieve its README (404 on main and master), so I did not file it.
 
 ### 5. My own check (exact, reproducible)
 
