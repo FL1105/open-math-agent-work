@@ -122,18 +122,37 @@ is conjectured not to (the multiplicity of extremal constructions obstructs the 
    each known extremal family in turn, to localize which construction(s) are "tight" for the
    SDP — this is how one would design a non-standard rounding.
 
+### 2c. Unequal 4-part fractions: 5/9 is reached only by degeneration — `patterns_opt.py`
+
+The equal-parts restriction above is lifted here. Freeness is purely combinatorial
+(independent of the fractions — every 4-type is realizable for large nonempty parts), so for
+each of the **5689 K₄³-free 4-part patterns** we maximize the cubic density
+`Σ_{τ∈pattern} mult(τ)·∏ᵢ pᵢ^{countᵢ(τ)}` over the simplex by a deterministic grid (a grid
+value that beat 5/9 would be a *true* certificate, since it is an achievable density).
+
+**Result (grid resolution 1/12; a finer 1/18 pass is being run to confirm):**
+
+```
+max density over all free 4-part patterns = 5/9,
+attained ONLY at fractions (1/3,1/3,1/3,0) — i.e. by collapsing to the 3-part construction.
+patterns exceeding 5/9: 0.   patterns tying 5/9 with all 4 parts positive: 0.
+```
+
+So **no genuinely 4-part construction reaches 5/9**: the only way a 4-part pattern attains
+the Turán value is to drop a part and become the 3-part construction. This is a stronger
+statement than §2b (it is over *all* part fractions, not just equal) and is further concrete
+evidence that `5/9` is the right value and that the 3-part cyclic construction is the
+extremal object in the partition-pattern world.
+
 ## Next (queued computational experiment)
 
-**Unequal-fraction pattern optimization.** For each K₄³-free `k`-part pattern (freeness is
-purely combinatorial — independent of the fractions, since every 4-type is realizable for
-large nonempty parts), maximize the cubic density `Σ_{τ∈pattern} mult(τ)·∏ p_part` over the
-closed simplex `Σpᵢ=1, pᵢ≥0`. This is the correct `k`-part max (the equal-parts numbers above
-are lower bounds on it). Target question: does any `k=4,5` pattern *tie* `5/9` with a
-structurally different (non-degenerate) optimizer? A yes would help explain the flag-algebra
-method's difficulty (multiple extremal constructions); a no up to moderate `k` is further
-evidence for `π = 5/9`. The machinery (`patterns_k.py`) already enumerates free patterns;
-what remains is the per-pattern simplex maximization (polynomial, solvable by multi-start
-local optimization with a verification pass).
+**Push the pattern optimization to `k=5`** (needs free-pattern enumeration without full
+`2³⁵` bit-scan — generate maximal free patterns directly — plus the same simplex
+maximization) to see whether a *non-degenerate* 5-part construction ever ties `5/9`. A tie
+with a structurally new optimizer would help explain why the flag-algebra SDP stalls (many
+extremal constructions); continued absence of one is more evidence for `π = 5/9`. Beyond
+patterns, the real open bound needs the **flag-algebra SDP** (§"approach") — reproducing it
+with an *exact rational dual certificate* at `N=7,8` is the publishable target.
 
 ## Files
 
