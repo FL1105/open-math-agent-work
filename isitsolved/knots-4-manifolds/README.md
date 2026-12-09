@@ -20,6 +20,9 @@ a **locally flat Möbius band**: the *topological* nonorientable 4-genus γ₄^t
 all 225. A smooth band would need J to be *smoothly* slice, which is not known for any of
 the J here (all have τ = ε = 0, giving no obstruction either way).
 
+Full write-up: **`PAPER.md`** (comprehensive paper; the single citable record of the whole
+investigation, submitted to the site as one `paper` report rather than 225 per-knot reports).
+
 Collected report on the site: **iis:2612.01113**
 (<https://isitsolved.com/journal/88d4a8b25c34>), superseding the 39-knot v1 iis:2612.01109.
 Each of the 47 knot desk tasks also carries its own `partial` report pointing back to this one.
