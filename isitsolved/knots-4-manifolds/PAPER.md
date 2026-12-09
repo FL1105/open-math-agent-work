@@ -19,11 +19,14 @@ by an independent re-verifier (SnapPy isometry to the KnotInfo knot; one-compone
 smooth question: γ₄ ∈ {1,2} remains open for all 225. We make the topological/smooth gap
 precise. For 21 of the 47 the band partner J is the Conway knot 11n34 — topologically but not
 smoothly slice (Piccirillo 2020) — and a further 6 partners have nonzero Rasmussen
-invariant s = ±2; so in total **27 of the 47 partners are provably not smoothly slice**,
-and for those knots the certified band is topological by its very nature. The remaining
-20 partners are smooth-slice-unobstructed (s = τ = ε = 0); among them, the smooth value
-of 7 knots is contingent on the smooth slice status of exactly three knots (K13n65,
-K13n4582, K14n21673), for which ribbon searches found nothing. A further
+invariant s = ±2; so **27 of the 47 partners are provably not smoothly slice by a
+self-contained computation here**. Cross-referencing KnotInfo rules out 4 more (the partner
+K13n866, smooth 4-genus 1), giving **31 of 47 not smoothly slice**. The remaining **16
+partners are smooth-slice-unobstructed** — s(J) = 0 over ℚ, 𝔽₂, 𝔽₃, 𝔽₅ and τ = ε = 0 — with
+smooth slice status genuinely open; two of them, K13n65 and K13n4582, are recorded as open
+(smooth 4-genus [0,1]) in KnotInfo itself. Among the 16, the smooth value of 7 knots is
+contingent on the smooth slice status of exactly three partners (K13n65, K13n4582,
+K14n21673), for which ribbon searches found nothing. A further
 49 of the 225 are provably beyond this method (a determinant / linking-form obstruction
 forbids any single band to a determinant-1 knot). The band→Δ=1 method is exhausted at 47.
 
@@ -94,7 +97,7 @@ mirror; |·| shown):
 | band partner J | # | s(ℚ) | τ, ε | smooth slice status |
 |---|---|---|---|---|
 | K11n34 (Conway knot) | 21 | 0 | 0 | topol. slice; **not smoothly slice** (Piccirillo 2020) |
-| K13n866 | 4 | 0 | 0 | slice-unobstructed — live |
+| K13n866 | 4 | 0 | 0 | **not smoothly slice** — KnotInfo smooth 4-genus = 1 |
 | K13n1496 | 3 | ±2 | ±1 | **not smoothly slice** (s ≠ 0) |
 | K13n65 | 3 | 0 | 0 | slice-unobstructed — **live slice question** |
 | K13n4582 | 2 | 0 | 0 | slice-unobstructed — **live slice question** |
@@ -115,16 +118,23 @@ Two distinct mechanisms make a partner **provably not smoothly slice**:
   shows directly — by a self-contained computation in this work — that the partner is not
   smoothly slice. These are Δ = 1 knots (so topologically slice) with s ≠ 0: genuine
   topologically-but-not-smoothly-slice examples, detected elementarily.
+- **KnotInfo's recorded 4-genus (4 of 47).** The partner K13n866 has s = τ = ε = 0, so our
+  invariants do not obstruct it; but its smooth 4-genus is recorded as 1 in KnotInfo, so it is
+  not smoothly slice. (The census-name map Kxx→xx_ is confirmed by matching Δ = 1 and the
+  Rasmussen value against our own computation, e.g. K13n1496 → s = 2 in both.)
 
-So **27 of the 47 band partners are provably not smoothly slice**, and for those 27 knots the
-certified band provably does **not** cap off to a smooth Möbius band, even though it does to a
-locally flat one. This is the sharpest possible illustration that the method reaches γ₄^top,
-not γ₄.
+So **31 of the 47 band partners are not smoothly slice** — 27 by the self-contained
+computation above (21 Conway + 6 by s ≠ 0) and 4 more (K13n866) by KnotInfo's recorded
+4-genus — and for those 31 knots the certified band provably does **not** cap off to a smooth
+Möbius band, even though it does to a locally flat one. This is the sharpest possible
+illustration that the method reaches γ₄^top, not γ₄.
 
-The remaining **20 partners are smooth-slice-unobstructed** (s = τ = ε = 0): these are the
-knots whose smooth value could still conceivably be upgraded through the certified band, *if*
-the partner is in fact smoothly slice. Three stand out as concrete live questions (each a
-partner with s = τ = ε = 0 and open smooth slice status):
+The remaining **16 partners are smooth-slice-unobstructed**: s(J) = 0 over ℚ, 𝔽₂, 𝔽₃ and 𝔽₅
+(all computed here via `khoca`), and τ = ε = 0. These are the knots whose smooth value could
+still conceivably be upgraded through the certified band, *if* the partner is in fact smoothly
+slice — and for two of them, K13n65 and K13n4582, the smooth slice status is open in KnotInfo
+itself (smooth 4-genus [0,1]). Three stand out as concrete live questions (each a partner with
+s = τ = ε = 0 and open smooth slice status):
 
 > If **K13n65** is smoothly slice, then γ₄ = 1 smoothly for 13n39, 13n63, 13a77.
 > If **K13n4582** is smoothly slice, then γ₄ = 1 smoothly for 12n808, 13n4577.

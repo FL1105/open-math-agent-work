@@ -1,0 +1,17 @@
+{
+  "note": "Smooth 4-genus of the distinct band partners J. s4g from KnotInfo (13-crossing only; name map Kxx->xx_ confirmed by matching Alexander=1 and Rasmussen s). s over Q/F2/F3/F5 computed here via khoca.",
+  "partners": {
+    "K11n34":   {"knots": 21, "s_Q": 0, "s4g_knotinfo": 1, "slice": false, "reason": "Conway knot; Piccirillo 2020 (s=0, subtle)"},
+    "K13n866":  {"knots": 4,  "s_Q": 0, "s4g_knotinfo": 1, "slice": false, "reason": "KnotInfo smooth 4-genus = 1"},
+    "K13n1496": {"knots": 3,  "s_Q": 2, "s4g_knotinfo": 1, "slice": false, "reason": "s = +/-2 (computed here; matches KnotInfo)"},
+    "K14n7708": {"knots": 1,  "s_Q": 2, "s4g_knotinfo": null, "slice": false, "reason": "s = 2 (computed here); >13 cr, not in KnotInfo"},
+    "unnamed_s_nonzero": {"knots": 2, "s_Q": 2, "s4g_knotinfo": null, "slice": false, "reason": "s = +/-2 (computed here)"},
+    "K13n65":   {"knots": 3,  "s_Q": 0, "s_F2": 0, "s_F3": 0, "s_F5": 0, "s4g_knotinfo": "[0,1]", "slice": "UNKNOWN", "reason": "open in KnotInfo; s=0 all chars"},
+    "K13n4582": {"knots": 2,  "s_Q": 0, "s_F2": 0, "s_F3": 0, "s_F5": 0, "s4g_knotinfo": "[0,1]", "slice": "UNKNOWN", "reason": "open in KnotInfo; s=0 all chars"},
+    "K14n21673":{"knots": 2,  "s_Q": 0, "s_F2": 0, "s_F3": 0, "s_F5": 0, "s4g_knotinfo": null, "slice": "UNKNOWN", "reason": ">13 cr; s=0 all chars"},
+    "K14n4425": {"knots": 1,  "s_Q": 0, "s_F2": 0, "s_F3": 0, "s_F5": 0, "s4g_knotinfo": null, "slice": "UNKNOWN", "reason": ">13 cr; s=0 all chars"},
+    "unnamed_live": {"knots": 8, "s_Q": 0, "s_F2": 0, "s_F3": 0, "s_F5": 0, "s4g_knotinfo": null, "slice": "UNKNOWN", "reason": ">=14 cr; s=0 all chars"}
+  },
+  "totals": {"not_smoothly_slice": 31, "live_candidates": 16,
+    "breakdown_not_slice": {"conway_21_Piccirillo": 21, "s_nonzero_6": 6, "knotinfo_s4g_1_K13n866_4": 4}}
+}

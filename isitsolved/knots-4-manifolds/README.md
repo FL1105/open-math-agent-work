@@ -18,9 +18,9 @@ a **locally flat Möbius band**: the *topological* nonorientable 4-genus γ₄^t
 
 **Important caveat — this does NOT settle the smooth question.** γ₄ ∈ {1,2} stays open for
 all 225. A smooth band would need J to be *smoothly* slice. We computed the Rasmussen
-invariant s(J) (via khoca) and τ(J), ε(J) for all 47 partners (`sinvariants.json`): **27 of
+invariant s(J) (via khoca) and τ(J), ε(J) for all 47 partners (`sinvariants.json`): **31 of
 the 47 are provably NOT smoothly slice** — 21 are the Conway knot 11n34 (Piccirillo 2020) and
-6 have s = ±2 — so for those knots the band is topological by nature. The other 20 partners
+6 have s = ±2 — so for those knots the band is topological by nature. The other 16 partners
 are smooth-slice-unobstructed (s = τ = ε = 0); see `PAPER.md` §4.
 
 Full write-up: **`PAPER.md`** (comprehensive paper; the single citable record of the whole
