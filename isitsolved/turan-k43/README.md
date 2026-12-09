@@ -130,7 +130,7 @@ each of the **5689 K₄³-free 4-part patterns** we maximize the cubic density
 `Σ_{τ∈pattern} mult(τ)·∏ᵢ pᵢ^{countᵢ(τ)}` over the simplex by a deterministic grid (a grid
 value that beat 5/9 would be a *true* certificate, since it is an achievable density).
 
-**Result (grid resolution 1/12; a finer 1/18 pass is being run to confirm):**
+**Result (grid resolutions 1/12 and 1/18 agree exactly):**
 
 ```
 max density over all free 4-part patterns = 5/9,
