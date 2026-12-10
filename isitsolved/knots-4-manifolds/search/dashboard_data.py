@@ -27,20 +27,36 @@ def main():
         by_te[f"({c.get('tau')},{c.get('eps')})"] += 1
         if e.get("gamma4_smooth") == 1: smooth += 1
 
-    # escalation progress
+    # escalation progress + detailed live-queue view
     level = open(os.path.join(KN, "te_level")).read().strip() if os.path.exists(os.path.join(KN, "te_level")) else "?"
-    processed = 0; hits = 0
     teo = os.path.join(KN, "te_out.jsonl")
+    ot = os.path.join(KN, "open_now.txt")
+    open_list = [l.strip() for l in open(ot)] if os.path.exists(ot) else []
+    open_list = [t for t in open_list if t]
+    open_remaining = len(open_list)
+    done = set(); recent = []
     if os.path.exists(teo):
         for l in open(teo):
             try:
-                j = json.loads(l); processed += 1
-                if j.get("found"): hits += 1
+                j = json.loads(l); done.add(j["task"])
+                recent.append({"k": j["task"].replace("knot-", ""), "f": bool(j.get("found")), "s": j.get("sec")})
             except Exception: pass
-    open_remaining = 0
-    ot = os.path.join(KN, "open_now.txt")
-    if os.path.exists(ot):
-        open_remaining = sum(1 for l in open(ot) if l.strip())
+    processed = len(done); hits = sum(1 for r in recent if r["f"])
+    recent = recent[-26:][::-1]  # newest first
+    def tw(t): return os.path.exists(os.path.join(KN, f"twtopo_{t}.json"))
+    pending = [t for t in open_list if t not in done and not tw(t)]
+    in_flight = []
+    for w in range(4):
+        for i, t in enumerate(open_list):
+            if i % 4 == w and t not in done and not tw(t):
+                in_flight.append(t.replace("knot-", "")); break
+    pass_view = {
+        "level": level, "total_open": len(open_list), "processed": processed, "found": hits,
+        "in_flight": in_flight,
+        "recent": recent,
+        "pending_count": len(pending),
+        "pending_sample": [t.replace("knot-", "") for t in pending[:48]],
+    }
 
     # ladder activity (last few log lines; records hard-coded to match the worker)
     ladder_records = {"R(5,5)": 42, "R(4,6)": 35, "R(3,10)": 39, "R(3,11)": 46}
@@ -75,6 +91,7 @@ def main():
         "by_prefix": dict(by_prefix),
         "by_tau_eps": dict(by_te),
         "escalation": {"level": level, "processed": processed, "hits_this_pass": hits},
+        "pass": pass_view,
         "ladder": {"records": ladder_records, "recent": ladder_tail, "hit": ladder_hit},
         "recent_commits": commits,
         "history": hist,
