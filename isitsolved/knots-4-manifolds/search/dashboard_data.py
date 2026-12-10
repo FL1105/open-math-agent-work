@@ -58,27 +58,56 @@ def main():
         "pending_sample": [t.replace("knot-", "") for t in pending[:48]],
     }
 
-    # group breakdown (certified / obstructed-open / non-obstructed-open) + band-slice lane
+    # group breakdown (certified / obstructed-open / non-obstructed-open) + band-slice lane + library grid
     groups = {}
     bandslice = {}
+    library = []
+    library_counts = {}
     try:
         lf = json.load(open(os.path.join(KN, "lf_225.json")))
         allk = list(json.load(open(os.path.join(KN, "h1_225.json"))).keys())
         cset = set(e["task"] for e in certs)
-        obs_open = [t for t in allk if t not in cset and lf.get(t, [0, 0, 0, True])[3] is False]
-        nonobs_open = [t for t in allk if t not in cset and lf.get(t, [0, 0, 0, True])[3] is True]
+        sset = set(e["task"] for e in certs if e.get("gamma4_smooth") == 1)
+        obstructed_set = set(t for t in allk if lf.get(t, [0, 0, 0, True])[3] is False)
+        obs_open = [t for t in allk if t not in cset and t in obstructed_set]
+        nonobs_open = [t for t in allk if t not in cset and t not in obstructed_set]
         groups = {"certified": n, "obstructed_open": len(obs_open), "nonobstructed_open": len(nonobs_open)}
+
+        # --- band-slice lane: live per-knot view over the obstructed set (second angle) ---
         bso = os.path.join(KN, "bs_out.jsonl")
-        bproc = 0; bhit = 0
+        bs_done = set(); bs_recent = []
         if os.path.exists(bso):
             for l in open(bso):
                 try:
-                    j = json.loads(l); bproc += 1
-                    if j.get("found"): bhit += 1
+                    j = json.loads(l); t = j["task"]; bs_done.add(t)
+                    bs_recent.append({"k": t.replace("knot-", ""), "f": bool(j.get("found")), "s": j.get("sec")})
                 except Exception: pass
         import glob as _g
-        bandslice = {"targets": len(obs_open) + bhit, "processed": bproc, "hits": len(_g.glob(os.path.join(KN, "smoothcert_*.json"))),
-                     "queue_sample": [t.replace("knot-", "") for t in obs_open[:40]]}
+        bs_hits = len(_g.glob(os.path.join(KN, "smoothcert_*.json")))
+        bs_pending = [t for t in obs_open if t not in bs_done]
+        bs_inflight = bs_pending[0].replace("knot-", "") if bs_pending else None
+        bandslice = {
+            "targets": len(obstructed_set), "processed": len(bs_done), "hits": bs_hits,
+            "in_flight": bs_inflight,
+            "recent": bs_recent[-26:][::-1],
+            "pending_count": len(bs_pending),
+            "pending_sample": [t.replace("knot-", "") for t in bs_pending[:48]],
+            "queue_sample": [t.replace("knot-", "") for t in obs_open[:40]],
+        }
+
+        # --- library grid: every one of the 225, one short status code each ---
+        inflight_tasks = set("knot-" + x for x in in_flight)
+        if bs_inflight: inflight_tasks.add("knot-" + bs_inflight)
+        checked_tasks = done | bs_done  # processed at the current depth, no cert (yet)
+        for t in allk:
+            if t in sset: s = "s"            # smooth upgrade (strongest)
+            elif t in cset: s = "c"          # certified: topological Mobius band
+            elif t in inflight_tasks: s = "f"  # being searched right now
+            elif t in checked_tasks: s = "k"   # checked at current depth, no cert yet
+            elif t in obstructed_set: s = "o"  # one of the 49, second-angle target
+            else: s = "p"                      # open, not yet reached at this depth
+            library.append([t.replace("knot-", ""), s])
+        library_counts = dict(collections.Counter(c for _, c in library))
     except Exception:
         pass
 
@@ -118,6 +147,8 @@ def main():
         "pass": pass_view,
         "groups": groups,
         "bandslice": bandslice,
+        "library": library,
+        "library_counts": library_counts,
         "ladder": {"records": ladder_records, "recent": ladder_tail, "hit": ladder_hit},
         "recent_commits": commits,
         "history": hist,

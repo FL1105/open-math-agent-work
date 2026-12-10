@@ -76,6 +76,21 @@
   .queue{display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow:auto;margin-top:4px}
   .q{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted);background:#0d1422;border:1px solid var(--line);border-radius:6px;padding:3px 7px}
   .q.next{color:var(--accent);border-color:var(--accent)}
+  /* library grid */
+  .libgroup{margin:0 0 15px}
+  .libgroup h3{font-size:11.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.6px;margin:0 0 7px;font-weight:650}
+  .sqwrap{display:flex;flex-wrap:wrap;gap:3px}
+  .sq{width:15px;height:15px;border-radius:3px;background:#273349;transition:transform .07s}
+  .sq:hover{transform:scale(1.6);outline:1px solid #ffffff66;z-index:2;position:relative}
+  .sq.s{background:var(--good);box-shadow:0 0 5px rgba(81,216,138,.75)}
+  .sq.c{background:#2f7d53}
+  .sq.f{background:var(--warn);animation:p 1.3s infinite}
+  .sq.k{background:#3d63b8}
+  .sq.o{background:var(--violet)}
+  .sq.p{background:#273349}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
+  .legend .li{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+  .legend .sw{width:13px;height:13px;border-radius:3px;display:inline-block;flex:none}
 </style>
 </head>
 <body>
@@ -89,6 +104,8 @@
   <div class="tabs">
     <button class="tab on" data-tab="overview">Overview</button>
     <button class="tab" data-tab="search">Live search queue</button>
+    <button class="tab" data-tab="the49">The 49 · second angle</button>
+    <button class="tab" data-tab="library">Library</button>
   </div>
 
   <div id="tab-overview">
@@ -172,17 +189,50 @@
       </div>
     </div>
 
-    <div class="card" style="margin-top:16px">
-      <h2>Second angle · the 49 provably out of reach</h2>
-      <div class="muted" style="margin-bottom:10px">49 knots have a linking-form obstruction: <b>no</b> band to a determinant-1 knot exists, so the method above can never reach them. A separate worker attacks these differently — a band to a <b>ribbon</b> (smoothly slice) partner of square determinant, which would settle γ₄ = 1 <b>smoothly</b> (stronger than topological).</div>
-      <div class="chips">
-        <div class="chip"><b id="b_tgt">49</b><span>obstructed targets</span></div>
-        <div class="chip"><b id="b_proc">–</b><span>processed</span></div>
-        <div class="chip"><b id="b_hit">0</b><span>smooth hits</span></div>
-      </div>
-      <div class="note" id="b_note">Honest odds: ribbon partners are rare (earlier ribbon searches found none), so this is exploratory — but a single hit is a genuine smooth resolution. Runs continuously at low priority.</div>
-    </div>
   </div><!-- /tab-search -->
+
+  <div id="tab-the49" hidden>
+    <div class="card" style="margin-bottom:16px">
+      <h2>The 49 provably out of reach · second angle</h2>
+      <div class="muted" style="margin-bottom:10px">These 49 knots carry a <b>linking-form obstruction</b>: we proved <b>no</b> band to a determinant-1 knot can exist, so the main method (Live search queue) can <i>never</i> reach them. A separate worker attacks them from a different direction — searching for a band to a <b>ribbon</b> (smoothly slice) partner of square determinant. A single hit would settle γ₄ = 1 <b>smoothly</b> — strictly stronger than the topological certificates, and a genuine new result.</div>
+      <div class="bar"><i id="t_bar" style="width:0%"></i></div>
+      <div class="muted" id="t_prog">—</div>
+      <div class="chips">
+        <div class="chip"><b id="t_tgt">49</b><span>obstructed targets</span></div>
+        <div class="chip"><b id="t_proc">–</b><span>checked so far</span></div>
+        <div class="chip"><b id="t_hit">0</b><span>smooth hits</span></div>
+      </div>
+      <div class="note" id="t_note">Honest odds: ribbon partners are rare (earlier ribbon searches found none), so this is exploratory — but it runs continuously at low priority and costs us nothing to keep trying.</div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h2>Examining right now</h2>
+      <div class="flight" id="t_flight"></div>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h2>Recently checked</h2>
+        <div class="reclist" id="t_recent"></div>
+      </div>
+      <div class="card">
+        <h2>Still queued · <span id="t_pendn">–</span> knots</h2>
+        <div class="queue" id="t_queue"></div>
+        <div class="note" id="t_qnote"></div>
+      </div>
+    </div>
+  </div><!-- /tab-the49 -->
+
+  <div id="tab-library" hidden>
+    <div class="card" style="margin-bottom:16px">
+      <h2>The library · all 225 of Lee's knots</h2>
+      <div class="muted">Every knot Lee left open (smooth γ₄ ∈ {1,2} undetermined), one square each, grouped by crossing family. Hover a square for its name and status. This is the whole board at a glance — our shared log.</div>
+      <div class="legend" id="lib_legend"></div>
+    </div>
+    <div class="card">
+      <div id="lib_grid"><div class="muted">loading…</div></div>
+    </div>
+  </div><!-- /tab-library -->
 
   <div class="foot">
     <span>Source: <a id="repolink" href="#" target="_blank" rel="noopener">github.com/FL1105/open-math-agent-work</a></span>
@@ -195,7 +245,7 @@
 const RAW="https://raw.githubusercontent.com/FL1105/open-math-agent-work/claude/isitsolved-skill-1796856188/isitsolved/knots-4-manifolds/dashboard_data.json";
 const SESSION_START=47; // certified count when this session began
 const FALLBACK={
- "generated_at": 1796935646,
+ "generated_at": 1796938222,
  "certified": 72,
  "target": 225,
  "open_remaining": 104,
@@ -214,21 +264,51 @@ const FALLBACK={
  },
  "escalation": {
   "level": "6000 7",
-  "processed": 18,
+  "processed": 24,
   "hits_this_pass": 4
  },
  "pass": {
   "level": "6000 7",
   "total_open": 104,
-  "processed": 18,
+  "processed": 24,
   "found": 4,
   "in_flight": [
-   "13a274",
-   "13a281",
-   "13a27",
-   "13a127"
+   "13a488",
+   "13a1351",
+   "13a1668",
+   "13a1835"
   ],
   "recent": [
+   {
+    "k": "13a430",
+    "f": false,
+    "s": 1608
+   },
+   {
+    "k": "13a313",
+    "f": false,
+    "s": 1603
+   },
+   {
+    "k": "13a281",
+    "f": false,
+    "s": 1655
+   },
+   {
+    "k": "13a127",
+    "f": false,
+    "s": 1594
+   },
+   {
+    "k": "13a274",
+    "f": false,
+    "s": 1631
+   },
+   {
+    "k": "13a27",
+    "f": false,
+    "s": 1630
+   },
    {
     "k": "12n764",
     "f": false,
@@ -320,14 +400,8 @@ const FALLBACK={
     "s": 148
    }
   ],
-  "pending_count": 94,
+  "pending_count": 88,
   "pending_sample": [
-   "13a27",
-   "13a127",
-   "13a274",
-   "13a281",
-   "13a313",
-   "13a430",
    "13a488",
    "13a1351",
    "13a1668",
@@ -369,7 +443,13 @@ const FALLBACK={
    "13n1870",
    "13n1909",
    "13n2083",
-   "13n2658"
+   "13n2658",
+   "13n2829",
+   "13n2855",
+   "13n3080",
+   "13n3117",
+   "13n3307",
+   "13n3367"
   ]
  },
  "groups": {
@@ -379,8 +459,79 @@ const FALLBACK={
  },
  "bandslice": {
   "targets": 49,
-  "processed": 2,
+  "processed": 4,
   "hits": 0,
+  "in_flight": "12n615",
+  "recent": [
+   {
+    "k": "12n219",
+    "f": false,
+    "s": 1244
+   },
+   {
+    "k": "12a976",
+    "f": false,
+    "s": 1128
+   },
+   {
+    "k": "12a571",
+    "f": false,
+    "s": 1174
+   },
+   {
+    "k": "12a116",
+    "f": false,
+    "s": 1206
+   }
+  ],
+  "pending_count": 45,
+  "pending_sample": [
+   "12n615",
+   "12n811",
+   "13a57",
+   "13a903",
+   "13a919",
+   "13a2469",
+   "13a3050",
+   "13a3051",
+   "13a3107",
+   "13a3517",
+   "13a4154",
+   "13a4183",
+   "13n1242",
+   "13n1258",
+   "13n1263",
+   "13n1908",
+   "13n2413",
+   "13n2743",
+   "13n3045",
+   "13n3299",
+   "13n3352",
+   "13n3357",
+   "13n3358",
+   "13n3399",
+   "13n3496",
+   "13n3505",
+   "13n3548",
+   "13n3664",
+   "13n3944",
+   "13n4385",
+   "13n4387",
+   "13n4454",
+   "13n4467",
+   "13n4478",
+   "13n4553",
+   "13n4600",
+   "13n4663",
+   "13n4688",
+   "13n4733",
+   "13n4773",
+   "13n4818",
+   "13n4828",
+   "13n4888",
+   "13n4935",
+   "13n5047"
+  ],
   "queue_sample": [
    "12a116",
    "12a571",
@@ -424,6 +575,915 @@ const FALLBACK={
    "13n4600"
   ]
  },
+ "library": [
+  [
+   "11n36",
+   "c"
+  ],
+  [
+   "11n40",
+   "c"
+  ],
+  [
+   "11n159",
+   "c"
+  ],
+  [
+   "11n166",
+   "k"
+  ],
+  [
+   "11n177",
+   "k"
+  ],
+  [
+   "11n178",
+   "k"
+  ],
+  [
+   "12a116",
+   "k"
+  ],
+  [
+   "12a571",
+   "k"
+  ],
+  [
+   "12a884",
+   "k"
+  ],
+  [
+   "12a933",
+   "k"
+  ],
+  [
+   "12a948",
+   "k"
+  ],
+  [
+   "12a976",
+   "k"
+  ],
+  [
+   "12a1263",
+   "c"
+  ],
+  [
+   "12n86",
+   "c"
+  ],
+  [
+   "12n208",
+   "k"
+  ],
+  [
+   "12n219",
+   "k"
+  ],
+  [
+   "12n231",
+   "c"
+  ],
+  [
+   "12n255",
+   "k"
+  ],
+  [
+   "12n371",
+   "c"
+  ],
+  [
+   "12n615",
+   "f"
+  ],
+  [
+   "12n618",
+   "c"
+  ],
+  [
+   "12n730",
+   "c"
+  ],
+  [
+   "12n764",
+   "k"
+  ],
+  [
+   "12n775",
+   "k"
+  ],
+  [
+   "12n808",
+   "c"
+  ],
+  [
+   "12n811",
+   "o"
+  ],
+  [
+   "13a27",
+   "k"
+  ],
+  [
+   "13a57",
+   "o"
+  ],
+  [
+   "13a77",
+   "c"
+  ],
+  [
+   "13a127",
+   "k"
+  ],
+  [
+   "13a274",
+   "k"
+  ],
+  [
+   "13a281",
+   "k"
+  ],
+  [
+   "13a313",
+   "k"
+  ],
+  [
+   "13a430",
+   "k"
+  ],
+  [
+   "13a488",
+   "f"
+  ],
+  [
+   "13a903",
+   "o"
+  ],
+  [
+   "13a919",
+   "o"
+  ],
+  [
+   "13a1351",
+   "f"
+  ],
+  [
+   "13a1668",
+   "f"
+  ],
+  [
+   "13a1835",
+   "f"
+  ],
+  [
+   "13a2028",
+   "p"
+  ],
+  [
+   "13a2469",
+   "o"
+  ],
+  [
+   "13a2562",
+   "p"
+  ],
+  [
+   "13a2575",
+   "p"
+  ],
+  [
+   "13a3050",
+   "o"
+  ],
+  [
+   "13a3051",
+   "o"
+  ],
+  [
+   "13a3055",
+   "p"
+  ],
+  [
+   "13a3056",
+   "c"
+  ],
+  [
+   "13a3088",
+   "p"
+  ],
+  [
+   "13a3107",
+   "o"
+  ],
+  [
+   "13a3147",
+   "p"
+  ],
+  [
+   "13a3168",
+   "c"
+  ],
+  [
+   "13a3191",
+   "c"
+  ],
+  [
+   "13a3365",
+   "p"
+  ],
+  [
+   "13a3375",
+   "p"
+  ],
+  [
+   "13a3396",
+   "p"
+  ],
+  [
+   "13a3510",
+   "c"
+  ],
+  [
+   "13a3517",
+   "o"
+  ],
+  [
+   "13a4000",
+   "p"
+  ],
+  [
+   "13a4010",
+   "p"
+  ],
+  [
+   "13a4031",
+   "p"
+  ],
+  [
+   "13a4147",
+   "p"
+  ],
+  [
+   "13a4154",
+   "o"
+  ],
+  [
+   "13a4183",
+   "o"
+  ],
+  [
+   "13a4523",
+   "p"
+  ],
+  [
+   "13a4693",
+   "p"
+  ],
+  [
+   "13n39",
+   "c"
+  ],
+  [
+   "13n63",
+   "c"
+  ],
+  [
+   "13n205",
+   "p"
+  ],
+  [
+   "13n256",
+   "p"
+  ],
+  [
+   "13n295",
+   "p"
+  ],
+  [
+   "13n352",
+   "c"
+  ],
+  [
+   "13n453",
+   "c"
+  ],
+  [
+   "13n456",
+   "c"
+  ],
+  [
+   "13n514",
+   "p"
+  ],
+  [
+   "13n522",
+   "c"
+  ],
+  [
+   "13n533",
+   "c"
+  ],
+  [
+   "13n541",
+   "p"
+  ],
+  [
+   "13n580",
+   "p"
+  ],
+  [
+   "13n667",
+   "p"
+  ],
+  [
+   "13n736",
+   "p"
+  ],
+  [
+   "13n764",
+   "p"
+  ],
+  [
+   "13n804",
+   "c"
+  ],
+  [
+   "13n845",
+   "c"
+  ],
+  [
+   "13n849",
+   "p"
+  ],
+  [
+   "13n864",
+   "c"
+  ],
+  [
+   "13n869",
+   "p"
+  ],
+  [
+   "13n903",
+   "p"
+  ],
+  [
+   "13n909",
+   "c"
+  ],
+  [
+   "13n938",
+   "c"
+  ],
+  [
+   "13n1069",
+   "p"
+  ],
+  [
+   "13n1094",
+   "p"
+  ],
+  [
+   "13n1213",
+   "c"
+  ],
+  [
+   "13n1242",
+   "o"
+  ],
+  [
+   "13n1244",
+   "p"
+  ],
+  [
+   "13n1255",
+   "p"
+  ],
+  [
+   "13n1258",
+   "o"
+  ],
+  [
+   "13n1263",
+   "o"
+  ],
+  [
+   "13n1350",
+   "p"
+  ],
+  [
+   "13n1389",
+   "c"
+  ],
+  [
+   "13n1529",
+   "c"
+  ],
+  [
+   "13n1686",
+   "p"
+  ],
+  [
+   "13n1720",
+   "c"
+  ],
+  [
+   "13n1736",
+   "c"
+  ],
+  [
+   "13n1781",
+   "c"
+  ],
+  [
+   "13n1782",
+   "p"
+  ],
+  [
+   "13n1822",
+   "c"
+  ],
+  [
+   "13n1870",
+   "p"
+  ],
+  [
+   "13n1908",
+   "o"
+  ],
+  [
+   "13n1909",
+   "p"
+  ],
+  [
+   "13n1949",
+   "c"
+  ],
+  [
+   "13n1965",
+   "c"
+  ],
+  [
+   "13n2083",
+   "p"
+  ],
+  [
+   "13n2184",
+   "c"
+  ],
+  [
+   "13n2186",
+   "c"
+  ],
+  [
+   "13n2237",
+   "c"
+  ],
+  [
+   "13n2413",
+   "o"
+  ],
+  [
+   "13n2425",
+   "c"
+  ],
+  [
+   "13n2575",
+   "c"
+  ],
+  [
+   "13n2658",
+   "p"
+  ],
+  [
+   "13n2743",
+   "o"
+  ],
+  [
+   "13n2829",
+   "p"
+  ],
+  [
+   "13n2855",
+   "p"
+  ],
+  [
+   "13n2979",
+   "c"
+  ],
+  [
+   "13n2980",
+   "c"
+  ],
+  [
+   "13n3045",
+   "o"
+  ],
+  [
+   "13n3080",
+   "p"
+  ],
+  [
+   "13n3117",
+   "p"
+  ],
+  [
+   "13n3299",
+   "o"
+  ],
+  [
+   "13n3307",
+   "p"
+  ],
+  [
+   "13n3352",
+   "o"
+  ],
+  [
+   "13n3357",
+   "o"
+  ],
+  [
+   "13n3358",
+   "o"
+  ],
+  [
+   "13n3367",
+   "p"
+  ],
+  [
+   "13n3382",
+   "c"
+  ],
+  [
+   "13n3399",
+   "o"
+  ],
+  [
+   "13n3445",
+   "p"
+  ],
+  [
+   "13n3449",
+   "p"
+  ],
+  [
+   "13n3455",
+   "p"
+  ],
+  [
+   "13n3479",
+   "c"
+  ],
+  [
+   "13n3496",
+   "o"
+  ],
+  [
+   "13n3505",
+   "o"
+  ],
+  [
+   "13n3534",
+   "c"
+  ],
+  [
+   "13n3548",
+   "o"
+  ],
+  [
+   "13n3628",
+   "p"
+  ],
+  [
+   "13n3662",
+   "c"
+  ],
+  [
+   "13n3663",
+   "c"
+  ],
+  [
+   "13n3664",
+   "o"
+  ],
+  [
+   "13n3704",
+   "c"
+  ],
+  [
+   "13n3804",
+   "p"
+  ],
+  [
+   "13n3840",
+   "c"
+  ],
+  [
+   "13n3848",
+   "c"
+  ],
+  [
+   "13n3864",
+   "c"
+  ],
+  [
+   "13n3893",
+   "c"
+  ],
+  [
+   "13n3898",
+   "c"
+  ],
+  [
+   "13n3941",
+   "p"
+  ],
+  [
+   "13n3944",
+   "o"
+  ],
+  [
+   "13n3951",
+   "c"
+  ],
+  [
+   "13n3958",
+   "p"
+  ],
+  [
+   "13n3981",
+   "c"
+  ],
+  [
+   "13n4000",
+   "c"
+  ],
+  [
+   "13n4035",
+   "c"
+  ],
+  [
+   "13n4062",
+   "p"
+  ],
+  [
+   "13n4091",
+   "c"
+  ],
+  [
+   "13n4093",
+   "p"
+  ],
+  [
+   "13n4104",
+   "p"
+  ],
+  [
+   "13n4117",
+   "p"
+  ],
+  [
+   "13n4134",
+   "p"
+  ],
+  [
+   "13n4148",
+   "p"
+  ],
+  [
+   "13n4177",
+   "p"
+  ],
+  [
+   "13n4192",
+   "p"
+  ],
+  [
+   "13n4205",
+   "c"
+  ],
+  [
+   "13n4238",
+   "p"
+  ],
+  [
+   "13n4260",
+   "p"
+  ],
+  [
+   "13n4283",
+   "c"
+  ],
+  [
+   "13n4290",
+   "p"
+  ],
+  [
+   "13n4323",
+   "p"
+  ],
+  [
+   "13n4349",
+   "p"
+  ],
+  [
+   "13n4358",
+   "p"
+  ],
+  [
+   "13n4371",
+   "c"
+  ],
+  [
+   "13n4385",
+   "o"
+  ],
+  [
+   "13n4387",
+   "o"
+  ],
+  [
+   "13n4389",
+   "c"
+  ],
+  [
+   "13n4391",
+   "c"
+  ],
+  [
+   "13n4450",
+   "p"
+  ],
+  [
+   "13n4452",
+   "p"
+  ],
+  [
+   "13n4454",
+   "o"
+  ],
+  [
+   "13n4467",
+   "o"
+  ],
+  [
+   "13n4468",
+   "p"
+  ],
+  [
+   "13n4478",
+   "o"
+  ],
+  [
+   "13n4495",
+   "p"
+  ],
+  [
+   "13n4553",
+   "o"
+  ],
+  [
+   "13n4554",
+   "p"
+  ],
+  [
+   "13n4572",
+   "c"
+  ],
+  [
+   "13n4577",
+   "c"
+  ],
+  [
+   "13n4600",
+   "o"
+  ],
+  [
+   "13n4663",
+   "o"
+  ],
+  [
+   "13n4688",
+   "o"
+  ],
+  [
+   "13n4708",
+   "p"
+  ],
+  [
+   "13n4726",
+   "c"
+  ],
+  [
+   "13n4733",
+   "o"
+  ],
+  [
+   "13n4750",
+   "p"
+  ],
+  [
+   "13n4756",
+   "p"
+  ],
+  [
+   "13n4773",
+   "o"
+  ],
+  [
+   "13n4775",
+   "p"
+  ],
+  [
+   "13n4778",
+   "p"
+  ],
+  [
+   "13n4799",
+   "p"
+  ],
+  [
+   "13n4818",
+   "o"
+  ],
+  [
+   "13n4828",
+   "o"
+  ],
+  [
+   "13n4848",
+   "p"
+  ],
+  [
+   "13n4852",
+   "p"
+  ],
+  [
+   "13n4860",
+   "p"
+  ],
+  [
+   "13n4886",
+   "p"
+  ],
+  [
+   "13n4888",
+   "o"
+  ],
+  [
+   "13n4889",
+   "p"
+  ],
+  [
+   "13n4904",
+   "p"
+  ],
+  [
+   "13n4916",
+   "p"
+  ],
+  [
+   "13n4926",
+   "c"
+  ],
+  [
+   "13n4935",
+   "o"
+  ],
+  [
+   "13n4999",
+   "c"
+  ],
+  [
+   "13n5025",
+   "c"
+  ],
+  [
+   "13n5037",
+   "c"
+  ],
+  [
+   "13n5040",
+   "p"
+  ],
+  [
+   "13n5047",
+   "o"
+  ],
+  [
+   "13n5079",
+   "c"
+  ]
+ ],
+ "library_counts": {
+  "c": 72,
+  "k": 20,
+  "f": 5,
+  "o": 44,
+  "p": 84
+ },
  "ladder": {
   "records": {
    "R(5,5)": 42,
@@ -432,16 +1492,36 @@ const FALLBACK={
    "R(3,11)": 46
   },
   "recent": [
-   "{\"slug\": \"ramsey-r311\", \"n\": 47, \"found\": false, \"tries\": 170654, \"sec\": 1200.0}",
-   "2026-12-10T20:03Z ramsey-r46 n=36 start",
-   "{\"slug\": \"ramsey-r46\", \"n\": 36, \"found\": false, \"tries\": 362551, \"sec\": 1200.0}",
-   "2026-12-10T20:23Z ramsey-r55 n=43 start",
    "{\"slug\": \"ramsey-r55\", \"n\": 43, \"found\": false, \"tries\": 212821, \"sec\": 1200.0}",
-   "2026-12-10T20:43Z ramsey-r310 n=40 start"
+   "2026-12-10T20:43Z ramsey-r310 n=40 start",
+   "{\"slug\": \"ramsey-r310\", \"n\": 40, \"found\": false, \"tries\": 260473, \"sec\": 1200.0}",
+   "2026-12-10T21:03Z ramsey-r311 n=47 start",
+   "{\"slug\": \"ramsey-r311\", \"n\": 47, \"found\": false, \"tries\": 173326, \"sec\": 1200.0}",
+   "2026-12-10T21:23Z ramsey-r46 n=36 start"
   ],
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "188bdc1",
+   "t": 1796937499,
+   "s": "dashboard: refresh live data"
+  },
+  {
+   "h": "bc3117c",
+   "t": 1796936572,
+   "s": "dashboard: refresh live data"
+  },
+  {
+   "h": "e7d7754",
+   "t": 1796936310,
+   "s": "dashboard: same-origin-first fetch for GitHub Pages (truly live); refresh snapshot to 72; "
+  },
+  {
+   "h": "55fc08c",
+   "t": 1796935646,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "1d01f43",
    "t": 1796934721,
@@ -471,26 +1551,6 @@ const FALLBACK={
    "h": "8553c61",
    "t": 1796932956,
    "s": "knots: second angle for the 49 obstructed knots (band to a ribbon partner)"
-  },
-  {
-   "h": "2e97722",
-   "t": 1796932796,
-   "s": "knots: auto-harvest certs; topo +[knot-12n730] (now 70 certified)"
-  },
-  {
-   "h": "c1c5b9a",
-   "t": 1796932608,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "f137ce8",
-   "t": 1796932329,
-   "s": "paper: update consolidated knots paper to 69 certs; correct exhaustion claim"
-  },
-  {
-   "h": "c4667f8",
-   "t": 1796931933,
-   "s": "dashboard: add Live search queue tab (in-flight knots, recent, pending)"
   }
  ],
  "history": [
@@ -508,6 +1568,10 @@ const FALLBACK={
   },
   {
    "t": 1796934721,
+   "n": 72
+  },
+  {
+   "t": 1796937499,
    "n": 72
   }
  ],
@@ -574,17 +1638,52 @@ function renderPass(p){
   document.getElementById("s_qnote").textContent=more>0?`…and ${more} more in line. Highlighted = currently in flight.`:"Highlighted = currently in flight.";
 }
 
-function renderBandslice(b){
+function renderThe49(b){
   if(!b)return;
-  document.getElementById("b_tgt").textContent=b.targets??49;
-  document.getElementById("b_proc").textContent=b.processed??"–";
-  const hb=document.getElementById("b_hit"); hb.textContent=b.hits??0;
-  if(b.hits>0){hb.style.color="var(--good)";document.getElementById("b_note").innerHTML='<b style="color:var(--good)">A smooth certificate was found — γ₄ = 1 smoothly for an obstructed knot!</b>';}
+  const tgt=b.targets??49, done=b.processed||0;
+  document.getElementById("t_tgt").textContent=tgt;
+  document.getElementById("t_proc").textContent=done;
+  const hb=document.getElementById("t_hit"); hb.textContent=b.hits??0;
+  document.getElementById("t_bar").style.width=(tgt?done/tgt*100:0).toFixed(1)+"%";
+  document.getElementById("t_prog").textContent=`${done} of ${tgt} obstructed knots checked this pass · ${b.hits||0} smooth hits`;
+  document.getElementById("t_flight").innerHTML=b.in_flight?
+    `<div class="fcard"><b><span class="spin"></span>${esc(b.in_flight)}</b><span>ribbon search…</span></div>`
+    :`<div class="muted">idle</div>`;
+  document.getElementById("t_recent").innerHTML=(b.recent||[]).map(r=>
+    `<div class="rec"><code>${esc(r.k)}</code>`+
+    (r.f?`<span class="tag yes">smooth ✓</span>`:`<span class="tag no">no ribbon partner</span>`)+
+    `<span class="m">${mmss(r.s)}</span></div>`).join("")||`<div class="muted">nothing checked yet this pass</div>`;
+  document.getElementById("t_pendn").textContent=b.pending_count??"–";
+  const nx=new Set(b.in_flight?[b.in_flight]:[]);
+  document.getElementById("t_queue").innerHTML=(b.pending_sample||[]).map(k=>
+    `<span class="q${nx.has(k)?' next':''}">${esc(k)}</span>`).join("");
+  const shown=(b.pending_sample||[]).length, more=(b.pending_count||0)-shown;
+  document.getElementById("t_qnote").textContent=more>0?`…and ${more} more in line. Highlighted = currently in flight.`:"Highlighted = currently in flight.";
+  if(b.hits>0){hb.style.color="var(--good)";document.getElementById("t_note").innerHTML='<b style="color:var(--good)">A smooth certificate was found — γ₄ = 1 smoothly for an obstructed knot!</b>';}
+}
+
+const LIB_LAB={s:"smooth cert",c:"certified",f:"searching now",k:"checked · open",o:"the 49 · 2nd angle",p:"not yet reached"};
+const LIB_TT={s:"smooth certificate — γ₄ = 1 smoothly",c:"certified — topological Möbius band, γ₄ᵗᵒᵖ = 1",f:"being searched right now",k:"checked at current depth, still open",o:"one of the 49 — linking-form obstructed, second-angle target",p:"not yet reached at this depth"};
+function renderLibrary(d){
+  const lib=d.library||[], cnt=d.library_counts||{}, order=["s","c","f","k","o","p"];
+  const leg=document.getElementById("lib_legend");
+  if(leg) leg.innerHTML=order.map(c=>
+    `<span class="li"><span class="sw sq ${c}"></span>${LIB_LAB[c]} · <b style="color:var(--ink)">${cnt[c]||0}</b></span>`).join("");
+  const grid=document.getElementById("lib_grid"); if(!grid) return;
+  if(!lib.length){grid.innerHTML='<div class="muted">library not in this snapshot yet — will appear on the next live update.</div>';return;}
+  const groups={};
+  for(const [k,s] of lib){const m=k.match(/^(\d+[an])/);const g=m?m[1]:"?";(groups[g]=groups[g]||[]).push([k,s]);}
+  const gkeys=Object.keys(groups).sort((a,b)=>(parseInt(a)-parseInt(b))||a.slice(-1).localeCompare(b.slice(-1)));
+  grid.innerHTML=gkeys.map(g=>{
+    const sq=groups[g].map(([k,s])=>`<span class="sq ${s}" title="${esc(k)} — ${LIB_TT[s]||s}"></span>`).join("");
+    return `<div class="libgroup"><h3>${esc(g)} · ${groups[g].length}</h3><div class="sqwrap">${sq}</div></div>`;
+  }).join("");
 }
 
 function render(d,live){
   renderPass(d.pass);
-  renderBandslice(d.bandslice);
+  renderThe49(d.bandslice);
+  renderLibrary(d);
   document.getElementById("cert").textContent=d.certified;
   document.getElementById("target").textContent=d.target;
   const pct=(d.certified/d.target*100);
@@ -632,10 +1731,10 @@ async function tick(){
   }
   render(FALLBACK,false);
 }
+const TABS=["overview","search","the49","library"];
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));
-  document.getElementById("tab-overview").hidden = b.dataset.tab!=="overview";
-  document.getElementById("tab-search").hidden = b.dataset.tab!=="search";
+  TABS.forEach(t=>{const el=document.getElementById("tab-"+t); if(el) el.hidden = b.dataset.tab!==t;});
 }));
 render(FALLBACK,false);
 tick();
