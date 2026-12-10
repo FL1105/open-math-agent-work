@@ -1,5 +1,5 @@
 {
- "generated_at": 1796940567,
+ "generated_at": 1796940879,
  "certified": 72,
  "target": 225,
  "open_remaining": 104,
@@ -1271,6 +1271,11 @@
  },
  "recent_commits": [
   {
+   "h": "787d668",
+   "t": 1796940568,
+   "s": "dashboard: refresh live data"
+  },
+  {
    "h": "b15b2a9",
    "t": 1796940257,
    "s": "dashboard: refresh live data"
@@ -1314,11 +1319,6 @@
    "h": "e7d7754",
    "t": 1796936310,
    "s": "dashboard: same-origin-first fetch for GitHub Pages (truly live); refresh snapshot to 72; "
-  },
-  {
-   "h": "55fc08c",
-   "t": 1796935646,
-   "s": "dashboard: refresh live data"
   }
  ],
  "history": [
