@@ -1,5 +1,5 @@
 {
- "generated_at": 1796944606,
+ "generated_at": 1796944914,
  "certified": 73,
  "target": 225,
  "open_remaining": 103,
@@ -18,21 +18,26 @@
  },
  "escalation": {
   "level": "6000 7",
-  "processed": 35,
+  "processed": 36,
   "hits_this_pass": 5
  },
  "pass": {
   "level": "6000 7",
   "total_open": 103,
-  "processed": 35,
+  "processed": 36,
   "found": 5,
   "in_flight": [
    "13a4000",
    "13a4010",
-   "13a3375",
+   "13a4031",
    "13a3396"
   ],
   "recent": [
+   {
+    "k": "13a3375",
+    "f": false,
+    "s": 1556
+   },
    {
     "k": "13a3147",
     "f": false,
@@ -157,16 +162,10 @@
     "k": "12n219",
     "f": false,
     "s": 1281
-   },
-   {
-    "k": "12a976",
-    "f": false,
-    "s": 1293
    }
   ],
-  "pending_count": 77,
+  "pending_count": 76,
   "pending_sample": [
-   "13a3375",
    "13a3396",
    "13a4000",
    "13a4010",
@@ -213,7 +212,8 @@
    "13n4062",
    "13n4093",
    "13n4104",
-   "13n4117"
+   "13n4117",
+   "13n4134"
   ]
  },
  "groups": {
@@ -578,7 +578,7 @@
   ],
   [
    "13a3375",
-   "f"
+   "k"
   ],
   [
    "13a3396",
@@ -602,7 +602,7 @@
   ],
   [
    "13a4031",
-   "p"
+   "f"
   ],
   [
    "13a4147",
@@ -1263,10 +1263,10 @@
  ],
  "library_counts": {
   "c": 73,
-  "k": 35,
+  "k": 36,
   "f": 5,
   "o": 39,
-  "p": 73
+  "p": 72
  },
  "ladder": {
   "records": {
@@ -1276,16 +1276,21 @@
    "R(3,11)": 46
   },
   "recent": [
-   "{\"slug\": \"ramsey-r310\", \"n\": 40, \"found\": false, \"tries\": 272972, \"sec\": 1200.0}",
-   "2026-12-10T22:19Z ramsey-r311 n=47 start",
    "{\"slug\": \"ramsey-r311\", \"n\": 47, \"found\": false, \"tries\": 171036, \"sec\": 1200.0}",
    "2026-12-10T22:39Z ramsey-r46 n=36 start",
    "{\"slug\": \"ramsey-r46\", \"n\": 36, \"found\": false, \"tries\": 367569, \"sec\": 1200.0}",
-   "2026-12-10T22:59Z ramsey-r55 n=43 start"
+   "2026-12-10T22:59Z ramsey-r55 n=43 start",
+   "{\"slug\": \"ramsey-r55\", \"n\": 43, \"found\": false, \"tries\": 210980, \"sec\": 1200.0}",
+   "2026-12-10T23:19Z ramsey-r310 n=40 start"
   ],
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "cf09676",
+   "t": 1796944606,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "1cc84bb",
    "t": 1796944295,
@@ -1329,11 +1334,6 @@
   {
    "h": "7ca384f",
    "t": 1796942118,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "c0b200d",
-   "t": 1796941810,
    "s": "dashboard: refresh live data"
   }
  ],
