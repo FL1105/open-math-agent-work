@@ -1,0 +1,95 @@
+{
+ "generated_at": 1796931005,
+ "certified": 69,
+ "target": 225,
+ "open_remaining": 156,
+ "smooth_upgrades": 0,
+ "by_prefix": {
+  "11n": 3,
+  "12n": 3,
+  "13n": 57,
+  "13a": 5,
+  "12a": 1
+ },
+ "by_tau_eps": {
+  "(0,0)": 57,
+  "(1,1)": 3,
+  "(-1,-1)": 9
+ },
+ "escalation": {
+  "level": "6000 7",
+  "processed": 9,
+  "hits_this_pass": 1
+ },
+ "ladder": {
+  "records": {
+   "R(5,5)": 42,
+   "R(4,6)": 35,
+   "R(3,10)": 39,
+   "R(3,11)": 46
+  },
+  "recent": [
+   "2026-12-10T19:23Z ramsey-r310 n=40 start"
+  ],
+  "hit": false
+ },
+ "recent_commits": [
+  {
+   "h": "c9dd672",
+   "t": 1796930668,
+   "s": "ladders: add autonomous Ramsey circulant-search worker to the loop"
+  },
+  {
+   "h": "7f0dbf8",
+   "t": 1796928199,
+   "s": "knots: auto-harvest certs; topo +[knot-11n159] (now 69 certified)"
+  },
+  {
+   "h": "a999a9f",
+   "t": 1796924897,
+   "s": "knots: auto-harvest certs; topo +[knot-13n3893 knot-13n3898] (now 68 certified)"
+  },
+  {
+   "h": "c8fcdd5",
+   "t": 1796924761,
+   "s": "knots: self-driving all-day driver (in-container harvest+commit+push)"
+  },
+  {
+   "h": "15e26ec",
+   "t": 1796919579,
+   "s": "knots: six more topological certs from escalation pass (60->66)"
+  },
+  {
+   "h": "b4e3103",
+   "t": 1796912884,
+   "s": "knots: two new topological certs from escalation pass (58->60)"
+  },
+  {
+   "h": "09ca920",
+   "t": 1796906259,
+   "s": "knots: escalated topological driver on 167 open knots"
+  },
+  {
+   "h": "224ef89",
+   "t": 1796892560,
+   "s": "knots: smooth-focus driver (all 4 cores on smooth-upgrade search)"
+  },
+  {
+   "h": "e03ea65",
+   "t": 1796892440,
+   "s": "knots: two more topological certs; escalation pass complete (56->58)"
+  },
+  {
+   "h": "22f6c82",
+   "t": 1796885737,
+   "s": "knots: one more topological cert from escalation (55->56)"
+  }
+ ],
+ "history": [
+  {
+   "t": 1796931005,
+   "n": 69
+  }
+ ],
+ "repo": "FL1105/open-math-agent-work"
+}

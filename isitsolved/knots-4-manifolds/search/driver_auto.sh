@@ -99,6 +99,17 @@ Claude-Session: https://claude.ai/code/session_01D27Bt87qjz3nEjPjBpqSww" >/dev/n
   rebuild_open >/dev/null 2>&1
 }
 
+commit_dashboard() {
+  python3 dashboard_data.py >/dev/null 2>&1
+  git -C "$REPO" add isitsolved/knots-4-manifolds/dashboard_data.json >/dev/null 2>&1
+  git -C "$REPO" diff --cached --quiet && return
+  if ! sh "$SS" "$CD/dashboard_data.json" >/dev/null 2>&1; then
+    echo "dashboard secret-scan failed; skip" >> "$K/auto_driver.log"; git -C "$REPO" reset >/dev/null 2>&1; return
+  fi
+  git -C "$REPO" commit -q -m "dashboard: refresh live data" >/dev/null 2>&1
+  push_retry
+}
+
 pass_covered() {
   python3 - <<'PY'
 import json,os
@@ -137,6 +148,7 @@ for i in $(seq 1 228); do
   relaunch_ladder
   autoverify
   if [ $((i % 6)) -eq 0 ]; then harvest_commit; fi
+  if [ $((i % 30)) -eq 0 ]; then commit_dashboard; fi
   cov=$(pass_covered)
   if [ "$cov" = "COVERED" ]; then
     autoverify; harvest_commit
@@ -144,7 +156,7 @@ for i in $(seq 1 228); do
   fi
   sleep 30
 done
-autoverify; harvest_commit
+autoverify; harvest_commit; commit_dashboard
 ncert=$(python3 -c "import json;print(len(json.load(open('$CD/certificates.json'))))" 2>/dev/null)
 lhit=$([ -e "$K/LADDER_HIT.json" ] && echo YES || echo no)
 echo "auto window done: certified=$ncert level=$(cat "$LVL") processed=$(wc -l < "$OUT") cov=$(pass_covered) done_marker=$([ -e "$K/auto_DONE" ] && echo yes || echo no) ladder_hit=$lhit"
