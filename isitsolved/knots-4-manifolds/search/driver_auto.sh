@@ -13,25 +13,43 @@ SS="$REPO/skills/isitsolved-research-agent/scripts/secret_scan.sh"
 BR=claude/isitsolved-skill-1796856188
 VC="$K/verified_certs.jsonl"; touch "$VC"; mkdir -p vdone
 TL="$K/open_now.txt"; OUT="$K/te_out.jsonl"; touch "$OUT"
+BSO="$K/bs_out.jsonl"; TLBS="$K/obstructed49.txt"; touch "$BSO"
 LVL="$K/te_level"; [ -s "$LVL" ] || echo "2500 6" > "$LVL"
 ND=$(cut -d' ' -f1 "$LVL"); KM=$(cut -d' ' -f2 "$LVL")
 
 rebuild_open() {
+  # open_now.txt = NON-obstructed knots still open (the det=1 band method's reachable frontier).
+  # The 49 linking-form-obstructed knots are excluded here -- they provably have no det=1 band,
+  # so the escalation must not waste cores on them; they are attacked by band_slice.py instead.
   python3 - "$@" <<'PY'
 import json
-allk=list(json.load(open('/tmp/claude-0/s/996859327849/scratchpad/knots/h1_225.json')).keys())
+B='/tmp/claude-0/s/996859327849/scratchpad/knots/'
+allk=list(json.load(open(B+'h1_225.json')).keys())
+lf=json.load(open(B+'lf_225.json'))
 done=set(e['task'] for e in json.load(open('/home/user/open-math-agent-work/isitsolved/knots-4-manifolds/certificates.json')))
-openl=[t for t in allk if t not in done]
-open('/tmp/claude-0/s/996859327849/scratchpad/knots/open_now.txt','w').write('\n'.join(openl)+'\n')
+openl=[t for t in allk if t not in done and lf.get(t,[0,0,0,True])[3] is True]
+open(B+'open_now.txt','w').write('\n'.join(openl)+'\n')
+# obstructed-and-still-open -> band_slice target list
+obs=[t for t in allk if t not in done and lf.get(t,[0,0,0,True])[3] is False]
+open(B+'obstructed49.txt','w').write('\n'.join(obs)+'\n')
 print(len(openl))
 PY
 }
 
 relaunch_te() {
-  for w in 0 1 2 3; do
-    pgrep -f "topo_escalate.py $TL $ND $KM $OUT $w 4" >/dev/null 2>&1 || \
-      (setsid nohup nice -n 10 python3 topo_escalate.py "$TL" "$ND" "$KM" "$OUT" $w 4 >> "te_$w.log" 2>&1 &)
+  # 3 cores on the non-obstructed frontier (det=1 band search).
+  for w in 0 1 2; do
+    pgrep -f "topo_escalate.py $TL $ND $KM $OUT $w 3" >/dev/null 2>&1 || \
+      (setsid nohup nice -n 10 python3 topo_escalate.py "$TL" "$ND" "$KM" "$OUT" $w 3 >> "te_$w.log" 2>&1 &)
   done
+}
+
+relaunch_bs() {
+  # 1 core on the 49 obstructed knots: non-orientable band to a det=square RIBBON (smoothly
+  # slice) partner => smooth gamma_4 = 1. The only angle left for this group.
+  [ -s "$TLBS" ] || return
+  pgrep -f band_slice.py >/dev/null 2>&1 || \
+    (setsid nohup nice -n 10 python3 band_slice.py "$TLBS" "$BSO" 0 1 300 6 >> bs_0.log 2>&1 &)
 }
 
 relaunch_ladder() {
@@ -70,11 +88,16 @@ except Exception: pass" 2>/dev/null)
   sm=$(python3 apply_smooth.py 2>/dev/null); upg=$(printf '%s' "$sm" | python3 -c "import sys,json
 try: print(' '.join(json.load(sys.stdin).get('upgraded',[])))
 except Exception: pass" 2>/dev/null)
-  [ -z "$added" ] && [ -z "$upg" ] && { push_retry; return; }   # nothing new; still flush any unpushed
+  bs=$(python3 apply_bandslice.py 2>/dev/null); bsadd=$(printf '%s' "$bs" | python3 -c "import sys,json
+try: print(' '.join(json.load(sys.stdin).get('added_smooth',[])))
+except Exception: pass" 2>/dev/null)
+  [ -z "$added" ] && [ -z "$upg" ] && [ -z "$bsadd" ] && { push_retry; return; }   # nothing new; still flush any unpushed
   for t in $added; do cp -f "twtopo_$t.json" "$CD/" 2>/dev/null; done
+  for t in $bsadd; do cp -f "smoothcert_$t.json" "$CD/" 2>/dev/null; done
   # stage only the knot data files
   git -C "$REPO" add isitsolved/knots-4-manifolds/certificates.json >/dev/null 2>&1
   for t in $added; do git -C "$REPO" add "isitsolved/knots-4-manifolds/twtopo_$t.json" >/dev/null 2>&1; done
+  for t in $bsadd; do git -C "$REPO" add "isitsolved/knots-4-manifolds/smoothcert_$t.json" >/dev/null 2>&1; done
   # SAFETY: secret-scan every staged file; abort commit if the scanner objects
   staged=$(git -C "$REPO" diff --cached --name-only)
   [ -z "$staged" ] && { push_retry; return; }
@@ -86,6 +109,7 @@ except Exception: pass" 2>/dev/null)
   msg="knots: auto-harvest certs"
   [ -n "$added" ] && msg="$msg; topo +[$added]"
   [ -n "$upg" ] && msg="$msg; smooth-upgrade +[$upg]"
+  [ -n "$bsadd" ] && msg="$msg; SMOOTH band-slice +[$bsadd]"
   n=$(python3 -c "import json;print(len(json.load(open('$CD/certificates.json'))))")
   git -C "$REPO" commit -q -m "$msg (now $n certified)
 
@@ -141,10 +165,12 @@ bump_level() {
 rebuild_open >/dev/null 2>&1
 ND=$(cut -d' ' -f1 "$LVL"); KM=$(cut -d' ' -f2 "$LVL")
 relaunch_te
+relaunch_bs
 relaunch_ladder
 for i in $(seq 1 228); do
   ND=$(cut -d' ' -f1 "$LVL"); KM=$(cut -d' ' -f2 "$LVL")
   relaunch_te
+  relaunch_bs
   relaunch_ladder
   autoverify
   if [ $((i % 6)) -eq 0 ]; then harvest_commit; fi
@@ -159,4 +185,5 @@ done
 autoverify; harvest_commit; commit_dashboard
 ncert=$(python3 -c "import json;print(len(json.load(open('$CD/certificates.json'))))" 2>/dev/null)
 lhit=$([ -e "$K/LADDER_HIT.json" ] && echo YES || echo no)
-echo "auto window done: certified=$ncert level=$(cat "$LVL") processed=$(wc -l < "$OUT") cov=$(pass_covered) done_marker=$([ -e "$K/auto_DONE" ] && echo yes || echo no) ladder_hit=$lhit"
+bsproc=$(wc -l < "$BSO" 2>/dev/null || echo 0); bshit=$(ls smoothcert_*.json 2>/dev/null | wc -l)
+echo "auto window done: certified=$ncert level=$(cat "$LVL") processed=$(wc -l < "$OUT") cov=$(pass_covered) done_marker=$([ -e "$K/auto_DONE" ] && echo yes || echo no) ladder_hit=$lhit bandslice_proc=$bsproc bandslice_hits=$bshit"

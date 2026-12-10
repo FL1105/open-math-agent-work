@@ -58,6 +58,30 @@ def main():
         "pending_sample": [t.replace("knot-", "") for t in pending[:48]],
     }
 
+    # group breakdown (certified / obstructed-open / non-obstructed-open) + band-slice lane
+    groups = {}
+    bandslice = {}
+    try:
+        lf = json.load(open(os.path.join(KN, "lf_225.json")))
+        allk = list(json.load(open(os.path.join(KN, "h1_225.json"))).keys())
+        cset = set(e["task"] for e in certs)
+        obs_open = [t for t in allk if t not in cset and lf.get(t, [0, 0, 0, True])[3] is False]
+        nonobs_open = [t for t in allk if t not in cset and lf.get(t, [0, 0, 0, True])[3] is True]
+        groups = {"certified": n, "obstructed_open": len(obs_open), "nonobstructed_open": len(nonobs_open)}
+        bso = os.path.join(KN, "bs_out.jsonl")
+        bproc = 0; bhit = 0
+        if os.path.exists(bso):
+            for l in open(bso):
+                try:
+                    j = json.loads(l); bproc += 1
+                    if j.get("found"): bhit += 1
+                except Exception: pass
+        import glob as _g
+        bandslice = {"targets": len(obs_open) + bhit, "processed": bproc, "hits": len(_g.glob(os.path.join(KN, "smoothcert_*.json"))),
+                     "queue_sample": [t.replace("knot-", "") for t in obs_open[:40]]}
+    except Exception:
+        pass
+
     # ladder activity (last few log lines; records hard-coded to match the worker)
     ladder_records = {"R(5,5)": 42, "R(4,6)": 35, "R(3,10)": 39, "R(3,11)": 46}
     ladder_tail = []
@@ -92,6 +116,8 @@ def main():
         "by_tau_eps": dict(by_te),
         "escalation": {"level": level, "processed": processed, "hits_this_pass": hits},
         "pass": pass_view,
+        "groups": groups,
+        "bandslice": bandslice,
         "ladder": {"records": ladder_records, "recent": ladder_tail, "hit": ladder_hit},
         "recent_commits": commits,
         "history": hist,
