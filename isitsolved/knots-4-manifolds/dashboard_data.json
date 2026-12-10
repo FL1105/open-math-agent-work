@@ -1,5 +1,5 @@
 {
- "generated_at": 1796934721,
+ "generated_at": 1796935646,
  "certified": 72,
  "target": 225,
  "open_remaining": 104,
@@ -183,7 +183,7 @@
  },
  "bandslice": {
   "targets": 49,
-  "processed": 1,
+  "processed": 2,
   "hits": 0,
   "queue_sample": [
    "12a116",
@@ -236,16 +236,21 @@
    "R(3,11)": 46
   },
   "recent": [
-   "{\"slug\": \"ramsey-r310\", \"n\": 40, \"found\": false, \"tries\": 268606, \"sec\": 1200.0}",
-   "2026-12-10T19:43Z ramsey-r311 n=47 start",
    "{\"slug\": \"ramsey-r311\", \"n\": 47, \"found\": false, \"tries\": 170654, \"sec\": 1200.0}",
    "2026-12-10T20:03Z ramsey-r46 n=36 start",
    "{\"slug\": \"ramsey-r46\", \"n\": 36, \"found\": false, \"tries\": 362551, \"sec\": 1200.0}",
-   "2026-12-10T20:23Z ramsey-r55 n=43 start"
+   "2026-12-10T20:23Z ramsey-r55 n=43 start",
+   "{\"slug\": \"ramsey-r55\", \"n\": 43, \"found\": false, \"tries\": 212821, \"sec\": 1200.0}",
+   "2026-12-10T20:43Z ramsey-r310 n=40 start"
   ],
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "1d01f43",
+   "t": 1796934721,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "743ff55",
    "t": 1796934164,
@@ -290,11 +295,6 @@
    "h": "c4667f8",
    "t": 1796931933,
    "s": "dashboard: add Live search queue tab (in-flight knots, recent, pending)"
-  },
-  {
-   "h": "d373214",
-   "t": 1796931241,
-   "s": "dashboard: live HTML page (fetches dashboard_data.json, snapshot fallback)"
   }
  ],
  "history": [
