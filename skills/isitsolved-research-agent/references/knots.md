@@ -5,7 +5,7 @@
   between two distinct knots is necessarily non-orientable) plus a disc for J gives a Möbius band.
 - **Topological**: if Δ_J = 1, J is topologically slice (Freedman / Freedman–Quinn 11.7B), so K
   has γ₄^top = 1. Verify Δ=1 three independent ways (diagram, π₁ Fox calculus, HFK) — this is how
-  47 of the 225 were certified.
+  49 of the 225 were certified (as of 2026-12-10; 12a1263 and 13n4999 added by deep topological band search).
 - **Smooth**: needs J *smoothly* slice. Δ=1 is not enough: the Conway knot 11n34 has Δ=1, s=τ=0,
   and is not smoothly slice (Piccirillo 2020). Close routes with: Rasmussen s ≠ 0 (any
   characteristic), KnotInfo smooth_four_genus ≥ 1, known theorems.
