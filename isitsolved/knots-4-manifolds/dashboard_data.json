@@ -1,5 +1,5 @@
 {
- "generated_at": 1796941810,
+ "generated_at": 1796942118,
  "certified": 72,
  "target": 225,
  "open_remaining": 104,
@@ -223,10 +223,15 @@
  },
  "bandslice": {
   "targets": 49,
-  "processed": 6,
+  "processed": 7,
   "hits": 0,
-  "in_flight": "13a57",
+  "in_flight": "13a903",
   "recent": [
+   {
+    "k": "13a57",
+    "f": false,
+    "s": 811
+   },
    {
     "k": "12n811",
     "f": false,
@@ -258,9 +263,8 @@
     "s": 1206
    }
   ],
-  "pending_count": 43,
+  "pending_count": 42,
   "pending_sample": [
-   "13a57",
    "13a903",
    "13a919",
    "13a2469",
@@ -458,7 +462,7 @@
   ],
   [
    "13a57",
-   "f"
+   "k"
   ],
   [
    "13a77",
@@ -490,7 +494,7 @@
   ],
   [
    "13a903",
-   "o"
+   "f"
   ],
   [
    "13a919",
@@ -1251,9 +1255,9 @@
  ],
  "library_counts": {
   "c": 72,
-  "k": 28,
+  "k": 29,
   "f": 5,
-  "o": 42,
+  "o": 41,
   "p": 78
  },
  "ladder": {
@@ -1274,6 +1278,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "c0b200d",
+   "t": 1796941810,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "ff92dd8",
    "t": 1796941499,
@@ -1318,11 +1327,6 @@
    "h": "af0d8ce",
    "t": 1796938371,
    "s": "dashboard: refresh feed with library[] + enriched bandslice view"
-  },
-  {
-   "h": "1683fc4",
-   "t": 1796938303,
-   "s": "dashboard: add 'The 49' second-angle tab + 'Library' status grid (all 225)"
   }
  ],
  "history": [
