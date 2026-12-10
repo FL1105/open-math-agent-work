@@ -1,5 +1,5 @@
 {
- "generated_at": 1796931837,
+ "generated_at": 1796932608,
  "certified": 69,
  "target": 225,
  "open_remaining": 156,
@@ -167,6 +167,16 @@
  },
  "recent_commits": [
   {
+   "h": "f137ce8",
+   "t": 1796932329,
+   "s": "paper: update consolidated knots paper to 69 certs; correct exhaustion claim"
+  },
+  {
+   "h": "c4667f8",
+   "t": 1796931933,
+   "s": "dashboard: add Live search queue tab (in-flight knots, recent, pending)"
+  },
+  {
    "h": "d373214",
    "t": 1796931241,
    "s": "dashboard: live HTML page (fetches dashboard_data.json, snapshot fallback)"
@@ -205,16 +215,6 @@
    "h": "b4e3103",
    "t": 1796912884,
    "s": "knots: two new topological certs from escalation pass (58->60)"
-  },
-  {
-   "h": "09ca920",
-   "t": 1796906259,
-   "s": "knots: escalated topological driver on 167 open knots"
-  },
-  {
-   "h": "224ef89",
-   "t": 1796892560,
-   "s": "knots: smooth-focus driver (all 4 cores on smooth-upgrade search)"
   }
  ],
  "history": [
