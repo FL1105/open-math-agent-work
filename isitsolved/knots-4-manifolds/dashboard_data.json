@@ -1,5 +1,5 @@
 {
- "generated_at": 1796944914,
+ "generated_at": 1796945225,
  "certified": 73,
  "target": 225,
  "open_remaining": 103,
@@ -18,21 +18,26 @@
  },
  "escalation": {
   "level": "6000 7",
-  "processed": 36,
+  "processed": 37,
   "hits_this_pass": 5
  },
  "pass": {
   "level": "6000 7",
   "total_open": 103,
-  "processed": 36,
+  "processed": 37,
   "found": 5,
   "in_flight": [
-   "13a4000",
+   "13a4523",
    "13a4010",
    "13a4031",
    "13a3396"
   ],
   "recent": [
+   {
+    "k": "13a4000",
+    "f": false,
+    "s": 1608
+   },
    {
     "k": "13a3375",
     "f": false,
@@ -157,17 +162,11 @@
     "k": "12n208",
     "f": false,
     "s": 1358
-   },
-   {
-    "k": "12n219",
-    "f": false,
-    "s": 1281
    }
   ],
-  "pending_count": 76,
+  "pending_count": 75,
   "pending_sample": [
    "13a3396",
-   "13a4000",
    "13a4010",
    "13a4031",
    "13a4147",
@@ -213,7 +212,8 @@
    "13n4093",
    "13n4104",
    "13n4117",
-   "13n4134"
+   "13n4134",
+   "13n4148"
   ]
  },
  "groups": {
@@ -223,10 +223,15 @@
  },
  "bandslice": {
   "targets": 49,
-  "processed": 9,
+  "processed": 10,
   "hits": 0,
-  "in_flight": "13a2469",
+  "in_flight": "13a3050",
   "recent": [
+   {
+    "k": "13a2469",
+    "f": false,
+    "s": 1244
+   },
    {
     "k": "13a919",
     "f": false,
@@ -273,9 +278,8 @@
     "s": 1206
    }
   ],
-  "pending_count": 40,
+  "pending_count": 39,
   "pending_sample": [
-   "13a2469",
    "13a3050",
    "13a3051",
    "13a3107",
@@ -526,7 +530,7 @@
   ],
   [
    "13a2469",
-   "f"
+   "k"
   ],
   [
    "13a2562",
@@ -538,7 +542,7 @@
   ],
   [
    "13a3050",
-   "o"
+   "f"
   ],
   [
    "13a3051",
@@ -594,7 +598,7 @@
   ],
   [
    "13a4000",
-   "f"
+   "k"
   ],
   [
    "13a4010",
@@ -618,7 +622,7 @@
   ],
   [
    "13a4523",
-   "p"
+   "f"
   ],
   [
    "13a4693",
@@ -1263,10 +1267,10 @@
  ],
  "library_counts": {
   "c": 73,
-  "k": 36,
+  "k": 38,
   "f": 5,
-  "o": 39,
-  "p": 72
+  "o": 38,
+  "p": 71
  },
  "ladder": {
   "records": {
@@ -1286,6 +1290,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "9431ccb",
+   "t": 1796944914,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "cf09676",
    "t": 1796944606,
@@ -1329,11 +1338,6 @@
   {
    "h": "37569f5",
    "t": 1796942429,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "7ca384f",
-   "t": 1796942118,
    "s": "dashboard: refresh live data"
   }
  ],
