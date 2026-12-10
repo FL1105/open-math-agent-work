@@ -174,7 +174,7 @@ for i in $(seq 1 228); do
   relaunch_ladder
   autoverify
   if [ $((i % 6)) -eq 0 ]; then harvest_commit; fi
-  if [ $((i % 30)) -eq 0 ]; then commit_dashboard; fi
+  if [ $((i % 10)) -eq 0 ]; then commit_dashboard; fi
   cov=$(pass_covered)
   if [ "$cov" = "COVERED" ]; then
     autoverify; harvest_commit
