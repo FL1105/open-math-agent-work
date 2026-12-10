@@ -8,7 +8,6 @@ knot-12a884
 knot-12a933
 knot-12a948
 knot-12a976
-knot-12n86
 knot-12n208
 knot-12n219
 knot-12n255
@@ -42,7 +41,6 @@ knot-13a3055
 knot-13a3088
 knot-13a3107
 knot-13a3147
-knot-13a3191
 knot-13a3365
 knot-13a3375
 knot-13a3396
@@ -58,7 +56,6 @@ knot-13a4693
 knot-13n205
 knot-13n256
 knot-13n295
-knot-13n352
 knot-13n514
 knot-13n541
 knot-13n580
@@ -76,21 +73,17 @@ knot-13n1255
 knot-13n1258
 knot-13n1263
 knot-13n1350
-knot-13n1389
 knot-13n1686
-knot-13n1736
 knot-13n1782
 knot-13n1870
 knot-13n1908
 knot-13n1909
 knot-13n2083
 knot-13n2413
-knot-13n2425
 knot-13n2658
 knot-13n2743
 knot-13n2829
 knot-13n2855
-knot-13n2980
 knot-13n3045
 knot-13n3080
 knot-13n3117
@@ -106,7 +99,6 @@ knot-13n3449
 knot-13n3455
 knot-13n3496
 knot-13n3505
-knot-13n3534
 knot-13n3548
 knot-13n3628
 knot-13n3664
