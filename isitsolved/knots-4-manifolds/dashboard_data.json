@@ -1,5 +1,5 @@
 {
- "generated_at": 1796938222,
+ "generated_at": 1796938423,
  "certified": 72,
  "target": 225,
  "open_remaining": 104,
@@ -1257,6 +1257,16 @@
  },
  "recent_commits": [
   {
+   "h": "af0d8ce",
+   "t": 1796938371,
+   "s": "dashboard: refresh feed with library[] + enriched bandslice view"
+  },
+  {
+   "h": "1683fc4",
+   "t": 1796938303,
+   "s": "dashboard: add 'The 49' second-angle tab + 'Library' status grid (all 225)"
+  },
+  {
    "h": "188bdc1",
    "t": 1796937499,
    "s": "dashboard: refresh live data"
@@ -1295,16 +1305,6 @@
    "h": "3689553",
    "t": 1796933338,
    "s": "knots: in-container health digest for the periodic self-review loop"
-  },
-  {
-   "h": "3c2c822",
-   "t": 1796933049,
-   "s": "knots: auto-harvest certs; topo +[knot-12n371] (now 71 certified)"
-  },
-  {
-   "h": "8553c61",
-   "t": 1796932956,
-   "s": "knots: second angle for the 49 obstructed knots (band to a ribbon partner)"
   }
  ],
  "history": [
