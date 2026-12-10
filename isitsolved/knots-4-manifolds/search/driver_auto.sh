@@ -34,6 +34,12 @@ relaunch_te() {
   done
 }
 
+relaunch_ladder() {
+  # low-priority Ramsey ladder explorer; sips spare CPU, never competes with the knots workers.
+  pgrep -f ladder_loop.sh >/dev/null 2>&1 || \
+    (setsid nohup nice -n 19 sh "$K/ladder_loop.sh" >/dev/null 2>&1 &)
+}
+
 autoverify() {
   for f in topohit_*.json; do
     [ -e "$f" ] || continue
@@ -124,9 +130,11 @@ bump_level() {
 rebuild_open >/dev/null 2>&1
 ND=$(cut -d' ' -f1 "$LVL"); KM=$(cut -d' ' -f2 "$LVL")
 relaunch_te
+relaunch_ladder
 for i in $(seq 1 228); do
   ND=$(cut -d' ' -f1 "$LVL"); KM=$(cut -d' ' -f2 "$LVL")
   relaunch_te
+  relaunch_ladder
   autoverify
   if [ $((i % 6)) -eq 0 ]; then harvest_commit; fi
   cov=$(pass_covered)
@@ -138,4 +146,5 @@ for i in $(seq 1 228); do
 done
 autoverify; harvest_commit
 ncert=$(python3 -c "import json;print(len(json.load(open('$CD/certificates.json'))))" 2>/dev/null)
-echo "auto window done: certified=$ncert level=$(cat "$LVL") processed=$(wc -l < "$OUT") cov=$(pass_covered) done_marker=$([ -e "$K/auto_DONE" ] && echo yes || echo no)"
+lhit=$([ -e "$K/LADDER_HIT.json" ] && echo YES || echo no)
+echo "auto window done: certified=$ncert level=$(cat "$LVL") processed=$(wc -l < "$OUT") cov=$(pass_covered) done_marker=$([ -e "$K/auto_DONE" ] && echo yes || echo no) ladder_hit=$lhit"
