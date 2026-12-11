@@ -1,5 +1,5 @@
 {
- "generated_at": 1796966807,
+ "generated_at": 1796967116,
  "certified": 77,
  "target": 225,
  "open_remaining": 99,
@@ -1346,6 +1346,11 @@
  },
  "recent_commits": [
   {
+   "h": "1615596",
+   "t": 1796966807,
+   "s": "dashboard: refresh live data"
+  },
+  {
    "h": "09ce85b",
    "t": 1796966495,
    "s": "dashboard: refresh live data"
@@ -1389,11 +1394,6 @@
    "h": "0e97ae0",
    "t": 1796964136,
    "s": "knots: record s=0 (Q and F2) for new slice-question partners K14n18911/5486/9023"
-  },
-  {
-   "h": "48ec80f",
-   "t": 1796964011,
-   "s": "dashboard: refresh live data"
   }
  ],
  "history": [
