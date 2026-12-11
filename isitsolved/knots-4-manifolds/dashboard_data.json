@@ -1,5 +1,5 @@
 {
- "generated_at": 1797007425,
+ "generated_at": 1797007738,
  "certified": 84,
  "target": 225,
  "open_remaining": 92,
@@ -1245,6 +1245,11 @@
  },
  "recent_commits": [
   {
+   "h": "006d009",
+   "t": 1797007426,
+   "s": "dashboard: refresh live data"
+  },
+  {
    "h": "3f07804",
    "t": 1797007141,
    "s": "paper: update report 77->84; resubmit to journal (f0c354b333d9), supersedes 69-version"
@@ -1287,11 +1292,6 @@
   {
    "h": "c94f0fc",
    "t": 1797004922,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "840dea4",
-   "t": 1797004610,
    "s": "dashboard: refresh live data"
   }
  ],
