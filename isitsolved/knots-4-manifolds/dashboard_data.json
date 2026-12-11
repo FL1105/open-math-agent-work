@@ -1,5 +1,5 @@
 {
- "generated_at": 1796967116,
+ "generated_at": 1796967401,
  "certified": 77,
  "target": 225,
  "open_remaining": 99,
@@ -18,13 +18,13 @@
  },
  "escalation": {
   "level": "6000 7",
-  "processed": 72,
+  "processed": 73,
   "hits_this_pass": 9
  },
  "pass": {
   "level": "6000 7",
   "total_open": 99,
-  "processed": 72,
+  "processed": 73,
   "found": 9,
   "in_flight": [
    "13n3941",
@@ -33,6 +33,11 @@
    "13n3080"
   ],
   "recent": [
+   {
+    "k": "13n3804",
+    "f": false,
+    "s": 1717
+   },
    {
     "k": "13n2658",
     "f": false,
@@ -157,20 +162,14 @@
     "k": "13n295",
     "f": true,
     "s": 716
-   },
-   {
-    "k": "13n256",
-    "f": false,
-    "s": 1510
    }
   ],
-  "pending_count": 40,
+  "pending_count": 39,
   "pending_sample": [
    "13n3080",
    "13n3367",
    "13n3455",
    "13n3628",
-   "13n3804",
    "13n3941",
    "13n3958",
    "13n4062",
@@ -215,10 +214,15 @@
  },
  "bandslice": {
   "targets": 49,
-  "processed": 27,
+  "processed": 28,
   "hits": 0,
-  "in_flight": "13n3399",
+  "in_flight": "13n3496",
   "recent": [
+   {
+    "k": "13n3399",
+    "f": false,
+    "s": 1228
+   },
    {
     "k": "13n3358",
     "f": false,
@@ -343,16 +347,10 @@
     "k": "12a976",
     "f": false,
     "s": 1128
-   },
-   {
-    "k": "12a571",
-    "f": false,
-    "s": 1174
    }
   ],
-  "pending_count": 22,
+  "pending_count": 21,
   "pending_sample": [
-   "13n3399",
    "13n3496",
    "13n3505",
    "13n3548",
@@ -961,7 +959,7 @@
   ],
   [
    "13n3399",
-   "f"
+   "k"
   ],
   [
    "13n3445",
@@ -981,7 +979,7 @@
   ],
   [
    "13n3496",
-   "o"
+   "f"
   ],
   [
    "13n3505",
@@ -1017,7 +1015,7 @@
   ],
   [
    "13n3804",
-   "p"
+   "k"
   ],
   [
    "13n3840",
@@ -1322,10 +1320,10 @@
  ],
  "library_counts": {
   "c": 77,
-  "k": 86,
+  "k": 88,
   "f": 5,
-  "o": 21,
-  "p": 36
+  "o": 20,
+  "p": 35
  },
  "ladder": {
   "records": {
@@ -1345,6 +1343,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "396feb3",
+   "t": 1796967116,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "1615596",
    "t": 1796966807,
@@ -1389,11 +1392,6 @@
    "h": "5d70309",
    "t": 1796964320,
    "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "0e97ae0",
-   "t": 1796964136,
-   "s": "knots: record s=0 (Q and F2) for new slice-question partners K14n18911/5486/9023"
   }
  ],
  "history": [
