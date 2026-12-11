@@ -1,5 +1,5 @@
 {
- "generated_at": 1796992494,
+ "generated_at": 1796992804,
  "certified": 82,
  "target": 225,
  "open_remaining": 94,
@@ -18,20 +18,29 @@
  },
  "escalation": {
   "level": "6000 7",
-  "processed": 107,
+  "processed": 109,
   "hits_this_pass": 14
  },
  "pass": {
   "level": "6000 7",
   "total_open": 94,
-  "processed": 107,
+  "processed": 109,
   "found": 14,
   "in_flight": [
    "13n4860",
-   "13n4886",
    "13n4904"
   ],
   "recent": [
+   {
+    "k": "13n5040",
+    "f": false,
+    "s": 1965
+   },
+   {
+    "k": "13n4886",
+    "f": false,
+    "s": 1974
+   },
    {
     "k": "13n4799",
     "f": false,
@@ -151,25 +160,13 @@
     "k": "13n4349",
     "f": true,
     "s": 297
-   },
-   {
-    "k": "13n4260",
-    "f": false,
-    "s": 1877
-   },
-   {
-    "k": "13n3941",
-    "f": true,
-    "s": 728
    }
   ],
-  "pending_count": 5,
+  "pending_count": 3,
   "pending_sample": [
    "13n4860",
-   "13n4886",
    "13n4904",
-   "13n4916",
-   "13n5040"
+   "13n4916"
   ]
  },
  "groups": {
@@ -179,10 +176,15 @@
  },
  "bandslice": {
   "targets": 49,
-  "processed": 45,
+  "processed": 46,
   "hits": 0,
-  "in_flight": "13n4828",
+  "in_flight": "13n4888",
   "recent": [
+   {
+    "k": "13n4828",
+    "f": false,
+    "s": 1273
+   },
    {
     "k": "13n4818",
     "f": false,
@@ -307,16 +309,10 @@
     "k": "13n2413",
     "f": false,
     "s": 1194
-   },
-   {
-    "k": "13n1908",
-    "f": false,
-    "s": 1198
    }
   ],
-  "pending_count": 4,
+  "pending_count": 3,
   "pending_sample": [
-   "13n4828",
    "13n4888",
    "13n4935",
    "13n5047"
@@ -1199,7 +1195,7 @@
   ],
   [
    "13n4828",
-   "f"
+   "k"
   ],
   [
    "13n4848",
@@ -1215,11 +1211,11 @@
   ],
   [
    "13n4886",
-   "f"
+   "k"
   ],
   [
    "13n4888",
-   "o"
+   "f"
   ],
   [
    "13n4889",
@@ -1255,7 +1251,7 @@
   ],
   [
    "13n5040",
-   "p"
+   "k"
   ],
   [
    "13n5047",
@@ -1268,10 +1264,10 @@
  ],
  "library_counts": {
   "c": 82,
-  "k": 134,
-  "f": 4,
-  "o": 3,
-  "p": 2
+  "k": 137,
+  "f": 3,
+  "p": 1,
+  "o": 2
  },
  "ladder": {
   "records": {
@@ -1291,6 +1287,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "6818f90",
+   "t": 1796992495,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "bd2e26e",
    "t": 1796992181,
@@ -1334,11 +1335,6 @@
   {
    "h": "eed7fc2",
    "t": 1796989685,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "5f8ad41",
-   "t": 1796989372,
    "s": "dashboard: refresh live data"
   }
  ],
