@@ -1,36 +1,40 @@
 {
- "generated_at": 1796994056,
- "certified": 82,
+ "generated_at": 1796994374,
+ "certified": 83,
  "target": 225,
- "open_remaining": 94,
+ "open_remaining": 93,
  "smooth_upgrades": 0,
  "by_prefix": {
   "11n": 3,
   "12n": 6,
-  "13n": 66,
+  "13n": 67,
   "13a": 6,
   "12a": 1
  },
  "by_tau_eps": {
-  "(0,0)": 66,
+  "(0,0)": 67,
   "(1,1)": 4,
   "(-1,-1)": 12
  },
  "escalation": {
   "level": "6000 7",
-  "processed": 110,
-  "hits_this_pass": 14
+  "processed": 111,
+  "hits_this_pass": 15
  },
  "pass": {
   "level": "6000 7",
-  "total_open": 94,
-  "processed": 110,
-  "found": 14,
+  "total_open": 93,
+  "processed": 111,
+  "found": 15,
   "in_flight": [
-   "13n4916",
    "13n4904"
   ],
   "recent": [
+   {
+    "k": "13n4916",
+    "f": true,
+    "s": 1498
+   },
    {
     "k": "13n4860",
     "f": false,
@@ -155,23 +159,17 @@
     "k": "13n4093",
     "f": false,
     "s": 1885
-   },
-   {
-    "k": "13n4104",
-    "f": false,
-    "s": 2933
    }
   ],
-  "pending_count": 2,
+  "pending_count": 1,
   "pending_sample": [
-   "13n4904",
-   "13n4916"
+   "13n4904"
   ]
  },
  "groups": {
-  "certified": 82,
+  "certified": 83,
   "obstructed_open": 49,
-  "nonobstructed_open": 94
+  "nonobstructed_open": 93
  },
  "bandslice": {
   "targets": 49,
@@ -1225,7 +1223,7 @@
   ],
   [
    "13n4916",
-   "f"
+   "c"
   ],
   [
    "13n4926",
@@ -1261,9 +1259,9 @@
   ]
  ],
  "library_counts": {
-  "c": 82,
+  "c": 83,
   "k": 139,
-  "f": 3,
+  "f": 2,
   "o": 1
  },
  "ladder": {
@@ -1284,6 +1282,16 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "03aeea9",
+   "t": 1796994372,
+   "s": "knots: auto-harvest certs; topo +[knot-13n4916] (now 83 certified)"
+  },
+  {
+   "h": "5a477da",
+   "t": 1796994056,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "627064b",
    "t": 1796993742,
@@ -1322,16 +1330,6 @@
   {
    "h": "813a363",
    "t": 1796991558,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "450d009",
-   "t": 1796991245,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "5cfec35",
-   "t": 1796990932,
    "s": "dashboard: refresh live data"
   }
  ],
@@ -1455,6 +1453,10 @@
   {
    "t": 1796994056,
    "n": 82
+  },
+  {
+   "t": 1796994374,
+   "n": 83
   }
  ],
  "repo": "FL1105/open-math-agent-work"
