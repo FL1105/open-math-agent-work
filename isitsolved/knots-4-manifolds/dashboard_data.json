@@ -1,5 +1,5 @@
 {
- "generated_at": 1796953933,
+ "generated_at": 1796954216,
  "certified": 77,
  "target": 225,
  "open_remaining": 99,
@@ -18,21 +18,26 @@
  },
  "escalation": {
   "level": "6000 7",
-  "processed": 54,
+  "processed": 55,
   "hits_this_pass": 9
  },
  "pass": {
   "level": "6000 7",
   "total_open": 99,
-  "processed": 54,
+  "processed": 55,
   "found": 9,
   "in_flight": [
    "13n1244",
    "13n869",
    "13n903",
-   "13n764"
+   "13n1094"
   ],
   "recent": [
+   {
+    "k": "13n764",
+    "f": false,
+    "s": 1535
+   },
    {
     "k": "13n736",
     "f": false,
@@ -157,16 +162,10 @@
     "k": "13a2028",
     "f": false,
     "s": 1630
-   },
-   {
-    "k": "13a2562",
-    "f": false,
-    "s": 1560
    }
   ],
-  "pending_count": 58,
+  "pending_count": 57,
   "pending_sample": [
-   "13n764",
    "13n869",
    "13n903",
    "13n1094",
@@ -213,7 +212,8 @@
    "13n4708",
    "13n4750",
    "13n4756",
-   "13n4775"
+   "13n4775",
+   "13n4778"
   ]
  },
  "groups": {
@@ -223,10 +223,15 @@
  },
  "bandslice": {
   "targets": 49,
-  "processed": 16,
+  "processed": 17,
   "hits": 0,
-  "in_flight": "13n1242",
+  "in_flight": "13n1258",
   "recent": [
+   {
+    "k": "13n1242",
+    "f": false,
+    "s": 1171
+   },
    {
     "k": "13a4183",
     "f": false,
@@ -308,9 +313,8 @@
     "s": 1206
    }
   ],
-  "pending_count": 33,
+  "pending_count": 32,
   "pending_sample": [
-   "13n1242",
    "13n1258",
    "13n1263",
    "13n1908",
@@ -714,7 +718,7 @@
   ],
   [
    "13n764",
-   "f"
+   "k"
   ],
   [
    "13n804",
@@ -754,7 +758,7 @@
   ],
   [
    "13n1094",
-   "p"
+   "f"
   ],
   [
    "13n1213",
@@ -762,7 +766,7 @@
   ],
   [
    "13n1242",
-   "f"
+   "k"
   ],
   [
    "13n1244",
@@ -774,7 +778,7 @@
   ],
   [
    "13n1258",
-   "o"
+   "f"
   ],
   [
    "13n1263",
@@ -1291,10 +1295,10 @@
  ],
  "library_counts": {
   "c": 77,
-  "k": 57,
+  "k": 59,
   "f": 5,
-  "p": 54,
-  "o": 32
+  "o": 31,
+  "p": 53
  },
  "ladder": {
   "records": {
@@ -1314,6 +1318,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "4af4967",
+   "t": 1796953933,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "c79414e",
    "t": 1796953625,
@@ -1357,11 +1366,6 @@
   {
    "h": "659d75c",
    "t": 1796951452,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "b9aad62",
-   "t": 1796951141,
    "s": "dashboard: refresh live data"
   }
  ],
