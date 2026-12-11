@@ -1,5 +1,5 @@
 {
- "generated_at": 1796958844,
+ "generated_at": 1796959152,
  "certified": 77,
  "target": 225,
  "open_remaining": 99,
@@ -223,10 +223,15 @@
  },
  "bandslice": {
   "targets": 49,
-  "processed": 20,
+  "processed": 21,
   "hits": 0,
-  "in_flight": "13n2413",
+  "in_flight": "13n2743",
   "recent": [
+   {
+    "k": "13n2413",
+    "f": false,
+    "s": 1194
+   },
    {
     "k": "13n1908",
     "f": false,
@@ -328,9 +333,8 @@
     "s": 1206
    }
   ],
-  "pending_count": 29,
+  "pending_count": 28,
   "pending_sample": [
-   "13n2413",
    "13n2743",
    "13n3045",
    "13n3299",
@@ -870,7 +874,7 @@
   ],
   [
    "13n2413",
-   "f"
+   "k"
   ],
   [
    "13n2425",
@@ -886,7 +890,7 @@
   ],
   [
    "13n2743",
-   "o"
+   "f"
   ],
   [
    "13n2829",
@@ -1307,10 +1311,10 @@
  ],
  "library_counts": {
   "c": 77,
-  "k": 69,
+  "k": 70,
   "f": 5,
-  "o": 28,
-  "p": 46
+  "p": 46,
+  "o": 27
  },
  "ladder": {
   "records": {
@@ -1320,16 +1324,21 @@
    "R(3,11)": 46
   },
   "recent": [
-   "{\"slug\": \"ramsey-r310\", \"n\": 40, \"found\": false, \"tries\": 280991, \"sec\": 1200.0}",
-   "2026-12-11T02:17Z ramsey-r311 n=47 start",
    "{\"slug\": \"ramsey-r311\", \"n\": 47, \"found\": false, \"tries\": 179039, \"sec\": 1200.0}",
    "2026-12-11T02:37Z ramsey-r46 n=36 start",
    "{\"slug\": \"ramsey-r46\", \"n\": 36, \"found\": false, \"tries\": 383550, \"sec\": 1200.0}",
-   "2026-12-11T02:57Z ramsey-r55 n=43 start"
+   "2026-12-11T02:57Z ramsey-r55 n=43 start",
+   "{\"slug\": \"ramsey-r55\", \"n\": 43, \"found\": false, \"tries\": 216933, \"sec\": 1200.0}",
+   "2026-12-11T03:17Z ramsey-r310 n=40 start"
   ],
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "444bce9",
+   "t": 1796958844,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "b70dab3",
    "t": 1796958533,
@@ -1373,11 +1382,6 @@
   {
    "h": "7f376db",
    "t": 1796956058,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "e5f02f6",
-   "t": 1796955747,
    "s": "dashboard: refresh live data"
   }
  ],
