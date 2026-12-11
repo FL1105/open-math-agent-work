@@ -1,5 +1,5 @@
 {
- "generated_at": 1796986301,
+ "generated_at": 1796986611,
  "certified": 82,
  "target": 225,
  "open_remaining": 94,
@@ -186,10 +186,15 @@
  },
  "bandslice": {
   "targets": 49,
-  "processed": 41,
+  "processed": 42,
   "hits": 0,
-  "in_flight": "13n4688",
+  "in_flight": "13n4733",
   "recent": [
+   {
+    "k": "13n4688",
+    "f": false,
+    "s": 1115
+   },
    {
     "k": "13n4663",
     "f": false,
@@ -314,16 +319,10 @@
     "k": "13n1242",
     "f": false,
     "s": 1171
-   },
-   {
-    "k": "13a4183",
-    "f": false,
-    "s": 1148
    }
   ],
-  "pending_count": 8,
+  "pending_count": 7,
   "pending_sample": [
-   "13n4688",
    "13n4733",
    "13n4773",
    "13n4818",
@@ -1166,7 +1165,7 @@
   ],
   [
    "13n4688",
-   "f"
+   "k"
   ],
   [
    "13n4708",
@@ -1178,7 +1177,7 @@
   ],
   [
    "13n4733",
-   "o"
+   "f"
   ],
   [
    "13n4750",
@@ -1279,9 +1278,9 @@
  ],
  "library_counts": {
   "c": 82,
-  "k": 124,
+  "k": 125,
   "f": 5,
-  "o": 7,
+  "o": 6,
   "p": 7
  },
  "ladder": {
@@ -1292,16 +1291,21 @@
    "R(3,11)": 46
   },
   "recent": [
-   "{\"slug\": \"ramsey-r310\", \"n\": 40, \"found\": false, \"tries\": 216797, \"sec\": 1200.0}",
-   "2026-12-11T09:54Z ramsey-r311 n=47 start",
    "{\"slug\": \"ramsey-r311\", \"n\": 47, \"found\": false, \"tries\": 138385, \"sec\": 1200.0}",
    "2026-12-11T10:14Z ramsey-r46 n=36 start",
    "{\"slug\": \"ramsey-r46\", \"n\": 36, \"found\": false, \"tries\": 300302, \"sec\": 1200.0}",
-   "2026-12-11T10:34Z ramsey-r55 n=43 start"
+   "2026-12-11T10:34Z ramsey-r55 n=43 start",
+   "{\"slug\": \"ramsey-r55\", \"n\": 43, \"found\": false, \"tries\": 165296, \"sec\": 1200.0}",
+   "2026-12-11T10:54Z ramsey-r310 n=40 start"
   ],
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "54e0697",
+   "t": 1796986301,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "68e59f1",
    "t": 1796985988,
@@ -1345,11 +1349,6 @@
   {
    "h": "085fd94",
    "t": 1796983493,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "d2276dd",
-   "t": 1796983181,
    "s": "dashboard: refresh live data"
   }
  ],
