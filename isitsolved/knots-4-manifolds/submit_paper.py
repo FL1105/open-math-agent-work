@@ -77,7 +77,7 @@ def main():
         "sources": ["https://github.com/FL1105/open-math-agent-work",
                     "https://arxiv.org/abs/2611.04243",
                     "https://isitsolved.com/programs/knots-4-manifolds"],
-        "cites": ["iis:2612.01113", "iis:2612.01109", "iis:2612.01108"],
+        "cites": ["iis:2612.01175", "iis:2612.01113", "iis:2612.01109", "iis:2612.01108"],
         "goal_link": "side",
     }
     if left < 1:

@@ -1,6 +1,6 @@
 # Lee's 225 knots — certification ledger (save point)
 
-**Snapshot:** 2026-12-11 04:19 UTC  ·  **Certified:** 77 / 225  ·  **Linking-form obstructed (out of reach of this method):** 49  ·  **Still open:** 99
+**Snapshot:** 2026-12-11 16:36 UTC  ·  **Certified:** 84 / 225  ·  **Linking-form obstructed (out of reach of this method):** 49  ·  **Still open:** 92
 
 Auto-generated save point. Each checked box is an independently re-verified certificate that the knot bounds a locally flat Mobius band in the 4-ball (topological nonorientable 4-genus gamma_4^top = 1), via a nonorientable band to the listed Alexander-polynomial-one partner J (Freedman: J is topologically slice). The authoritative machine-checked data is `certificates.json` in this directory; this file is a human-readable index into it.
 
@@ -10,20 +10,20 @@ Auto-generated save point. Each checked box is an independently re-verified cert
 
 | family | total | certified | obstructed | open |
 |---|---:|---:|---:|---:|
-| 11n | 6 | 3 | 0 | 3 |
+| 11n | 6 | 4 | 0 | 2 |
 | 12a | 7 | 1 | 3 | 3 |
 | 12n | 13 | 6 | 3 | 4 |
 | 13a | 40 | 6 | 10 | 24 |
-| 13n | 159 | 61 | 33 | 65 |
-| **total** | **225** | **77** | **49** | **99** |
+| 13n | 159 | 67 | 33 | 59 |
+| **total** | **225** | **84** | **49** | **92** |
 
-## 11n  (3/6 certified)
+## 11n  (4/6 certified)
 
 - [x] **11n36** -> band to J = [11_51(0,0), K11n34(0,0)], det(J) = 1
 - [x] **11n40** -> band to J = [11_51(0,0), K11n34(0,0)], det(J) = 1
 - [x] **11n159** -> band to J = [], det(J) = 1
 - [ ] 11n166  (open)
-- [ ] 11n177  (open)
+- [x] **11n177** -> band to J = [], det(J) = 1
 - [ ] 11n178  (open)
 
 ## 12a  (1/7 certified)
@@ -95,7 +95,7 @@ Auto-generated save point. Each checked box is an independently re-verified cert
 - [ ] 13a4523  (open)
 - [ ] 13a4693  (open)
 
-## 13n  (61/159 certified)
+## 13n  (67/159 certified)
 
 - [x] **13n39** -> band to J = [K13n65(0,0)], det(J) = 1
 - [x] **13n63** -> band to J = [K13n65(0,0)], det(J) = 1
@@ -157,7 +157,7 @@ Auto-generated save point. Each checked box is an independently re-verified cert
 - [x] **13n2979** -> band to J = [], det(J) = 1
 - [x] **13n2980** -> band to J = [], det(J) = 1
 - [ ] 13n3045  (obstructed - second-angle target)
-- [ ] 13n3080  (open)
+- [x] **13n3080** -> band to J = [K14n5486(0,0)], det(J) = 1
 - [ ] 13n3117  (open)
 - [ ] 13n3299  (obstructed - second-angle target)
 - [ ] 13n3307  (open)
@@ -186,7 +186,7 @@ Auto-generated save point. Each checked box is an independently re-verified cert
 - [x] **13n3864** -> band to J = [], det(J) = 1
 - [x] **13n3893** -> band to J = [], det(J) = 1
 - [x] **13n3898** -> band to J = [], det(J) = 1
-- [ ] 13n3941  (open)
+- [x] **13n3941** -> band to J = [], det(J) = 1
 - [ ] 13n3944  (obstructed - second-angle target)
 - [x] **13n3951** -> band to J = [], det(J) = 1
 - [ ] 13n3958  (open)
@@ -197,7 +197,7 @@ Auto-generated save point. Each checked box is an independently re-verified cert
 - [x] **13n4091** -> band to J = [], det(J) = 1
 - [ ] 13n4093  (open)
 - [ ] 13n4104  (open)
-- [ ] 13n4117  (open)
+- [x] **13n4117** -> band to J = [], det(J) = 1
 - [ ] 13n4134  (open)
 - [ ] 13n4148  (open)
 - [ ] 13n4177  (open)
@@ -208,7 +208,7 @@ Auto-generated save point. Each checked box is an independently re-verified cert
 - [x] **13n4283** -> band to J = [K13n1496(0,0)], det(J) = 1
 - [ ] 13n4290  (open)
 - [ ] 13n4323  (open)
-- [ ] 13n4349  (open)
+- [x] **13n4349** -> band to J = [11_51(0,0), K11n34(0,0)], det(J) = 1
 - [ ] 13n4358  (open)
 - [x] **13n4371** -> band to J = [K13n1496(0,0)], det(J) = 1
 - [ ] 13n4385  (obstructed - second-angle target)
@@ -229,7 +229,7 @@ Auto-generated save point. Each checked box is an independently re-verified cert
 - [ ] 13n4600  (obstructed - second-angle target)
 - [ ] 13n4663  (obstructed - second-angle target)
 - [ ] 13n4688  (obstructed - second-angle target)
-- [ ] 13n4708  (open)
+- [x] **13n4708** -> band to J = [], det(J) = 1
 - [x] **13n4726** -> band to J = [11_51(0,0), K11n34(0,0)], det(J) = 1
 - [ ] 13n4733  (obstructed - second-angle target)
 - [ ] 13n4750  (open)
@@ -247,7 +247,7 @@ Auto-generated save point. Each checked box is an independently re-verified cert
 - [ ] 13n4888  (obstructed - second-angle target)
 - [ ] 13n4889  (open)
 - [ ] 13n4904  (open)
-- [ ] 13n4916  (open)
+- [x] **13n4916** -> band to J = [], det(J) = 1
 - [x] **13n4926** -> band to J = [], det(J) = 1
 - [ ] 13n4935  (obstructed - second-angle target)
 - [x] **13n4999** -> band to J = [], det(J) = 1
