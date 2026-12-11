@@ -1,38 +1,43 @@
 {
- "generated_at": 1796968004,
- "certified": 77,
+ "generated_at": 1796968322,
+ "certified": 78,
  "target": 225,
- "open_remaining": 99,
+ "open_remaining": 98,
  "smooth_upgrades": 0,
  "by_prefix": {
   "11n": 3,
   "12n": 6,
-  "13n": 61,
+  "13n": 62,
   "13a": 6,
   "12a": 1
  },
  "by_tau_eps": {
-  "(0,0)": 62,
+  "(0,0)": 63,
   "(1,1)": 4,
   "(-1,-1)": 11
  },
  "escalation": {
   "level": "6000 7",
-  "processed": 73,
-  "hits_this_pass": 9
+  "processed": 74,
+  "hits_this_pass": 10
  },
  "pass": {
   "level": "6000 7",
-  "total_open": 99,
-  "processed": 73,
-  "found": 9,
+  "total_open": 98,
+  "processed": 74,
+  "found": 10,
   "in_flight": [
-   "13n3941",
    "13n3455",
    "13n3367",
-   "13n3080"
+   "13n4093",
+   "13n3941"
   ],
   "recent": [
+   {
+    "k": "13n3080",
+    "f": true,
+    "s": 700
+   },
    {
     "k": "13n3804",
     "f": false,
@@ -157,16 +162,10 @@
     "k": "13n849",
     "f": false,
     "s": 1539
-   },
-   {
-    "k": "13n295",
-    "f": true,
-    "s": 716
    }
   ],
-  "pending_count": 39,
+  "pending_count": 38,
   "pending_sample": [
-   "13n3080",
    "13n3367",
    "13n3455",
    "13n3628",
@@ -208,9 +207,9 @@
   ]
  },
  "groups": {
-  "certified": 77,
+  "certified": 78,
   "obstructed_open": 49,
-  "nonobstructed_open": 99
+  "nonobstructed_open": 98
  },
  "bandslice": {
   "targets": 49,
@@ -923,7 +922,7 @@
   ],
   [
    "13n3080",
-   "f"
+   "c"
   ],
   [
    "13n3117",
@@ -1075,7 +1074,7 @@
   ],
   [
    "13n4093",
-   "p"
+   "f"
   ],
   [
    "13n4104",
@@ -1319,11 +1318,11 @@
   ]
  ],
  "library_counts": {
-  "c": 77,
+  "c": 78,
   "k": 88,
   "f": 5,
   "o": 20,
-  "p": 35
+  "p": 34
  },
  "ladder": {
   "records": {
@@ -1343,6 +1342,16 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "5dbe156",
+   "t": 1796968134,
+   "s": "knots: auto-harvest certs; topo +[knot-13n3080] (now 78 certified)"
+  },
+  {
+   "h": "efe5fbb",
+   "t": 1796968004,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "f451a33",
    "t": 1796967693,
@@ -1381,16 +1390,6 @@
   {
    "h": "669913b",
    "t": 1796965563,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "e767c00",
-   "t": 1796965252,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "1d47669",
-   "t": 1796964943,
    "s": "dashboard: refresh live data"
   }
  ],
@@ -1466,6 +1465,10 @@
   {
    "t": 1796965874,
    "n": 77
+  },
+  {
+   "t": 1796968322,
+   "n": 78
   }
  ],
  "repo": "FL1105/open-math-agent-work"
