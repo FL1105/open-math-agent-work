@@ -1,31 +1,31 @@
 {
- "generated_at": 1796949588,
- "certified": 74,
+ "generated_at": 1796949902,
+ "certified": 75,
  "target": 225,
- "open_remaining": 102,
+ "open_remaining": 101,
  "smooth_upgrades": 0,
  "by_prefix": {
   "11n": 3,
   "12n": 6,
-  "13n": 58,
+  "13n": 59,
   "13a": 6,
   "12a": 1
  },
  "by_tau_eps": {
   "(0,0)": 60,
   "(1,1)": 4,
-  "(-1,-1)": 10
+  "(-1,-1)": 11
  },
  "escalation": {
   "level": "6000 7",
-  "processed": 44,
-  "hits_this_pass": 6
+  "processed": 45,
+  "hits_this_pass": 7
  },
  "pass": {
   "level": "6000 7",
-  "total_open": 102,
-  "processed": 44,
-  "found": 6,
+  "total_open": 101,
+  "processed": 45,
+  "found": 7,
   "in_flight": [
    "13n295",
    "13a4693",
@@ -33,6 +33,11 @@
    "13n256"
   ],
   "recent": [
+   {
+    "k": "13n667",
+    "f": true,
+    "s": 954
+   },
    {
     "k": "13n514",
     "f": true,
@@ -157,21 +162,15 @@
     "k": "13a274",
     "f": false,
     "s": 1631
-   },
-   {
-    "k": "13a27",
-    "f": false,
-    "s": 1630
    }
   ],
-  "pending_count": 68,
+  "pending_count": 67,
   "pending_sample": [
    "13a4693",
    "13n256",
    "13n295",
    "13n541",
    "13n580",
-   "13n667",
    "13n736",
    "13n764",
    "13n849",
@@ -213,20 +212,26 @@
    "13n4260",
    "13n4290",
    "13n4323",
-   "13n4349"
+   "13n4349",
+   "13n4358"
   ]
  },
  "groups": {
-  "certified": 74,
+  "certified": 75,
   "obstructed_open": 49,
-  "nonobstructed_open": 102
+  "nonobstructed_open": 101
  },
  "bandslice": {
   "targets": 49,
-  "processed": 12,
+  "processed": 13,
   "hits": 0,
-  "in_flight": "13a3107",
+  "in_flight": "13a3517",
   "recent": [
+   {
+    "k": "13a3107",
+    "f": false,
+    "s": 1263
+   },
    {
     "k": "13a3051",
     "f": false,
@@ -288,9 +293,8 @@
     "s": 1206
    }
   ],
-  "pending_count": 37,
+  "pending_count": 36,
   "pending_sample": [
-   "13a3107",
    "13a3517",
    "13a4154",
    "13a4183",
@@ -570,7 +574,7 @@
   ],
   [
    "13a3107",
-   "f"
+   "k"
   ],
   [
    "13a3147",
@@ -602,7 +606,7 @@
   ],
   [
    "13a3517",
-   "o"
+   "f"
   ],
   [
    "13a4000",
@@ -690,7 +694,7 @@
   ],
   [
    "13n667",
-   "p"
+   "c"
   ],
   [
    "13n736",
@@ -1274,11 +1278,11 @@
   ]
  ],
  "library_counts": {
-  "c": 74,
-  "k": 46,
+  "c": 75,
+  "k": 47,
   "f": 5,
-  "o": 36,
-  "p": 64
+  "o": 35,
+  "p": 63
  },
  "ladder": {
   "records": {
@@ -1298,6 +1302,16 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "d062730",
+   "t": 1796949899,
+   "s": "knots: auto-harvest certs; topo +[knot-13n667] (now 75 certified)"
+  },
+  {
+   "h": "3f7f364",
+   "t": 1796949588,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "7a480bc",
    "t": 1796949277,
@@ -1336,16 +1350,6 @@
   {
    "h": "70d9b81",
    "t": 1796947414,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "a9a3dee",
-   "t": 1796947054,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "1cd3a19",
-   "t": 1796946772,
    "s": "dashboard: refresh live data"
   }
  ],
@@ -1389,6 +1393,10 @@
   {
    "t": 1796948969,
    "n": 74
+  },
+  {
+   "t": 1796949902,
+   "n": 75
   }
  ],
  "repo": "FL1105/open-math-agent-work"
