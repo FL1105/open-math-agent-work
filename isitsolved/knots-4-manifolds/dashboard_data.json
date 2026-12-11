@@ -1,5 +1,5 @@
 {
- "generated_at": 1796973304,
+ "generated_at": 1796973617,
  "certified": 80,
  "target": 225,
  "open_remaining": 96,
@@ -18,13 +18,13 @@
  },
  "escalation": {
   "level": "6000 7",
-  "processed": 82,
+  "processed": 83,
   "hits_this_pass": 12
  },
  "pass": {
   "level": "6000 7",
   "total_open": 96,
-  "processed": 82,
+  "processed": 83,
   "found": 12,
   "in_flight": [
    "13n4148",
@@ -33,6 +33,11 @@
    "13n4134"
   ],
   "recent": [
+   {
+    "k": "13n4260",
+    "f": false,
+    "s": 1877
+   },
    {
     "k": "13n3941",
     "f": true,
@@ -157,14 +162,9 @@
     "k": "13n1094",
     "f": false,
     "s": 1537
-   },
-   {
-    "k": "13n903",
-    "f": false,
-    "s": 1513
    }
   ],
-  "pending_count": 30,
+  "pending_count": 29,
   "pending_sample": [
    "13n4093",
    "13n4104",
@@ -172,7 +172,6 @@
    "13n4148",
    "13n4192",
    "13n4238",
-   "13n4260",
    "13n4290",
    "13n4323",
    "13n4349",
@@ -1098,7 +1097,7 @@
   ],
   [
    "13n4260",
-   "p"
+   "k"
   ],
   [
    "13n4283",
@@ -1307,9 +1306,9 @@
  ],
  "library_counts": {
   "c": 80,
-  "k": 98,
+  "k": 99,
   "f": 5,
-  "p": 26,
+  "p": 25,
   "o": 16
  },
  "ladder": {
@@ -1320,16 +1319,21 @@
    "R(3,11)": 46
   },
   "recent": [
-   "{\"slug\": \"ramsey-r311\", \"n\": 47, \"found\": false, \"tries\": 146536, \"sec\": 1200.0}",
-   "2026-12-11T06:16Z ramsey-r46 n=36 start",
    "{\"slug\": \"ramsey-r46\", \"n\": 36, \"found\": false, \"tries\": 307616, \"sec\": 1200.0}",
    "2026-12-11T06:36Z ramsey-r55 n=43 start",
    "{\"slug\": \"ramsey-r55\", \"n\": 43, \"found\": false, \"tries\": 176791, \"sec\": 1200.0}",
-   "2026-12-11T06:56Z ramsey-r310 n=40 start"
+   "2026-12-11T06:56Z ramsey-r310 n=40 start",
+   "{\"slug\": \"ramsey-r310\", \"n\": 40, \"found\": false, \"tries\": 220389, \"sec\": 1200.0}",
+   "2026-12-11T07:16Z ramsey-r311 n=47 start"
   ],
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "f6211c2",
+   "t": 1796973304,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "93191e0",
    "t": 1796972996,
@@ -1373,11 +1377,6 @@
   {
    "h": "e7dca26",
    "t": 1796970811,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "3e9a433",
-   "t": 1796970499,
    "s": "dashboard: refresh live data"
   }
  ],
