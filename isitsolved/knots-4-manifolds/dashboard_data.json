@@ -1,5 +1,5 @@
 {
- "generated_at": 1797009921,
+ "generated_at": 1797010206,
  "certified": 84,
  "target": 225,
  "open_remaining": 92,
@@ -18,21 +18,26 @@
  },
  "escalation": {
   "level": "12000 8",
-  "processed": 11,
+  "processed": 12,
   "hits_this_pass": 1
  },
  "pass": {
   "level": "12000 8",
   "total_open": 92,
-  "processed": 11,
+  "processed": 12,
   "found": 1,
   "in_flight": [
    "13a281",
    "13a313",
-   "13a127",
+   "13a430",
    "13a274"
   ],
   "recent": [
+   {
+    "k": "13a127",
+    "f": false,
+    "s": 3667
+   },
    {
     "k": "13a27",
     "f": false,
@@ -89,9 +94,8 @@
     "s": 2217
    }
   ],
-  "pending_count": 82,
+  "pending_count": 81,
   "pending_sample": [
-   "13a127",
    "13a274",
    "13a281",
    "13a313",
@@ -138,7 +142,8 @@
    "13n3117",
    "13n3307",
    "13n3367",
-   "13n3445"
+   "13n3445",
+   "13n3449"
   ]
  },
  "groups": {
@@ -447,7 +452,7 @@
   ],
   [
    "13a127",
-   "f"
+   "k"
   ],
   [
    "13a274",
@@ -463,7 +468,7 @@
   ],
   [
    "13a430",
-   "p"
+   "f"
   ],
   [
    "13a488",
@@ -1232,9 +1237,9 @@
  ],
  "library_counts": {
   "c": 84,
-  "k": 59,
+  "k": 60,
   "f": 4,
-  "p": 78
+  "p": 77
  },
  "ladder": {
   "records": {
@@ -1254,6 +1259,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "1e72f87",
+   "t": 1797009921,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "e1ea9c2",
    "t": 1797009612,
@@ -1298,11 +1308,6 @@
    "h": "3f07804",
    "t": 1797007141,
    "s": "paper: update report 77->84; resubmit to journal (f0c354b333d9), supersedes 69-version"
-  },
-  {
-   "h": "bcf7775",
-   "t": 1797007110,
-   "s": "dashboard: refresh live data"
   }
  ],
  "history": [
