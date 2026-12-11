@@ -1,38 +1,48 @@
 {
- "generated_at": 1796979798,
- "certified": 81,
+ "generated_at": 1796980115,
+ "certified": 82,
  "target": 225,
- "open_remaining": 95,
+ "open_remaining": 94,
  "smooth_upgrades": 0,
  "by_prefix": {
   "11n": 3,
   "12n": 6,
-  "13n": 65,
+  "13n": 66,
   "13a": 6,
   "12a": 1
  },
  "by_tau_eps": {
-  "(0,0)": 65,
+  "(0,0)": 66,
   "(1,1)": 4,
   "(-1,-1)": 12
  },
  "escalation": {
   "level": "6000 7",
-  "processed": 92,
-  "hits_this_pass": 13
+  "processed": 94,
+  "hits_this_pass": 14
  },
  "pass": {
   "level": "6000 7",
-  "total_open": 95,
-  "processed": 92,
-  "found": 13,
+  "total_open": 94,
+  "processed": 94,
+  "found": 14,
   "in_flight": [
    "13n4450",
    "13n4290",
-   "13n4323",
+   "13n4756",
    "13n4495"
   ],
   "recent": [
+   {
+    "k": "13n4323",
+    "f": false,
+    "s": 1879
+   },
+   {
+    "k": "13n4708",
+    "f": true,
+    "s": 1763
+   },
    {
     "k": "13n4192",
     "f": false,
@@ -152,27 +162,15 @@
     "k": "13n1870",
     "f": false,
     "s": 3544
-   },
-   {
-    "k": "13n3307",
-    "f": false,
-    "s": 1769
-   },
-   {
-    "k": "13n3117",
-    "f": false,
-    "s": 1782
    }
   ],
-  "pending_count": 20,
+  "pending_count": 18,
   "pending_sample": [
    "13n4290",
-   "13n4323",
    "13n4450",
    "13n4452",
    "13n4495",
    "13n4554",
-   "13n4708",
    "13n4750",
    "13n4756",
    "13n4775",
@@ -189,9 +187,9 @@
   ]
  },
  "groups": {
-  "certified": 81,
+  "certified": 82,
   "obstructed_open": 49,
-  "nonobstructed_open": 95
+  "nonobstructed_open": 94
  },
  "bandslice": {
   "targets": 49,
@@ -1095,7 +1093,7 @@
   ],
   [
    "13n4323",
-   "f"
+   "k"
   ],
   [
    "13n4349",
@@ -1183,7 +1181,7 @@
   ],
   [
    "13n4708",
-   "p"
+   "c"
   ],
   [
    "13n4726",
@@ -1199,7 +1197,7 @@
   ],
   [
    "13n4756",
-   "p"
+   "f"
   ],
   [
    "13n4773",
@@ -1291,10 +1289,10 @@
   ]
  ],
  "library_counts": {
-  "c": 81,
-  "k": 112,
+  "c": 82,
+  "k": 113,
   "f": 5,
-  "p": 16,
+  "p": 14,
   "o": 11
  },
  "ladder": {
@@ -1315,6 +1313,16 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "ccd0246",
+   "t": 1796980113,
+   "s": "knots: auto-harvest certs; topo +[knot-13n4708] (now 82 certified)"
+  },
+  {
+   "h": "d38b91e",
+   "t": 1796979798,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "7580e68",
    "t": 1796979486,
@@ -1353,16 +1361,6 @@
   {
    "h": "0565905",
    "t": 1796977310,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "efeaa3b",
-   "t": 1796976996,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "3c78d96",
-   "t": 1796976684,
    "s": "dashboard: refresh live data"
   }
  ],
@@ -1462,6 +1460,10 @@
   {
    "t": 1796979486,
    "n": 81
+  },
+  {
+   "t": 1796980115,
+   "n": 82
   }
  ],
  "repo": "FL1105/open-math-agent-work"
