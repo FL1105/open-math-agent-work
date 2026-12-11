@@ -1,5 +1,5 @@
 {
- "generated_at": 1796951767,
+ "generated_at": 1796952075,
  "certified": 77,
  "target": 225,
  "open_remaining": 99,
@@ -1300,16 +1300,21 @@
    "R(3,11)": 46
   },
   "recent": [
-   "{\"slug\": \"ramsey-r310\", \"n\": 40, \"found\": false, \"tries\": 276412, \"sec\": 1200.0}",
-   "2026-12-11T00:18Z ramsey-r311 n=47 start",
    "{\"slug\": \"ramsey-r311\", \"n\": 47, \"found\": false, \"tries\": 170417, \"sec\": 1200.0}",
    "2026-12-11T00:38Z ramsey-r46 n=36 start",
    "{\"slug\": \"ramsey-r46\", \"n\": 36, \"found\": false, \"tries\": 379813, \"sec\": 1200.0}",
-   "2026-12-11T00:58Z ramsey-r55 n=43 start"
+   "2026-12-11T00:58Z ramsey-r55 n=43 start",
+   "{\"slug\": \"ramsey-r55\", \"n\": 43, \"found\": false, \"tries\": 223013, \"sec\": 1200.0}",
+   "2026-12-11T01:18Z ramsey-r310 n=40 start"
   ],
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "9264033",
+   "t": 1796951767,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "2fea82b",
    "t": 1796951764,
@@ -1354,11 +1359,6 @@
    "h": "d062730",
    "t": 1796949899,
    "s": "knots: auto-harvest certs; topo +[knot-13n667] (now 75 certified)"
-  },
-  {
-   "h": "3f7f364",
-   "t": 1796949588,
-   "s": "dashboard: refresh live data"
   }
  ],
  "history": [
