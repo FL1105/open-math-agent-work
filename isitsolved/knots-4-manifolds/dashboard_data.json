@@ -1,5 +1,5 @@
 {
- "generated_at": 1796958222,
+ "generated_at": 1796958533,
  "certified": 77,
  "target": 225,
  "open_remaining": 99,
@@ -1331,6 +1331,11 @@
  },
  "recent_commits": [
   {
+   "h": "980e1fb",
+   "t": 1796958222,
+   "s": "dashboard: refresh live data"
+  },
+  {
    "h": "1a45667",
    "t": 1796957914,
    "s": "dashboard: refresh live data"
@@ -1373,11 +1378,6 @@
   {
    "h": "f7ff804",
    "t": 1796955436,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "be2301c",
-   "t": 1796955129,
    "s": "dashboard: refresh live data"
   }
  ],
