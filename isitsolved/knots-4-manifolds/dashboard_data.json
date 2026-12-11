@@ -1,5 +1,5 @@
 {
- "generated_at": 1796982560,
+ "generated_at": 1796982870,
  "certified": 82,
  "target": 225,
  "open_remaining": 94,
@@ -192,10 +192,15 @@
  },
  "bandslice": {
   "targets": 49,
-  "processed": 38,
+  "processed": 39,
   "hits": 0,
-  "in_flight": "13n4553",
+  "in_flight": "13n4600",
   "recent": [
+   {
+    "k": "13n4553",
+    "f": false,
+    "s": 1109
+   },
    {
     "k": "13n4478",
     "f": false,
@@ -320,16 +325,10 @@
     "k": "13a3517",
     "f": false,
     "s": 845
-   },
-   {
-    "k": "13a3107",
-    "f": false,
-    "s": 1263
    }
   ],
-  "pending_count": 11,
+  "pending_count": 10,
   "pending_sample": [
-   "13n4553",
    "13n4600",
    "13n4663",
    "13n4688",
@@ -1151,7 +1150,7 @@
   ],
   [
    "13n4553",
-   "f"
+   "k"
   ],
   [
    "13n4554",
@@ -1167,7 +1166,7 @@
   ],
   [
    "13n4600",
-   "o"
+   "f"
   ],
   [
    "13n4663",
@@ -1288,10 +1287,10 @@
  ],
  "library_counts": {
   "c": 82,
-  "k": 115,
+  "k": 116,
   "f": 5,
   "p": 13,
-  "o": 10
+  "o": 9
  },
  "ladder": {
   "records": {
@@ -1301,16 +1300,21 @@
    "R(3,11)": 46
   },
   "recent": [
-   "2026-12-11T08:55Z ramsey-r310 n=40 start",
-   "{\"slug\": \"ramsey-r310\", \"n\": 40, \"found\": false, \"tries\": 217651, \"sec\": 1200.0}",
    "2026-12-11T09:15Z ramsey-r311 n=47 start",
    "Killed",
    "2026-12-11T09:34Z ramsey-r46 n=36 start",
-   "2026-12-11T09:34Z ramsey-r310 n=40 start"
+   "2026-12-11T09:34Z ramsey-r310 n=40 start",
+   "{\"slug\": \"ramsey-r310\", \"n\": 40, \"found\": false, \"tries\": 216797, \"sec\": 1200.0}",
+   "2026-12-11T09:54Z ramsey-r311 n=47 start"
   ],
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "9f91e98",
+   "t": 1796982560,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "8c23b1a",
    "t": 1796982247,
@@ -1355,11 +1359,6 @@
    "h": "ccd0246",
    "t": 1796980113,
    "s": "knots: auto-harvest certs; topo +[knot-13n4708] (now 82 certified)"
-  },
-  {
-   "h": "d38b91e",
-   "t": 1796979798,
-   "s": "dashboard: refresh live data"
   }
  ],
  "history": [
@@ -1461,6 +1460,10 @@
   },
   {
    "t": 1796980115,
+   "n": 82
+  },
+  {
+   "t": 1796982870,
    "n": 82
   }
  ],
