@@ -1,5 +1,5 @@
 {
- "generated_at": 1796979176,
+ "generated_at": 1796979486,
  "certified": 81,
  "target": 225,
  "open_remaining": 95,
@@ -195,10 +195,15 @@
  },
  "bandslice": {
   "targets": 49,
-  "processed": 36,
+  "processed": 37,
   "hits": 0,
-  "in_flight": "13n4467",
+  "in_flight": "13n4478",
   "recent": [
+   {
+    "k": "13n4467",
+    "f": false,
+    "s": 1134
+   },
    {
     "k": "13n4454",
     "f": false,
@@ -323,16 +328,10 @@
     "k": "13a3051",
     "f": false,
     "s": 1291
-   },
-   {
-    "k": "13a3050",
-    "f": false,
-    "s": 1218
    }
   ],
-  "pending_count": 13,
+  "pending_count": 12,
   "pending_sample": [
-   "13n4467",
    "13n4478",
    "13n4553",
    "13n4600",
@@ -1140,7 +1139,7 @@
   ],
   [
    "13n4467",
-   "f"
+   "k"
   ],
   [
    "13n4468",
@@ -1148,7 +1147,7 @@
   ],
   [
    "13n4478",
-   "o"
+   "f"
   ],
   [
    "13n4495",
@@ -1293,10 +1292,10 @@
  ],
  "library_counts": {
   "c": 81,
-  "k": 111,
+  "k": 112,
   "f": 5,
   "p": 16,
-  "o": 12
+  "o": 11
  },
  "ladder": {
   "records": {
@@ -1306,16 +1305,21 @@
    "R(3,11)": 46
   },
   "recent": [
-   "{\"slug\": \"ramsey-r310\", \"n\": 40, \"found\": false, \"tries\": 226472, \"sec\": 1200.0}",
-   "2026-12-11T07:55Z ramsey-r311 n=47 start",
    "{\"slug\": \"ramsey-r311\", \"n\": 47, \"found\": false, \"tries\": 145328, \"sec\": 1200.0}",
    "2026-12-11T08:15Z ramsey-r46 n=36 start",
    "{\"slug\": \"ramsey-r46\", \"n\": 36, \"found\": false, \"tries\": 305600, \"sec\": 1200.0}",
-   "2026-12-11T08:35Z ramsey-r55 n=43 start"
+   "2026-12-11T08:35Z ramsey-r55 n=43 start",
+   "{\"slug\": \"ramsey-r55\", \"n\": 43, \"found\": false, \"tries\": 177708, \"sec\": 1200.0}",
+   "2026-12-11T08:55Z ramsey-r310 n=40 start"
   ],
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "a982734",
+   "t": 1796979176,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "76cf27b",
    "t": 1796978864,
@@ -1359,11 +1363,6 @@
   {
    "h": "0746867",
    "t": 1796976374,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "e737c44",
-   "t": 1796976063,
    "s": "dashboard: refresh live data"
   }
  ],
@@ -1458,6 +1457,10 @@
   },
   {
    "t": 1796976684,
+   "n": 81
+  },
+  {
+   "t": 1796979486,
    "n": 81
   }
  ],
