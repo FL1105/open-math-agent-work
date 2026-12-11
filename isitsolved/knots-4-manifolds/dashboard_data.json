@@ -1,5 +1,5 @@
 {
- "generated_at": 1796965563,
+ "generated_at": 1796965874,
  "certified": 77,
  "target": 225,
  "open_remaining": 99,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "6000 7",
-  "processed": 70,
+  "processed": 72,
   "hits_this_pass": 9
  },
  "pass": {
   "level": "6000 7",
   "total_open": 99,
-  "processed": 70,
+  "processed": 72,
   "found": 9,
   "in_flight": [
-   "13n2658",
+   "13n3941",
    "13n3455",
    "13n3367",
    "13n3080"
   ],
   "recent": [
+   {
+    "k": "13n2658",
+    "f": false,
+    "s": 1796
+   },
+   {
+    "k": "13n3445",
+    "f": false,
+    "s": 1819
+   },
    {
     "k": "13n3449",
     "f": false,
@@ -152,24 +162,12 @@
     "k": "13n256",
     "f": false,
     "s": 1510
-   },
-   {
-    "k": "13a4693",
-    "f": false,
-    "s": 1546
-   },
-   {
-    "k": "13n667",
-    "f": true,
-    "s": 954
    }
   ],
-  "pending_count": 42,
+  "pending_count": 40,
   "pending_sample": [
-   "13n2658",
    "13n3080",
    "13n3367",
-   "13n3445",
    "13n3455",
    "13n3628",
    "13n3804",
@@ -900,7 +898,7 @@
   ],
   [
    "13n2658",
-   "f"
+   "k"
   ],
   [
    "13n2743",
@@ -968,7 +966,7 @@
   ],
   [
    "13n3445",
-   "p"
+   "k"
   ],
   [
    "13n3449",
@@ -1044,7 +1042,7 @@
   ],
   [
    "13n3941",
-   "p"
+   "f"
   ],
   [
    "13n3944",
@@ -1325,10 +1323,10 @@
  ],
  "library_counts": {
   "c": 77,
-  "k": 83,
+  "k": 85,
   "f": 5,
   "o": 22,
-  "p": 38
+  "p": 36
  },
  "ladder": {
   "records": {
@@ -1348,6 +1346,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "669913b",
+   "t": 1796965563,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "e767c00",
    "t": 1796965252,
@@ -1392,11 +1395,6 @@
    "h": "d032dcd",
    "t": 1796963079,
    "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "0231b55",
-   "t": 1796962886,
-   "s": "save point: per-knot certification ledger (CHECKLIST.md) + report updated to 77 certs"
   }
  ],
  "history": [
@@ -1466,6 +1464,10 @@
   },
   {
    "t": 1796963079,
+   "n": 77
+  },
+  {
+   "t": 1796965874,
    "n": 77
   }
  ],
