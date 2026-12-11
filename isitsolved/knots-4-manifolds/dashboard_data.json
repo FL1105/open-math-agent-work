@@ -1,38 +1,43 @@
 {
- "generated_at": 1797016117,
- "certified": 84,
+ "generated_at": 1797016436,
+ "certified": 85,
  "target": 225,
- "open_remaining": 92,
+ "open_remaining": 91,
  "smooth_upgrades": 0,
  "by_prefix": {
   "11n": 4,
   "12n": 6,
   "13n": 67,
-  "13a": 6,
+  "13a": 7,
   "12a": 1
  },
  "by_tau_eps": {
-  "(0,0)": 68,
+  "(0,0)": 69,
   "(1,1)": 4,
   "(-1,-1)": 12
  },
  "escalation": {
   "level": "12000 8",
-  "processed": 15,
-  "hits_this_pass": 1
+  "processed": 16,
+  "hits_this_pass": 2
  },
  "pass": {
   "level": "12000 8",
-  "total_open": 92,
-  "processed": 15,
-  "found": 1,
+  "total_open": 91,
+  "processed": 16,
+  "found": 2,
   "in_flight": [
-   "13a1351",
    "13a1668",
+   "13a1835",
    "13a430",
-   "13a488"
+   "13a1351"
   ],
   "recent": [
+   {
+    "k": "13a488",
+    "f": true,
+    "s": 2269
+   },
    {
     "k": "13a281",
     "f": false,
@@ -109,10 +114,9 @@
     "s": 2217
    }
   ],
-  "pending_count": 78,
+  "pending_count": 77,
   "pending_sample": [
    "13a430",
-   "13a488",
    "13a1351",
    "13a1668",
    "13a1835",
@@ -158,13 +162,14 @@
    "13n3449",
    "13n3455",
    "13n3628",
-   "13n3804"
+   "13n3804",
+   "13n3958"
   ]
  },
  "groups": {
-  "certified": 84,
+  "certified": 85,
   "obstructed_open": 49,
-  "nonobstructed_open": 92
+  "nonobstructed_open": 91
  },
  "bandslice": {
   "targets": 49,
@@ -487,7 +492,7 @@
   ],
   [
    "13a488",
-   "f"
+   "c"
   ],
   [
    "13a903",
@@ -507,7 +512,7 @@
   ],
   [
    "13a1835",
-   "p"
+   "f"
   ],
   [
    "13a2028",
@@ -1251,10 +1256,10 @@
   ]
  ],
  "library_counts": {
-  "c": 84,
+  "c": 85,
   "k": 63,
   "f": 4,
-  "p": 74
+  "p": 73
  },
  "ladder": {
   "records": {
@@ -1264,16 +1269,26 @@
    "R(3,11)": 46
   },
   "recent": [
-   "{\"slug\": \"ramsey-r311\", \"n\": 47, \"found\": false, \"tries\": 177888, \"sec\": 1200.0}",
-   "2026-12-11T18:10Z ramsey-r46 n=36 start",
    "{\"slug\": \"ramsey-r46\", \"n\": 36, \"found\": false, \"tries\": 353143, \"sec\": 1200.0}",
    "2026-12-11T18:30Z ramsey-r55 n=43 start",
    "{\"slug\": \"ramsey-r55\", \"n\": 43, \"found\": false, \"tries\": 218458, \"sec\": 1200.0}",
-   "2026-12-11T18:50Z ramsey-r310 n=40 start"
+   "2026-12-11T18:50Z ramsey-r310 n=40 start",
+   "{\"slug\": \"ramsey-r310\", \"n\": 40, \"found\": false, \"tries\": 261400, \"sec\": 1200.0}",
+   "2026-12-11T19:10Z ramsey-r311 n=47 start"
   ],
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "150ee2c",
+   "t": 1797016372,
+   "s": "knots: auto-harvest certs; topo +[knot-13a488] (now 85 certified)"
+  },
+  {
+   "h": "b0e1ffc",
+   "t": 1797016117,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "77e4c50",
    "t": 1797015807,
@@ -1312,16 +1327,6 @@
   {
    "h": "49f9b4b",
    "t": 1797013620,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "a262a45",
-   "t": 1797013306,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "dd0ba5c",
-   "t": 1797012995,
    "s": "dashboard: refresh live data"
   }
  ],
@@ -1481,6 +1486,10 @@
   {
    "t": 1797015180,
    "n": 84
+  },
+  {
+   "t": 1797016436,
+   "n": 85
   }
  ],
  "repo": "FL1105/open-math-agent-work"
