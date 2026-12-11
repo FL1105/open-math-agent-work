@@ -1,5 +1,5 @@
 {
- "generated_at": 1796990932,
+ "generated_at": 1796991245,
  "certified": 82,
  "target": 225,
  "open_remaining": 94,
@@ -1282,16 +1282,21 @@
    "R(3,11)": 46
   },
   "recent": [
-   "2026-12-11T11:14Z ramsey-r311 n=47 start",
-   "Killed",
    "2026-12-11T11:32Z ramsey-r46 n=36 start",
    "2026-12-11T11:33Z ramsey-r310 n=40 start",
    "{\"slug\": \"ramsey-r310\", \"n\": 40, \"found\": false, \"tries\": 206677, \"sec\": 1200.0}",
-   "2026-12-11T11:53Z ramsey-r311 n=47 start"
+   "2026-12-11T11:53Z ramsey-r311 n=47 start",
+   "{\"slug\": \"ramsey-r311\", \"n\": 47, \"found\": false, \"tries\": 134424, \"sec\": 1200.0}",
+   "2026-12-11T12:13Z ramsey-r46 n=36 start"
   ],
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "5cfec35",
+   "t": 1796990932,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "21f2e88",
    "t": 1796990622,
@@ -1335,11 +1340,6 @@
   {
    "h": "0614f7e",
    "t": 1796988171,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "3b96a2c",
-   "t": 1796987859,
    "s": "dashboard: refresh live data"
   }
  ],
@@ -1454,6 +1454,10 @@
   },
   {
    "t": 1796988481,
+   "n": 82
+  },
+  {
+   "t": 1796991245,
    "n": 82
   }
  ],
