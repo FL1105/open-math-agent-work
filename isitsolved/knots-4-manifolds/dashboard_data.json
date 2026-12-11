@@ -1,5 +1,5 @@
 {
- "generated_at": 1796965252,
+ "generated_at": 1796965563,
  "certified": 77,
  "target": 225,
  "open_remaining": 99,
@@ -18,13 +18,13 @@
  },
  "escalation": {
   "level": "6000 7",
-  "processed": 69,
+  "processed": 70,
   "hits_this_pass": 9
  },
  "pass": {
   "level": "6000 7",
   "total_open": 99,
-  "processed": 69,
+  "processed": 70,
   "found": 9,
   "in_flight": [
    "13n2658",
@@ -33,6 +33,11 @@
    "13n3080"
   ],
   "recent": [
+   {
+    "k": "13n3449",
+    "f": false,
+    "s": 1696
+   },
    {
     "k": "13n1870",
     "f": false,
@@ -157,20 +162,14 @@
     "k": "13n667",
     "f": true,
     "s": 954
-   },
-   {
-    "k": "13n514",
-    "f": true,
-    "s": 196
    }
   ],
-  "pending_count": 43,
+  "pending_count": 42,
   "pending_sample": [
    "13n2658",
    "13n3080",
    "13n3367",
    "13n3445",
-   "13n3449",
    "13n3455",
    "13n3628",
    "13n3804",
@@ -973,7 +972,7 @@
   ],
   [
    "13n3449",
-   "p"
+   "k"
   ],
   [
    "13n3455",
@@ -1326,10 +1325,10 @@
  ],
  "library_counts": {
   "c": 77,
-  "k": 82,
+  "k": 83,
   "f": 5,
   "o": 22,
-  "p": 39
+  "p": 38
  },
  "ladder": {
   "records": {
@@ -1349,6 +1348,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "e767c00",
+   "t": 1796965252,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "1d47669",
    "t": 1796964943,
@@ -1393,11 +1397,6 @@
    "h": "0231b55",
    "t": 1796962886,
    "s": "save point: per-knot certification ledger (CHECKLIST.md) + report updated to 77 certs"
-  },
-  {
-   "h": "e549272",
-   "t": 1796962768,
-   "s": "dashboard: refresh live data"
   }
  ],
  "history": [
