@@ -1,5 +1,5 @@
 {
- "generated_at": 1797010206,
+ "generated_at": 1797010497,
  "certified": 84,
  "target": 225,
  "open_remaining": 92,
@@ -1249,16 +1249,21 @@
    "R(3,11)": 46
   },
   "recent": [
-   "{\"slug\": \"ramsey-r46\", \"n\": 36, \"found\": false, \"tries\": 390084, \"sec\": 1200.0}",
-   "2026-12-11T16:31Z ramsey-r55 n=43 start",
-   "{\"slug\": \"ramsey-r55\", \"n\": 43, \"found\": false, \"tries\": 229494, \"sec\": 1200.0}",
    "2026-12-11T16:51Z ramsey-r310 n=40 start",
    "{\"slug\": \"ramsey-r310\", \"n\": 40, \"found\": false, \"tries\": 282717, \"sec\": 1200.0}",
-   "2026-12-11T17:11Z ramsey-r311 n=47 start"
+   "2026-12-11T17:11Z ramsey-r311 n=47 start",
+   "Killed",
+   "2026-12-11T17:30Z ramsey-r46 n=36 start",
+   "2026-12-11T17:30Z ramsey-r310 n=40 start"
   ],
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "22adfa6",
+   "t": 1797010207,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "1e72f87",
    "t": 1797009921,
@@ -1303,11 +1308,6 @@
    "h": "006d009",
    "t": 1797007426,
    "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "3f07804",
-   "t": 1797007141,
-   "s": "paper: update report 77->84; resubmit to journal (f0c354b333d9), supersedes 69-version"
   }
  ],
  "history": [
