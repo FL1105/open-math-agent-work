@@ -1,5 +1,5 @@
 {
- "generated_at": 1797001201,
+ "generated_at": 1797001514,
  "certified": 84,
  "target": 225,
  "open_remaining": 92,
@@ -18,21 +18,26 @@
  },
  "escalation": {
   "level": "12000 8",
-  "processed": 3,
+  "processed": 4,
   "hits_this_pass": 1
  },
  "pass": {
   "level": "12000 8",
   "total_open": 92,
-  "processed": 3,
+  "processed": 4,
   "found": 1,
   "in_flight": [
    "12a948",
    "12n208",
    "12a884",
-   "12a933"
+   "12n764"
   ],
   "recent": [
+   {
+    "k": "12a933",
+    "f": false,
+    "s": 3120
+   },
    {
     "k": "11n178",
     "f": false,
@@ -49,10 +54,9 @@
     "s": 2217
    }
   ],
-  "pending_count": 90,
+  "pending_count": 89,
   "pending_sample": [
    "12a884",
-   "12a933",
    "12a948",
    "12n208",
    "12n255",
@@ -98,7 +102,8 @@
    "13n1686",
    "13n1782",
    "13n1870",
-   "13n1909"
+   "13n1909",
+   "13n2083"
   ]
  },
  "groups": {
@@ -327,7 +332,7 @@
   ],
   [
    "12a933",
-   "f"
+   "k"
   ],
   [
    "12a948",
@@ -379,7 +384,7 @@
   ],
   [
    "12n764",
-   "p"
+   "f"
   ],
   [
    "12n775",
@@ -1192,9 +1197,9 @@
  ],
  "library_counts": {
   "c": 84,
-  "k": 51,
+  "k": 52,
   "f": 4,
-  "p": 86
+  "p": 85
  },
  "ladder": {
   "records": {
@@ -1214,6 +1219,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "f36349f",
+   "t": 1797001201,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "cba4f94",
    "t": 1797000889,
@@ -1258,11 +1268,6 @@
    "h": "291d476",
    "t": 1796998392,
    "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "e5600b4",
-   "t": 1796998329,
-   "s": "knots: auto-harvest certs; topo +[knot-11n177] (now 84 certified)"
   }
  ],
  "history": [
