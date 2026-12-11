@@ -1,5 +1,5 @@
 {
- "generated_at": 1797002137,
+ "generated_at": 1797002471,
  "certified": 84,
  "target": 225,
  "open_remaining": 92,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "12000 8",
-  "processed": 4,
+  "processed": 6,
   "hits_this_pass": 1
  },
  "pass": {
   "level": "12000 8",
   "total_open": 92,
-  "processed": 4,
+  "processed": 6,
   "found": 1,
   "in_flight": [
-   "12a948",
+   "12n775",
    "12n208",
-   "12a884",
+   "12n255",
    "12n764"
   ],
   "recent": [
+   {
+    "k": "12a948",
+    "f": false,
+    "s": 3158
+   },
+   {
+    "k": "12a884",
+    "f": false,
+    "s": 3239
+   },
    {
     "k": "12a933",
     "f": false,
@@ -54,10 +64,8 @@
     "s": 2217
    }
   ],
-  "pending_count": 89,
+  "pending_count": 87,
   "pending_sample": [
-   "12a884",
-   "12a948",
    "12n208",
    "12n255",
    "12n764",
@@ -103,7 +111,9 @@
    "13n1782",
    "13n1870",
    "13n1909",
-   "13n2083"
+   "13n2083",
+   "13n2658",
+   "13n2829"
   ]
  },
  "groups": {
@@ -328,7 +338,7 @@
   ],
   [
    "12a884",
-   "f"
+   "k"
   ],
   [
    "12a933",
@@ -336,7 +346,7 @@
   ],
   [
    "12a948",
-   "f"
+   "k"
   ],
   [
    "12a976",
@@ -364,7 +374,7 @@
   ],
   [
    "12n255",
-   "p"
+   "f"
   ],
   [
    "12n371",
@@ -388,7 +398,7 @@
   ],
   [
    "12n775",
-   "p"
+   "f"
   ],
   [
    "12n808",
@@ -1197,9 +1207,9 @@
  ],
  "library_counts": {
   "c": 84,
-  "k": 52,
+  "k": 54,
   "f": 4,
-  "p": 85
+  "p": 83
  },
  "ladder": {
   "records": {
@@ -1219,6 +1229,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "19209f8",
+   "t": 1797002137,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "97ee1b9",
    "t": 1797001824,
@@ -1262,11 +1277,6 @@
   {
    "h": "b3a3abe",
    "t": 1796999330,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "a550d67",
-   "t": 1796999017,
    "s": "dashboard: refresh live data"
   }
  ],
