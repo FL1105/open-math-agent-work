@@ -1,5 +1,5 @@
 {
- "generated_at": 1796997138,
+ "generated_at": 1796997451,
  "certified": 83,
  "target": 225,
  "open_remaining": 93,
@@ -92,10 +92,15 @@
  },
  "bandslice": {
   "targets": 49,
-  "processed": 48,
+  "processed": 49,
   "hits": 0,
-  "in_flight": "13n5047",
+  "in_flight": null,
   "recent": [
+   {
+    "k": "13n5047",
+    "f": false,
+    "s": 1352
+   },
    {
     "k": "13n4935",
     "f": false,
@@ -220,17 +225,10 @@
     "k": "13n3299",
     "f": false,
     "s": 1156
-   },
-   {
-    "k": "13n3045",
-    "f": false,
-    "s": 1163
    }
   ],
-  "pending_count": 1,
-  "pending_sample": [
-   "13n5047"
-  ],
+  "pending_count": 0,
+  "pending_sample": [],
   "queue_sample": [
    "12a116",
    "12a571",
@@ -1169,7 +1167,7 @@
   ],
   [
    "13n5047",
-   "f"
+   "k"
   ],
   [
    "13n5079",
@@ -1178,8 +1176,8 @@
  ],
  "library_counts": {
   "c": 83,
-  "f": 5,
-  "k": 48,
+  "f": 4,
+  "k": 49,
   "p": 89
  },
  "ladder": {
@@ -1200,6 +1198,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "6ab96ac",
+   "t": 1796997138,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "27df2de",
    "t": 1796996828,
@@ -1244,11 +1247,6 @@
    "h": "f6446f5",
    "t": 1796994374,
    "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "03aeea9",
-   "t": 1796994372,
-   "s": "knots: auto-harvest certs; topo +[knot-13n4916] (now 83 certified)"
   }
  ],
  "history": [
