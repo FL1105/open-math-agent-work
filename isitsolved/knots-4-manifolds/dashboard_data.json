@@ -1,5 +1,5 @@
 {
- "generated_at": 1796969879,
+ "generated_at": 1796970190,
  "certified": 79,
  "target": 225,
  "open_remaining": 97,
@@ -18,21 +18,26 @@
  },
  "escalation": {
   "level": "6000 7",
-  "processed": 77,
+  "processed": 78,
   "hits_this_pass": 11
  },
  "pass": {
   "level": "6000 7",
   "total_open": 97,
-  "processed": 77,
+  "processed": 78,
   "found": 11,
   "in_flight": [
    "13n3455",
-   "13n3367",
+   "13n4148",
    "13n4093",
    "13n3941"
   ],
   "recent": [
+   {
+    "k": "13n3367",
+    "f": false,
+    "s": 1815
+   },
    {
     "k": "13n4117",
     "f": true,
@@ -157,16 +162,10 @@
     "k": "13n1255",
     "f": false,
     "s": 1510
-   },
-   {
-    "k": "13n580",
-    "f": false,
-    "s": 1553
    }
   ],
-  "pending_count": 35,
+  "pending_count": 34,
   "pending_sample": [
-   "13n3367",
    "13n3455",
    "13n3941",
    "13n3958",
@@ -210,10 +209,15 @@
  },
  "bandslice": {
   "targets": 49,
-  "processed": 29,
+  "processed": 30,
   "hits": 0,
-  "in_flight": "13n3505",
+  "in_flight": "13n3548",
   "recent": [
+   {
+    "k": "13n3505",
+    "f": false,
+    "s": 1399
+   },
    {
     "k": "13n3496",
     "f": false,
@@ -338,16 +342,10 @@
     "k": "12n615",
     "f": false,
     "s": 1224
-   },
-   {
-    "k": "12n219",
-    "f": false,
-    "s": 1244
    }
   ],
-  "pending_count": 20,
+  "pending_count": 19,
   "pending_sample": [
-   "13n3505",
    "13n3548",
    "13n3664",
    "13n3944",
@@ -946,7 +944,7 @@
   ],
   [
    "13n3367",
-   "f"
+   "k"
   ],
   [
    "13n3382",
@@ -978,7 +976,7 @@
   ],
   [
    "13n3505",
-   "f"
+   "k"
   ],
   [
    "13n3534",
@@ -986,7 +984,7 @@
   ],
   [
    "13n3548",
-   "o"
+   "f"
   ],
   [
    "13n3628",
@@ -1086,7 +1084,7 @@
   ],
   [
    "13n4148",
-   "p"
+   "f"
   ],
   [
    "13n4177",
@@ -1315,10 +1313,10 @@
  ],
  "library_counts": {
   "c": 79,
-  "k": 91,
+  "k": 93,
   "f": 5,
-  "o": 19,
-  "p": 31
+  "o": 18,
+  "p": 30
  },
  "ladder": {
   "records": {
@@ -1338,6 +1336,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "43cd6b6",
+   "t": 1796969879,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "f2fb3a3",
    "t": 1796969816,
@@ -1381,11 +1384,6 @@
   {
    "h": "f451a33",
    "t": 1796967693,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "ab8075c",
-   "t": 1796967401,
    "s": "dashboard: refresh live data"
   }
  ],
