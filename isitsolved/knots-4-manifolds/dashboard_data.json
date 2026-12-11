@@ -1,5 +1,5 @@
 {
- "generated_at": 1797016436,
+ "generated_at": 1797016750,
  "certified": 85,
  "target": 225,
  "open_remaining": 91,
@@ -1280,6 +1280,11 @@
  },
  "recent_commits": [
   {
+   "h": "b556e63",
+   "t": 1797016436,
+   "s": "dashboard: refresh live data"
+  },
+  {
    "h": "150ee2c",
    "t": 1797016372,
    "s": "knots: auto-harvest certs; topo +[knot-13a488] (now 85 certified)"
@@ -1322,11 +1327,6 @@
   {
    "h": "860a8fe",
    "t": 1797013933,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "49f9b4b",
-   "t": 1797013620,
    "s": "dashboard: refresh live data"
   }
  ],
