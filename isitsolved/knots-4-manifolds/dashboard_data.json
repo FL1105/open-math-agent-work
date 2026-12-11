@@ -1,5 +1,5 @@
 {
- "generated_at": 1797013620,
+ "generated_at": 1797013933,
  "certified": 84,
  "target": 225,
  "open_remaining": 92,
@@ -18,21 +18,36 @@
  },
  "escalation": {
   "level": "12000 8",
-  "processed": 12,
+  "processed": 15,
   "hits_this_pass": 1
  },
  "pass": {
   "level": "12000 8",
   "total_open": 92,
-  "processed": 12,
+  "processed": 15,
   "found": 1,
   "in_flight": [
-   "13a281",
-   "13a313",
+   "13a1351",
+   "13a1668",
    "13a430",
-   "13a274"
+   "13a488"
   ],
   "recent": [
+   {
+    "k": "13a281",
+    "f": false,
+    "s": 3694
+   },
+   {
+    "k": "13a274",
+    "f": false,
+    "s": 3685
+   },
+   {
+    "k": "13a313",
+    "f": false,
+    "s": 3586
+   },
    {
     "k": "13a127",
     "f": false,
@@ -94,11 +109,8 @@
     "s": 2217
    }
   ],
-  "pending_count": 81,
+  "pending_count": 78,
   "pending_sample": [
-   "13a274",
-   "13a281",
-   "13a313",
    "13a430",
    "13a488",
    "13a1351",
@@ -143,7 +155,10 @@
    "13n3307",
    "13n3367",
    "13n3445",
-   "13n3449"
+   "13n3449",
+   "13n3455",
+   "13n3628",
+   "13n3804"
   ]
  },
  "groups": {
@@ -456,15 +471,15 @@
   ],
   [
    "13a274",
-   "f"
+   "k"
   ],
   [
    "13a281",
-   "f"
+   "k"
   ],
   [
    "13a313",
-   "f"
+   "k"
   ],
   [
    "13a430",
@@ -472,7 +487,7 @@
   ],
   [
    "13a488",
-   "p"
+   "f"
   ],
   [
    "13a903",
@@ -484,11 +499,11 @@
   ],
   [
    "13a1351",
-   "p"
+   "f"
   ],
   [
    "13a1668",
-   "p"
+   "f"
   ],
   [
    "13a1835",
@@ -1237,9 +1252,9 @@
  ],
  "library_counts": {
   "c": 84,
-  "k": 60,
+  "k": 63,
   "f": 4,
-  "p": 77
+  "p": 74
  },
  "ladder": {
   "records": {
@@ -1249,16 +1264,21 @@
    "R(3,11)": 46
   },
   "recent": [
-   "2026-12-11T17:30Z ramsey-r46 n=36 start",
-   "2026-12-11T17:30Z ramsey-r310 n=40 start",
    "{\"slug\": \"ramsey-r310\", \"n\": 40, \"found\": false, \"tries\": 290702, \"sec\": 1200.0}",
    "2026-12-11T17:50Z ramsey-r311 n=47 start",
    "{\"slug\": \"ramsey-r311\", \"n\": 47, \"found\": false, \"tries\": 177888, \"sec\": 1200.0}",
-   "2026-12-11T18:10Z ramsey-r46 n=36 start"
+   "2026-12-11T18:10Z ramsey-r46 n=36 start",
+   "{\"slug\": \"ramsey-r46\", \"n\": 36, \"found\": false, \"tries\": 353143, \"sec\": 1200.0}",
+   "2026-12-11T18:30Z ramsey-r55 n=43 start"
   ],
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "49f9b4b",
+   "t": 1797013620,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "a262a45",
    "t": 1797013306,
@@ -1302,11 +1322,6 @@
   {
    "h": "9a0f4c6",
    "t": 1797010809,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "0f97d7b",
-   "t": 1797010497,
    "s": "dashboard: refresh live data"
   }
  ],
