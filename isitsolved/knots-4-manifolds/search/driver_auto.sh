@@ -68,8 +68,17 @@ autoverify() {
     ok=$(printf '%s' "$res" | python3 -c "import sys,json
 try: print(json.load(sys.stdin).get('OK'))
 except Exception: print('ERR')" 2>/dev/null)
-    if [ "$ok" = "True" ]; then printf '%s\n' "$res" >> "$VC"; touch "vdone/$task"
-    else printf '{\"task\":\"%s\",\"bad\":1}\n' "$task" >> verify_fail.log; touch "vdone/$task"; mv "twtopo_$task.json" "rejected_twtopo_$task.json" 2>/dev/null; fi
+    # DUAL-PATH GATE (B4): accept only if verify_topo AND the independent Seifert
+    # cross-verifier (crossverify.py) both pass; any dissent rejects + alarms.
+    xout=$(timeout 900 python3 "$CD/search/crossverify.py" "$task" 2>/dev/null)
+    xbad=$(printf '%s' "$xout" | grep -c '"OK": false\|"OK": null\|"err"')
+    xgood=$(printf '%s' "$xout" | grep -c '"OK": true')
+    if [ "$ok" = "True" ] && [ "$xbad" = "0" ] && [ "$xgood" -ge 1 ]; then
+      printf '%s\n' "$res" >> "$VC"; touch "vdone/$task"
+    else
+      printf '{\"task\":\"%s\",\"bad\":1,\"vt_ok\":\"%s\",\"xbad\":%s,\"xgood\":%s}\n' "$task" "$ok" "$xbad" "$xgood" >> verify_fail.log
+      touch "vdone/$task"; mv "twtopo_$task.json" "rejected_twtopo_$task.json" 2>/dev/null
+    fi
   done
 }
 

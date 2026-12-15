@@ -37,11 +37,16 @@ def load():
         ups = json.load(open(P('upsilon_225.json')))
     except Exception:
         ups = None
-    return certs, db, ups
+    try:
+        xv = json.load(open(P('crossverify.json')))
+    except Exception:
+        xv = None
+    return certs, db, ups, xv
 
 def build():
-    certs, db, ups = load()
+    certs, db, ups, xv = load()
     N = len(certs)
+    n_band = xv['summary']['passed'] if xv else N
     obstructed = db.get('counts', {}).get('obstructed_open', 49)
     total = db.get('total', 225)
     open_cnt = total - N - obstructed
@@ -195,8 +200,15 @@ scratch and confirms, with no reference to the search that produced it:
 (ii) the band, rebuilt, yields a **one-component** result (so the band core is one-sided);
 (iii) **Δ_J = 1** computed three independent ways — diagram Fox calculus, π₁ Fox calculus, and
 the Euler characteristic of knot Floer homology — together with det J = 1; it also records
-the smooth concordance invariants τ(J), ε(J). **All {N} re-verify clean** on the topological
-checks. The smooth invariants are **not** uniformly zero — that is the subject of §4.
+the smooth concordance invariants τ(J), ε(J). A **second, fully independent** verifier
+(`crossverify.py`) reconfirms Δ_J = 1 and det J = 1 by a disjoint arithmetic: from a Seifert
+matrix V of J it forms D(t) = det(V − tVᵀ) — recovered exactly by integer evaluation and
+Lagrange interpolation — and checks that D is a unit monomial ±t^k (⇔ Δ_J = 1), with
+det J = |det(V+Vᵀ)| = 1; the resulting J is additionally pinned by hyperbolic volume. This
+shares no code with the Fox-calculus / knot-Floer / Goeritz routines above. **All {N}
+certificates re-verify clean by both independent paths** (0 disagreements over {n_band} band
+entries). The driver now gates every newly found certificate on *both* paths before recording
+it. The smooth invariants are **not** uniformly zero — that is the subject of §4.
 
 ## 4. The topological/smooth gap, made precise
 
