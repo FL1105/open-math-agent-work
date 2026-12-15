@@ -1,5 +1,5 @@
 {
- "generated_at": 1797355366,
+ "generated_at": 1797355680,
  "certified": 85,
  "target": 225,
  "open_remaining": 91,
@@ -200,6 +200,81 @@
   "certified": 85,
   "obstructed_open": 49,
   "nonobstructed_open": 91
+ },
+ "partners": [
+  {
+   "J": "[]",
+   "knots": 37,
+   "note": ""
+  },
+  {
+   "J": "[11_51(0,0), K11n34(0,0)]",
+   "knots": 22,
+   "note": "topological only (Conway knot \u2014 not smoothly slice)"
+  },
+  {
+   "J": "[K13n866(0,0)]",
+   "knots": 6,
+   "note": "topological only (genus 1)"
+  },
+  {
+   "J": "[K13n1496(0,0)]",
+   "knots": 5,
+   "note": "topological only (s=2)"
+  },
+  {
+   "J": "[K13n65(0,0)]",
+   "knots": 4,
+   "note": ""
+  },
+  {
+   "J": "[K13n4582(0,0)]",
+   "knots": 2,
+   "note": ""
+  },
+  {
+   "J": "[K14n21673(0,0)]",
+   "knots": 2,
+   "note": ""
+  },
+  {
+   "J": "[K14n18911(0,0)]",
+   "knots": 2,
+   "note": ""
+  },
+  {
+   "J": "[K14n5486(0,0)]",
+   "knots": 2,
+   "note": ""
+  },
+  {
+   "J": "[K14n7708(0,0)]",
+   "knots": 1,
+   "note": "topological only (s=2)"
+  },
+  {
+   "J": "[K14n4425(0,0)]",
+   "knots": 1,
+   "note": ""
+  },
+  {
+   "J": "[K14n9023(0,0)]",
+   "knots": 1,
+   "note": ""
+  }
+ ],
+ "smooth": {
+  "topological": 85,
+  "smooth": 0,
+  "ribbon_tested": 1275,
+  "note": "All certificates establish the TOPOLOGICAL non-orientable 4-genus = 1 (locally flat Mobius band via a Delta=1 partner). Ribbon-partner upgrade to smooth was searched exhaustively (0 found): the partners are provably non-ribbon. The live smooth question is settled the other way \u2014 proving smooth gamma_4 = 2 via the upsilon bound Lee left uncomputed."
+ },
+ "frontier": {
+  "paper": "Lee, arXiv:2611.04243 (Smooth and Topological Nonorientable Four-Genera of Low-Crossing Knots)",
+  "open_total": 225,
+  "lever": "upsilon (Ozsvath-Stipsicz-Szabo) bound |upsilon - sigma/2| <= gamma_4, explicitly NOT computed by Lee for these knots",
+  "status": "scoping \u2014 Floer complex available from SnapPy; upsilon implementation pending validation",
+  "payoff": "any open knot with |upsilon - sigma/2| >= 2 is newly settled as smooth gamma_4 = 2"
  },
  "bandslice": {
   "targets": 49,
@@ -1310,6 +1385,11 @@
  },
  "recent_commits": [
   {
+   "h": "5dd2e45",
+   "t": 1797355366,
+   "s": "dashboard: refresh live data"
+  },
+  {
    "h": "a1ac9d7",
    "t": 1797355144,
    "s": "knots driver: all 4 cores on knots \u2014 deeper levels (20000/9, 32000/10), deeper 49 re-pass "
@@ -1352,11 +1432,6 @@
   {
    "h": "ab05d64",
    "t": 1797352585,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "e09fd76",
-   "t": 1797352272,
    "s": "dashboard: refresh live data"
   }
  ],
@@ -1535,6 +1610,10 @@
   },
   {
    "t": 1797352895,
+   "n": 85
+  },
+  {
+   "t": 1797355680,
    "n": 85
   }
  ],
