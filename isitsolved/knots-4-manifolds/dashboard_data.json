@@ -1,5 +1,5 @@
 {
- "generated_at": 1797359435,
+ "generated_at": 1797359748,
  "certified": 86,
  "target": 225,
  "open_remaining": 90,
@@ -1400,6 +1400,11 @@
  },
  "recent_commits": [
   {
+   "h": "c8b1faf",
+   "t": 1797359435,
+   "s": "dashboard: refresh live data"
+  },
+  {
    "h": "95869a2",
    "t": 1797359121,
    "s": "dashboard: refresh live data"
@@ -1443,11 +1448,6 @@
    "h": "e770c0a",
    "t": 1797357328,
    "s": "B9: research log (methods, dead ends, honest negatives) + regenerate checklist"
-  },
-  {
-   "h": "93d01cc",
-   "t": 1797357241,
-   "s": "dashboard: refresh live data"
   }
  ],
  "history": [
