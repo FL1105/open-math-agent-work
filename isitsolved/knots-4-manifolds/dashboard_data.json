@@ -1,5 +1,5 @@
 {
- "generated_at": 1797366039,
+ "generated_at": 1797366353,
  "certified": 86,
  "target": 225,
  "open_remaining": 90,
@@ -18,21 +18,36 @@
  },
  "escalation": {
   "level": "12000 8",
-  "processed": 12,
+  "processed": 15,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "12000 8",
   "total_open": 90,
-  "processed": 12,
+  "processed": 15,
   "found": 0,
   "in_flight": [
-   "13a281",
-   "13a313",
-   "13a430",
+   "13a1668",
+   "13a1835",
+   "13a2028",
    "13a1351"
   ],
   "recent": [
+   {
+    "k": "13a313",
+    "f": false,
+    "s": 420
+   },
+   {
+    "k": "13a281",
+    "f": false,
+    "s": 420
+   },
+   {
+    "k": "13a430",
+    "f": false,
+    "s": 420
+   },
    {
     "k": "13a27",
     "f": false,
@@ -94,11 +109,8 @@
     "s": 420
    }
   ],
-  "pending_count": 78,
+  "pending_count": 75,
   "pending_sample": [
-   "13a281",
-   "13a313",
-   "13a430",
    "13a1351",
    "13a1668",
    "13a1835",
@@ -143,7 +155,10 @@
    "13n3449",
    "13n3455",
    "13n3628",
-   "13n3804"
+   "13n3804",
+   "13n3958",
+   "13n4062",
+   "13n4093"
   ]
  },
  "groups": {
@@ -535,15 +550,15 @@
   ],
   [
    "13a281",
-   "f"
+   "k"
   ],
   [
    "13a313",
-   "f"
+   "k"
   ],
   [
    "13a430",
-   "f"
+   "k"
   ],
   [
    "13a488",
@@ -563,15 +578,15 @@
   ],
   [
    "13a1668",
-   "p"
+   "f"
   ],
   [
    "13a1835",
-   "p"
+   "f"
   ],
   [
    "13a2028",
-   "p"
+   "f"
   ],
   [
    "13a2469",
@@ -1312,9 +1327,9 @@
  ],
  "library_counts": {
   "c": 86,
-  "k": 61,
+  "k": 64,
   "f": 4,
-  "p": 74
+  "p": 71
  },
  "ladder": {
   "records": {
@@ -1334,6 +1349,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "360a2b5",
+   "t": 1797366039,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
   {
    "h": "62465e6",
    "t": 1797365813,
@@ -1378,11 +1398,6 @@
    "h": "31474b4",
    "t": 1797364014,
    "s": "queue: B7 v2 per-knot time cap (breadth-first search); session log"
-  },
-  {
-   "h": "0265f45",
-   "t": 1797363691,
-   "s": "B7: broaden band search (diagram diversity) + retune ladder"
   }
  ],
  "history": [
