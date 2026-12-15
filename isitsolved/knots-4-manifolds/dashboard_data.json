@@ -1,38 +1,43 @@
 {
- "generated_at": 1797358179,
- "certified": 85,
+ "generated_at": 1797358498,
+ "certified": 86,
  "target": 225,
- "open_remaining": 91,
+ "open_remaining": 90,
  "smooth_upgrades": 0,
  "by_prefix": {
   "11n": 4,
   "12n": 6,
   "13n": 67,
-  "13a": 7,
+  "13a": 8,
   "12a": 1
  },
  "by_tau_eps": {
   "(0,0)": 69,
   "(1,1)": 4,
-  "(-1,-1)": 12
+  "(-1,-1)": 13
  },
  "escalation": {
   "level": "12000 8",
-  "processed": 22,
-  "hits_this_pass": 2
+  "processed": 23,
+  "hits_this_pass": 3
  },
  "pass": {
   "level": "12000 8",
-  "total_open": 91,
-  "processed": 22,
-  "found": 2,
+  "total_open": 90,
+  "processed": 23,
+  "found": 3,
   "in_flight": [
    "13a2575",
    "13a3055",
-   "13a3088",
-   "13a3147"
+   "13a3147",
+   "13a3375"
   ],
   "recent": [
+   {
+    "k": "13a3088",
+    "f": true,
+    "s": 3117
+   },
    {
     "k": "13a1835",
     "f": false,
@@ -144,11 +149,10 @@
     "s": 2217
    }
   ],
-  "pending_count": 71,
+  "pending_count": 70,
   "pending_sample": [
    "13a2575",
    "13a3055",
-   "13a3088",
    "13a3147",
    "13a3375",
    "13a3396",
@@ -193,18 +197,19 @@
    "13n4104",
    "13n4134",
    "13n4148",
-   "13n4177"
+   "13n4177",
+   "13n4192"
   ]
  },
  "groups": {
-  "certified": 85,
+  "certified": 86,
   "obstructed_open": 49,
-  "nonobstructed_open": 91
+  "nonobstructed_open": 90
  },
  "partners": [
   {
    "J": "[]",
-   "knots": 37,
+   "knots": 38,
    "note": ""
   },
   {
@@ -264,7 +269,7 @@
   }
  ],
  "smooth": {
-  "topological": 85,
+  "topological": 86,
   "smooth": 0,
   "ribbon_tested": 1275,
   "note": "All certificates establish the TOPOLOGICAL non-orientable 4-genus = 1 (locally flat Mobius band via a Delta=1 partner). Ribbon-partner upgrade to smooth was searched exhaustively (0 found): the partners are provably non-ribbon. The live smooth question is settled the other way \u2014 proving smooth gamma_4 = 2 via the upsilon bound Lee left uncomputed."
@@ -653,7 +658,7 @@
   ],
   [
    "13a3088",
-   "f"
+   "c"
   ],
   [
    "13a3107",
@@ -677,7 +682,7 @@
   ],
   [
    "13a3375",
-   "p"
+   "f"
   ],
   [
    "13a3396",
@@ -1361,10 +1366,10 @@
   ]
  ],
  "library_counts": {
-  "c": 85,
+  "c": 86,
   "k": 69,
   "f": 4,
-  "p": 67
+  "p": 66
  },
  "ladder": {
   "records": {
@@ -1384,6 +1389,16 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "5c9bd27",
+   "t": 1797358249,
+   "s": "knots: auto-harvest certs; topo +[knot-13a3088] (now 86 certified)"
+  },
+  {
+   "h": "77c1040",
+   "t": 1797358179,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "3edeee3",
    "t": 1797357869,
@@ -1423,16 +1438,6 @@
    "h": "dfa0a34",
    "t": 1797356931,
    "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "aa2e435",
-   "t": 1797356617,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "5a2e43a",
-   "t": 1797356395,
-   "s": "B1: knots_db.json source of truth for the 225 (225 rows, det/lf/status/s-tau-eps)"
   }
  ],
  "history": [
@@ -1615,6 +1620,10 @@
   {
    "t": 1797355680,
    "n": 85
+  },
+  {
+   "t": 1797358498,
+   "n": 86
   }
  ],
  "repo": "FL1105/open-math-agent-work"
