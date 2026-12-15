@@ -1,6 +1,6 @@
 # Lee's 225 knots — certification ledger (save point)
 
-**Snapshot:** 2026-12-15 17:54 UTC  ·  **Certified:** 85 / 225  ·  **Linking-form obstructed (out of reach of this method):** 49  ·  **Still open:** 91
+**Snapshot:** 2026-12-15 19:25 UTC  ·  **Certified:** 86 / 225  ·  **Linking-form obstructed (out of reach of this method):** 49  ·  **Still open:** 90
 
 Auto-generated save point. Each checked box is an independently re-verified certificate that the knot bounds a locally flat Mobius band in the 4-ball (topological nonorientable 4-genus gamma_4^top = 1), via a nonorientable band to the listed Alexander-polynomial-one partner J (Freedman: J is topologically slice). The authoritative machine-checked data is `certificates.json` in this directory; this file is a human-readable index into it.
 
@@ -13,9 +13,9 @@ Auto-generated save point. Each checked box is an independently re-verified cert
 | 11n | 6 | 4 | 0 | 2 |
 | 12a | 7 | 1 | 3 | 3 |
 | 12n | 13 | 6 | 3 | 4 |
-| 13a | 40 | 7 | 10 | 23 |
+| 13a | 40 | 8 | 10 | 22 |
 | 13n | 159 | 67 | 33 | 59 |
-| **total** | **225** | **85** | **49** | **91** |
+| **total** | **225** | **86** | **49** | **90** |
 
 ## 11n  (4/6 certified)
 
@@ -52,7 +52,7 @@ Auto-generated save point. Each checked box is an independently re-verified cert
 - [x] **12n808** -> band to J = [K13n4582(0,0)], det(J) = 1
 - [ ] 12n811  (obstructed - second-angle target)
 
-## 13a  (7/40 certified)
+## 13a  (8/40 certified)
 
 - [ ] 13a27  (open)
 - [ ] 13a57  (obstructed - second-angle target)
@@ -76,7 +76,7 @@ Auto-generated save point. Each checked box is an independently re-verified cert
 - [ ] 13a3051  (obstructed - second-angle target)
 - [ ] 13a3055  (open)
 - [x] **13a3056** -> band to J = [K13n65(0,0)], det(J) = 1
-- [ ] 13a3088  (open)
+- [x] **13a3088** -> band to J = [], det(J) = 1
 - [ ] 13a3107  (obstructed - second-angle target)
 - [ ] 13a3147  (open)
 - [x] **13a3168** -> band to J = [K14n18911(0,0)], det(J) = 1

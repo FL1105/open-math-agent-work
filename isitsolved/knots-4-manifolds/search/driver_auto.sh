@@ -126,12 +126,18 @@ Claude-Session: https://claude.ai/code/session_01D27Bt87qjz3nEjPjBpqSww" >/dev/n
 commit_dashboard() {
   python3 dashboard_data.py >/dev/null 2>&1
   python3 heilbronn_data.py >/dev/null 2>&1
-  git -C "$REPO" add isitsolved/knots-4-manifolds/dashboard_data.json isitsolved/knots-4-manifolds/heilbronn_data.json >/dev/null 2>&1
+  # keep the DB, paper and checklist in step with the live registry (all read their own abs paths)
+  python3 "$CD/search/build_db.py" >/dev/null 2>&1
+  python3 "$CD/search/gen_paper.py" >/dev/null 2>&1
+  python3 "$CD/search/gen_checklist.py" >/dev/null 2>&1
+  git -C "$REPO" add isitsolved/knots-4-manifolds/dashboard_data.json isitsolved/knots-4-manifolds/heilbronn_data.json \
+      isitsolved/knots-4-manifolds/knots_db.json isitsolved/knots-4-manifolds/PAPER.md \
+      isitsolved/knots-4-manifolds/CHECKLIST.md >/dev/null 2>&1
   git -C "$REPO" diff --cached --quiet && return
-  if ! sh "$SS" "$CD/dashboard_data.json" "$CD/heilbronn_data.json" >/dev/null 2>&1; then
+  if ! sh "$SS" "$CD/dashboard_data.json" "$CD/heilbronn_data.json" "$CD/knots_db.json" "$CD/PAPER.md" "$CD/CHECKLIST.md" >/dev/null 2>&1; then
     echo "dashboard secret-scan failed; skip" >> "$K/auto_driver.log"; git -C "$REPO" reset >/dev/null 2>&1; return
   fi
-  git -C "$REPO" commit -q -m "dashboard: refresh live data" >/dev/null 2>&1
+  git -C "$REPO" commit -q -m "docs+dashboard: refresh live data, DB, paper, checklist" >/dev/null 2>&1
   push_retry
 }
 
