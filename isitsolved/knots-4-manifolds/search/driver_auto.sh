@@ -16,7 +16,9 @@ TL="$K/open_now.txt"; OUT="$K/te_out.jsonl"; touch "$OUT"
 BSO="$K/bs_out.jsonl"; TLBS="$K/obstructed49.txt"; touch "$BSO"
 LVL="$K/te_level"; [ -s "$LVL" ] || echo "2500 6" > "$LVL"
 ND=$(cut -d' ' -f1 "$LVL"); KM=$(cut -d' ' -f2 "$LVL")
-export TOPO_MAXSEC=420   # per-knot wall-clock cap in topo_escalate -> breadth-first over the open frontier
+export TOPO_MAXSEC=90   # per-knot wall-clock cap (hits arrive <~30s; keep all 4 workers cycling the whole frontier)
+[ -s "$K/te_pass" ] || echo 0 > "$K/te_pass"
+export TOPO_PASS=$(cat "$K/te_pass")   # rotates the diagram seed every full pass over the open list
 
 rebuild_open() {
   # open_now.txt = NON-obstructed knots still open (the det=1 band method's reachable frontier).
@@ -170,6 +172,10 @@ PY
 }
 
 bump_level() {
+  # A full pass over the open list is covered -> start a NEW pass with fresh diagrams.
+  # Seed rotation (TOPO_PASS) is the real lever now; the ladder just grows diagram/twist
+  # budget until its max, then holds (the cap bounds per-knot time regardless). Never halts.
+  p=$(cat "$K/te_pass" 2>/dev/null || echo 0); p=$((p+1)); echo "$p" > "$K/te_pass"; export TOPO_PASS=$p
   cur=$(cat "$LVL")
   case "$cur" in
     "2500 6") echo "6000 7" > "$LVL" ;;
@@ -177,12 +183,11 @@ bump_level() {
     "12000 8") echo "18000 8" > "$LVL" ;;
     "18000 8") echo "26000 8" > "$LVL" ;;
     "26000 8") echo "40000 8" > "$LVL" ;;
-    "40000 8") echo "60000 8" > "$LVL" ;;
-    *) echo "MAXLEVEL" > "$K/auto_DONE"; return 1 ;;
+    *) : ;;   # hold at max level; TOPO_PASS still rotates the seed -> fresh diagrams each pass
   esac
   pkill -f topo_escalate.py 2>/dev/null; sleep 2
-  : > "$OUT"   # re-run the open list at the harder level
-  echo "level bumped to $(cat "$LVL") at $(date -u +%H:%MZ)" >> "$K/auto_driver.log"
+  : > "$OUT"   # re-run the open list with fresh diagrams
+  echo "pass $p, level $(cat "$LVL") at $(date -u +%H:%MZ)" >> "$K/auto_driver.log"
   return 0
 }
 
@@ -199,7 +204,7 @@ for i in $(seq 1 228); do
   cov=$(pass_covered)
   if [ "$cov" = "COVERED" ]; then
     autoverify; harvest_commit
-    if ! bump_level; then break; fi   # reached max level and covered -> done
+    bump_level   # covered -> next pass with fresh diagrams (never halts)
   fi
   sleep 30
 done
