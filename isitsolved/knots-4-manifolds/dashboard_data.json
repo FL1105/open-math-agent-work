@@ -1,5 +1,5 @@
 {
- "generated_at": 1797357241,
+ "generated_at": 1797357554,
  "certified": 85,
  "target": 225,
  "open_remaining": 91,
@@ -283,6 +283,11 @@
   "in_flight": null,
   "recent": [
    {
+    "k": "12a571",
+    "f": false,
+    "s": 1179
+   },
+   {
     "k": "12a116",
     "f": false,
     "s": 1126
@@ -406,11 +411,6 @@
     "k": "13n3357",
     "f": false,
     "s": 1232
-   },
-   {
-    "k": "13n3352",
-    "f": false,
-    "s": 1186
    }
   ],
   "pending_count": 0,
@@ -1385,6 +1385,21 @@
  },
  "recent_commits": [
   {
+   "h": "a5b5bbc",
+   "t": 1797357406,
+   "s": "queue: update resume pointer (B1/B2/B9 done; next B8)"
+  },
+  {
+   "h": "e770c0a",
+   "t": 1797357328,
+   "s": "B9: research log (methods, dead ends, honest negatives) + regenerate checklist"
+  },
+  {
+   "h": "93d01cc",
+   "t": 1797357241,
+   "s": "dashboard: refresh live data"
+  },
+  {
    "h": "1c43d40",
    "t": 1797357192,
    "s": "B2 result: upsilon(1) bound settles none of the 225 (max bound 1); merge into DB + dashboa"
@@ -1418,21 +1433,6 @@
    "h": "2e8fb5c",
    "t": 1797356287,
    "s": "queue: 10 autonomous builds toward settling Lee's 225 (durable, resumable)"
-  },
-  {
-   "h": "2db7f5a",
-   "t": 1797355994,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "e2c21c8",
-   "t": 1797355750,
-   "s": "dashboard: reform into unified live board (overview, library, queue, 49, smooth+frontier)"
-  },
-  {
-   "h": "6288575",
-   "t": 1797355680,
-   "s": "dashboard: refresh live data"
   }
  ],
  "history": [
