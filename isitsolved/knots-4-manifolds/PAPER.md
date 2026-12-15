@@ -84,7 +84,7 @@ matrix V of J it forms D(t) = det(V − tVᵀ) — recovered exactly by integer 
 Lagrange interpolation — and checks that D is a unit monomial ±t^k (⇔ Δ_J = 1), with
 det J = |det(V+Vᵀ)| = 1; the resulting J is additionally pinned by hyperbolic volume. This
 shares no code with the Fox-calculus / knot-Floer / Goeritz routines above. **All 88
-certificates re-verify clean by both independent paths** (0 disagreements over 132 band
+certificates re-verify clean by both independent paths** (0 disagreements over 134 band
 entries). The driver now gates every newly found certificate on *both* paths before recording
 it. The smooth invariants are **not** uniformly zero — that is the subject of §4.
 
