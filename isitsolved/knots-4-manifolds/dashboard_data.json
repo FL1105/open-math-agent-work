@@ -1,5 +1,5 @@
 {
- "generated_at": 1797362626,
+ "generated_at": 1797362939,
  "certified": 86,
  "target": 225,
  "open_remaining": 90,
@@ -1405,6 +1405,16 @@
  },
  "recent_commits": [
   {
+   "h": "8b18425",
+   "t": 1797362721,
+   "s": "driver: auto-regenerate DB+paper+checklist each window (B8 wiring)"
+  },
+  {
+   "h": "41b9355",
+   "t": 1797362627,
+   "s": "dashboard: refresh live data"
+  },
+  {
    "h": "50ae69f",
    "t": 1797362624,
    "s": "paper: regenerate PAPER.md from live registry (B8)"
@@ -1442,16 +1452,6 @@
   {
    "h": "6bf6a63",
    "t": 1797360370,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "be5d424",
-   "t": 1797360058,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "ec273a8",
-   "t": 1797359748,
    "s": "dashboard: refresh live data"
   }
  ],
