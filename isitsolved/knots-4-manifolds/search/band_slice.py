@@ -83,7 +83,9 @@ def main():
         if os.path.exists(os.path.join(KN, f"smoothcert_{tk}.json")) or os.path.exists(os.path.join(KN, f"bsdone_{tk}")):
             continue
         t0 = time.time()
-        r = attack(tk, ndiag, kmax, seed=4242, budget_sec=1100)
+        _seed = 4242 + int(os.environ.get("BS_PASS", "0")) * 6151   # fresh bands per pass
+        _budget = int(os.environ.get("BS_BUDGET", "1100"))          # per-knot wall-clock budget
+        r = attack(tk, ndiag, kmax, seed=_seed, budget_sec=_budget)
         if r:
             json.dump(r, open(os.path.join(KN, f"smoothcert_{tk}.json"), "w"))
             open(out, "a").write(json.dumps({"task": tk, "found": True, "det": r["det"], "sec": round(time.time() - t0)}) + "\n")

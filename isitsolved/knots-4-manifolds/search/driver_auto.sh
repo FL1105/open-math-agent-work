@@ -13,12 +13,14 @@ SS="$REPO/skills/isitsolved-research-agent/scripts/secret_scan.sh"
 BR=claude/isitsolved-skill-1796856188
 VC="$K/verified_certs.jsonl"; touch "$VC"; mkdir -p vdone
 TL="$K/open_now.txt"; OUT="$K/te_out.jsonl"; touch "$OUT"
-BSO="$K/bs_out.jsonl"; TLBS="$K/obstructed49.txt"; touch "$BSO"
+BSO="$K/bs_out.jsonl"; TLBS="$K/smooth_targets.txt"; touch "$BSO"
 LVL="$K/te_level"; [ -s "$LVL" ] || echo "2500 6" > "$LVL"
 ND=$(cut -d' ' -f1 "$LVL"); KM=$(cut -d' ' -f2 "$LVL")
 export TOPO_MAXSEC=90   # per-knot wall-clock cap (hits arrive <~30s; keep all 4 workers cycling the whole frontier)
 [ -s "$K/te_pass" ] || echo 0 > "$K/te_pass"
 export TOPO_PASS=$(cat "$K/te_pass")   # rotates the diagram seed every full pass over the open list
+export BS_BUDGET=300   # smooth lane (band_slice): per-knot wall-clock budget over all 225
+export BS_PASS=$(cat "$K/te_pass")     # smooth-lane seed, rotates with the pass counter
 
 rebuild_open() {
   # open_now.txt = NON-obstructed knots still open (the det=1 band method's reachable frontier).
@@ -32,25 +34,28 @@ lf=json.load(open(B+'lf_225.json'))
 done=set(e['task'] for e in json.load(open('/home/user/open-math-agent-work/isitsolved/knots-4-manifolds/certificates.json')))
 openl=[t for t in allk if t not in done and lf.get(t,[0,0,0,True])[3] is True]
 open(B+'open_now.txt','w').write('\n'.join(openl)+'\n')
-# obstructed-and-still-open -> band_slice target list
+# obstructed-and-still-open -> (legacy) band_slice target list
 obs=[t for t in allk if t not in done and lf.get(t,[0,0,0,True])[3] is False]
 open(B+'obstructed49.txt','w').write('\n'.join(obs)+'\n')
+# smooth lane targets ALL 225 (band to a smoothly-slice partner => smooth gamma_4=1, incl.
+# upgrading already-topo-certified knots); band_slice skips those with smoothcert_/bsdone_ markers.
+open(B+'smooth_targets.txt','w').write('\n'.join(allk)+'\n')
 print(len(openl))
 PY
 }
 
 relaunch_te() {
-  # 4 cores on the non-obstructed frontier (det=1 band search). band_slice lane dropped
-  # (0 hits over a full 49/49 pass; those knots are provably beyond the det=1 method).
-  for w in 0 1 2 3; do
-    pgrep -f "topo_escalate.py $TL $ND $KM $OUT $w 4" >/dev/null 2>&1 || \
-      (setsid nohup nice -n 10 python3 topo_escalate.py "$TL" "$ND" "$KM" "$OUT" $w 4 >> "te_$w.log" 2>&1 &)
+  # 3 cores on the non-obstructed frontier (det=1 band search); 4th core = smooth lane (relaunch_bs).
+  for w in 0 1 2; do
+    pgrep -f "topo_escalate.py $TL $ND $KM $OUT $w 3" >/dev/null 2>&1 || \
+      (setsid nohup nice -n 10 python3 topo_escalate.py "$TL" "$ND" "$KM" "$OUT" $w 3 >> "te_$w.log" 2>&1 &)
   done
 }
 
 relaunch_bs() {
-  # 1 core on the 49 obstructed knots: non-orientable band to a det=square RIBBON (smoothly
-  # slice) partner => smooth gamma_4 = 1. The only angle left for this group.
+  # 1 core, SMOOTH angle over ALL 225: non-orientable band to a det=square RIBBON (smoothly
+  # slice) partner => smooth gamma_4 = 1 (strictly stronger than a topo cert; also upgrades
+  # already-certified knots). budget/seed via BS_BUDGET/BS_PASS; apply_bandslice re-verifies hits.
   [ -s "$TLBS" ] || return
   pgrep -f band_slice.py >/dev/null 2>&1 || \
     (setsid nohup nice -n 10 python3 band_slice.py "$TLBS" "$BSO" 0 1 600 8 >> bs_0.log 2>&1 &)
@@ -195,9 +200,11 @@ bump_level() {
 rebuild_open >/dev/null 2>&1
 ND=$(cut -d' ' -f1 "$LVL"); KM=$(cut -d' ' -f2 "$LVL")
 relaunch_te
+relaunch_bs
 for i in $(seq 1 228); do
   ND=$(cut -d' ' -f1 "$LVL"); KM=$(cut -d' ' -f2 "$LVL")
   relaunch_te
+  relaunch_bs
   autoverify
   if [ $((i % 6)) -eq 0 ]; then harvest_commit; fi
   if [ $((i % 10)) -eq 0 ]; then commit_dashboard; fi
