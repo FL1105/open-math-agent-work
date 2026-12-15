@@ -125,9 +125,10 @@ Claude-Session: https://claude.ai/code/session_01D27Bt87qjz3nEjPjBpqSww" >/dev/n
 
 commit_dashboard() {
   python3 dashboard_data.py >/dev/null 2>&1
-  git -C "$REPO" add isitsolved/knots-4-manifolds/dashboard_data.json >/dev/null 2>&1
+  python3 heilbronn_data.py >/dev/null 2>&1
+  git -C "$REPO" add isitsolved/knots-4-manifolds/dashboard_data.json isitsolved/knots-4-manifolds/heilbronn_data.json >/dev/null 2>&1
   git -C "$REPO" diff --cached --quiet && return
-  if ! sh "$SS" "$CD/dashboard_data.json" >/dev/null 2>&1; then
+  if ! sh "$SS" "$CD/dashboard_data.json" "$CD/heilbronn_data.json" >/dev/null 2>&1; then
     echo "dashboard secret-scan failed; skip" >> "$K/auto_driver.log"; git -C "$REPO" reset >/dev/null 2>&1; return
   fi
   git -C "$REPO" commit -q -m "dashboard: refresh live data" >/dev/null 2>&1

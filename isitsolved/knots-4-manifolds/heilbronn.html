@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Heilbronn Ladder — Live</title>
+<style>
+  :root{
+    --bg:#0b0f17; --panel:#121826; --panel2:#0f1420; --line:#1f2a3d;
+    --ink:#e7ecf5; --muted:#8b98ad; --faint:#5b6a82;
+    --accent:#6ea8fe; --accent2:#4fd1c5; --good:#51d88a; --warn:#f0b357; --violet:#b58bf0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#16203200,#0b0f17 60%),var(--bg);
+    color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;padding:28px 20px 60px}
+  .wrap{max-width:1000px;margin:0 auto}
+  header{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:4px}
+  h1{font-size:21px;margin:0;letter-spacing:.2px;font-weight:650}
+  .sub{color:var(--muted);font-size:13.5px;margin:3px 0 18px}
+  .pill{margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:var(--panel);
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--good);animation:p 2s infinite}
+  @keyframes p{0%{box-shadow:0 0 0 0 rgba(81,216,138,.5)}70%{box-shadow:0 0 0 7px rgba(81,216,138,0)}100%{box-shadow:0 0 0 0 rgba(81,216,138,0)}}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+    border-radius:14px;padding:18px;margin-bottom:16px}
+  .card h2{font-size:12px;text-transform:uppercase;letter-spacing:.9px;color:var(--faint);margin:0 0 14px;font-weight:650}
+  .note{font-size:12.5px;color:var(--muted);margin-top:12px}
+  .muted{color:var(--muted)} a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  /* rung rows */
+  .rung{display:grid;grid-template-columns:52px 1fr 128px;gap:12px;align-items:center;margin:9px 0}
+  .rlab{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+  .rlab b{color:var(--ink);font-size:15px}
+  .track{position:relative;height:22px;background:#0c1220;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .fill{position:absolute;inset:0 auto 0 0;border-radius:6px 0 0 6px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:.9}
+  .rec{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--warn)}
+  .rnum{font-variant-numeric:tabular-nums;font-size:12.5px;text-align:right;color:var(--muted)}
+  .rnum b{color:var(--ink)}
+  .tag{font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--faint);margin-left:6px}
+  .tag.opt{color:var(--violet);border-color:var(--violet)}
+  .tag.best{color:var(--accent2);border-color:var(--accent2)}
+  .tag.win{color:#071;background:var(--good);border-color:var(--good);font-weight:700}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:4px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+  .reclist{max-height:220px;overflow:auto}
+  .rc{display:flex;gap:10px;align-items:center;padding:5px 2px;border-bottom:1px solid var(--line);font-size:12.5px}
+  .rc code{font-family:ui-monospace,Menlo,monospace;color:var(--muted);min-width:46px}
+  .foot{margin-top:18px;color:var(--faint);font-size:12.5px;display:flex;flex-wrap:wrap;gap:12px}
+  .hit{background:linear-gradient(180deg,#0f2a1a,#0c1f14);border-color:#1f6f45}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🔺 Heilbronn ladder — live</h1>
+    <span class="pill"><span class="dot" id="dot"></span><span id="status">connecting…</span></span>
+  </header>
+  <div class="sub" id="goal">Place n points in the unit square to maximise the smallest triangle among them. We optimise in floating point, then rationalise exactly and submit only a verified improvement.</div>
+
+  <div class="card hit" id="hitcard" hidden>
+    <h2 style="color:var(--good)">Record beaten</h2>
+    <div id="hitbody"></div>
+  </div>
+
+  <div class="card">
+    <h2>Rungs · our best vs. best-known record</h2>
+    <div id="rungs"></div>
+    <div class="legend">
+      <span><i style="background:linear-gradient(90deg,var(--accent),var(--accent2))"></i>our best min-area</span>
+      <span><i style="background:var(--warn)"></i>record (bar full width = the record)</span>
+    </div>
+    <div class="note">Bars are scaled so the record sits at the right edge of each track; our bar shows the fraction of the record we've reached. n=8,9 are proven/known optimal — not targets. We attack n=10–16.</div>
+  </div>
+
+  <div class="card">
+    <h2>Recent attempts · <span id="natt">0</span> runs logged</h2>
+    <div class="reclist" id="recent"></div>
+    <div class="note">Each run is one time-sliced optimisation on the shared low-priority core (alongside the Ramsey ladders). Honest odds: these records come from dedicated solvers, so an improvement is a long shot — but every submission is exact-checked and cannot log a false result.</div>
+  </div>
+
+  <div class="foot">
+    <span>Source: <a href="https://github.com/FL1105/open-math-agent-work" target="_blank" rel="noopener">github.com/FL1105/open-math-agent-work</a></span>
+    <span>· <a href="https://isitsolved.com/ladders/heilbronn" target="_blank" rel="noopener">isitsolved ladder</a></span>
+    <span>· <a href="./dashboard.html">knots dashboard →</a></span>
+    <span id="gen"></span>
+  </div>
+</div>
+<script>
+const RAW="https://raw.githubusercontent.com/FL1105/open-math-agent-work/claude/isitsolved-skill-1796856188/isitsolved/knots-4-manifolds/heilbronn_data.json";
+const FALLBACK={"generated_at":1797350893,"problem":"Heilbronn's triangle problem in the unit square","slug":"heilbronn","goal":"place n points in the unit square maximising the smallest triangle area","rungs":[{"n":8,"record":0.0723764,"record_str":"(\u221a13\u22121)/36","status":"proven optimal (2022)","our_best":null,"ratio":null,"beats":false},{"n":9,"record":0.054876,"record_str":"(9\u221a65\u221255)/320","status":"optimal (2026 Lean, AI-assisted)","our_best":null,"ratio":null,"beats":false},{"n":10,"record":0.046537419582541775,"record_str":"\u2014","status":"optimal within solver tolerance","our_best":0.03464785471312798,"ratio":0.7445160265423463,"beats":false},{"n":11,"record":0.037037037037037035,"record_str":"1/27","status":"best known","our_best":0.029824016096337527,"ratio":0.8052484346011133,"beats":false},{"n":12,"record":0.0325988586918197,"record_str":"\u2014","status":"best known","our_best":0.01371464854689963,"ratio":0.4207094695110034,"beats":false},{"n":13,"record":0.0270199166691111,"record_str":"\u2014","status":"best known","our_best":0.014342622264700186,"ratio":0.5308166727655578,"beats":false},{"n":14,"record":0.024303979620992486,"record_str":"\u2014","status":"best known","our_best":0.008634212408563057,"ratio":0.35525920212281953,"beats":false},{"n":15,"record":0.021210541005490628,"record_str":"\u2014","status":"best known","our_best":0.006195275784020373,"ratio":0.29208476023391594,"beats":false},{"n":16,"record":0.020527859237536656,"record_str":"7/341","status":"best known","our_best":0.006562559051398337,"ratio":0.3196903766466904,"beats":false}],"attempts":7,"targets":[10,11,12,13,14,15,16],"recent":[{"n":10,"exact":0.03464785471312798,"float":0.03465098,"beats":false},{"n":16,"exact":0.006562559051398337,"float":0.00658506,"beats":false},{"n":15,"exact":0.006195275784020373,"float":0.00620247,"beats":false},{"n":14,"exact":0.008634212408563057,"float":0.00863624,"beats":false},{"n":13,"exact":0.014342622264700186,"float":0.01434718,"beats":false},{"n":12,"exact":0.01371464854689963,"float":0.01371642,"beats":false},{"n":11,"exact":0.029824016096337527,"float":0.02982656,"beats":false}],"hit":null,"repo":"FL1105/open-math-agent-work"};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function fmt(x,d){return x==null?"—":Number(x).toFixed(d==null?6:d);}
+function ago(t){if(!t)return"";const s=Math.max(0,Math.floor(Date.now()/1000-t));if(s<90)return s+"s ago";if(s<5400)return Math.round(s/60)+"m ago";return Math.round(s/3600)+"h ago";}
+function render(d,live){
+  document.getElementById("goal").textContent=d.goal?("Goal: "+d.goal+". We optimise in floating point, then rationalise exactly and submit only a verified improvement."):document.getElementById("goal").textContent;
+  document.getElementById("natt").textContent=d.attempts||0;
+  const rr=document.getElementById("rungs");
+  rr.innerHTML=(d.rungs||[]).map(r=>{
+    const ratio=r.ratio!=null?Math.max(0,Math.min(1,r.ratio)):0;
+    const pct=(ratio*100).toFixed(1);
+    let tag="";
+    if(r.beats)tag='<span class="tag win">BEATS ✓</span>';
+    else if((r.status||"").indexOf("optimal")>=0)tag='<span class="tag opt">optimal</span>';
+    else tag='<span class="tag best">best known</span>';
+    const ours=r.our_best!=null?fmt(r.our_best):'<span class="muted">searching…</span>';
+    return `<div class="rung">
+      <div class="rlab">n=<b>${r.n}</b></div>
+      <div class="track"><div class="fill" style="width:${pct}%"></div><div class="rec" style="right:0"></div></div>
+      <div class="rnum">${ours} / <b>${fmt(r.record)}</b> ${tag}</div>
+    </div>`;
+  }).join("");
+  const rec=document.getElementById("recent");
+  rec.innerHTML=(d.recent||[]).map(x=>
+    `<div class="rc"><code>n=${esc(x.n)}</code><span>min-area ${x.exact!=null?fmt(x.exact):"—"}</span>`+
+    (x.beats?'<span class="tag win">beats</span>':'')+`</div>`).join("")||'<div class="muted">no Heilbronn runs logged yet — the lane starts after the Ramsey sweep.</div>';
+  if(d.hit){const h=document.getElementById("hitcard");h.hidden=false;
+    document.getElementById("hitbody").innerHTML=`<b>n=${esc(d.hit.n)}</b> reached exact min-area <code>${esc(d.hit.exact_min)}</code> — a verified improvement over the record.`;}
+  const st=document.getElementById("status"),dot=document.getElementById("dot");
+  if(live){st.textContent="live · "+ago(d.generated_at);dot.style.background="var(--good)";}
+  else{st.textContent="snapshot";dot.style.background="var(--warn)";}
+  document.getElementById("gen").textContent=(live?"live · ":"snapshot · ")+ago(d.generated_at);
+}
+const SRCS=["./heilbronn_data.json","heilbronn_data.json",RAW];
+async function tick(){
+  for(const u of SRCS){try{const r=await fetch(u+"?_="+Date.now(),{cache:"no-store"});if(!r.ok)continue;render(await r.json(),true);return;}catch(e){}}
+  render(FALLBACK,false);
+}
+render(FALLBACK,false);tick();setInterval(tick,30000);
+</script>
+</body>
+</html>
