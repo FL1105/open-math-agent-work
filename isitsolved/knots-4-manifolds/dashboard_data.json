@@ -1,5 +1,5 @@
 {
- "generated_at": 1797368547,
+ "generated_at": 1797368859,
  "certified": 87,
  "target": 225,
  "open_remaining": 89,
@@ -18,21 +18,36 @@
  },
  "escalation": {
   "level": "12000 8",
-  "processed": 31,
+  "processed": 34,
   "hits_this_pass": 1
  },
  "pass": {
   "level": "12000 8",
   "total_open": 89,
-  "processed": 31,
+  "processed": 34,
   "found": 1,
   "in_flight": [
    "13n541",
-   "13a4693",
-   "13n205",
+   "13n580",
+   "13n903",
    "13n764"
   ],
   "recent": [
+   {
+    "k": "13n736",
+    "f": false,
+    "s": 420
+   },
+   {
+    "k": "13a4693",
+    "f": false,
+    "s": 420
+   },
+   {
+    "k": "13n205",
+    "f": false,
+    "s": 420
+   },
    {
     "k": "13n256",
     "f": false,
@@ -147,30 +162,12 @@
     "k": "12n255",
     "f": false,
     "s": 420
-   },
-   {
-    "k": "12n764",
-    "f": false,
-    "s": 420
-   },
-   {
-    "k": "12n775",
-    "f": false,
-    "s": 420
-   },
-   {
-    "k": "12a933",
-    "f": false,
-    "s": 420
    }
   ],
-  "pending_count": 59,
+  "pending_count": 56,
   "pending_sample": [
-   "13a4693",
-   "13n205",
    "13n541",
    "13n580",
-   "13n736",
    "13n764",
    "13n849",
    "13n869",
@@ -213,7 +210,10 @@
    "13n4468",
    "13n4495",
    "13n4554",
-   "13n4750"
+   "13n4750",
+   "13n4756",
+   "13n4775",
+   "13n4778"
   ]
  },
  "groups": {
@@ -741,7 +741,7 @@
   ],
   [
    "13a4693",
-   "f"
+   "k"
   ],
   [
    "13n39",
@@ -753,7 +753,7 @@
   ],
   [
    "13n205",
-   "f"
+   "k"
   ],
   [
    "13n256",
@@ -793,7 +793,7 @@
   ],
   [
    "13n580",
-   "p"
+   "f"
   ],
   [
    "13n667",
@@ -801,7 +801,7 @@
   ],
   [
    "13n736",
-   "p"
+   "k"
   ],
   [
    "13n764",
@@ -829,7 +829,7 @@
   ],
   [
    "13n903",
-   "p"
+   "f"
   ],
   [
    "13n909",
@@ -1382,9 +1382,9 @@
  ],
  "library_counts": {
   "c": 87,
-  "k": 79,
+  "k": 82,
   "f": 4,
-  "p": 55
+  "p": 52
  },
  "ladder": {
   "records": {
@@ -1404,6 +1404,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "3b6459d",
+   "t": 1797368548,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
   {
    "h": "cfd0f3c",
    "t": 1797368234,
@@ -1448,11 +1453,6 @@
    "h": "360a2b5",
    "t": 1797366039,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "62465e6",
-   "t": 1797365813,
-   "s": "queue: note driver relaunch needs max background timeout (full window)"
   }
  ],
  "history": [
