@@ -1,5 +1,5 @@
 {
- "generated_at": 1797368234,
+ "generated_at": 1797368547,
  "certified": 87,
  "target": 225,
  "open_remaining": 89,
@@ -18,21 +18,36 @@
  },
  "escalation": {
   "level": "12000 8",
-  "processed": 28,
+  "processed": 31,
   "hits_this_pass": 1
  },
  "pass": {
   "level": "12000 8",
   "total_open": 89,
-  "processed": 28,
+  "processed": 31,
   "found": 1,
   "in_flight": [
    "13n541",
    "13a4693",
-   "13a4031",
-   "13a4147"
+   "13n205",
+   "13n764"
   ],
   "recent": [
+   {
+    "k": "13n256",
+    "f": false,
+    "s": 420
+   },
+   {
+    "k": "13a4031",
+    "f": false,
+    "s": 420
+   },
+   {
+    "k": "13a4147",
+    "f": false,
+    "s": 420
+   },
    {
     "k": "13a4523",
     "f": false,
@@ -147,30 +162,12 @@
     "k": "12a933",
     "f": false,
     "s": 420
-   },
-   {
-    "k": "12a948",
-    "f": false,
-    "s": 420
-   },
-   {
-    "k": "12n208",
-    "f": false,
-    "s": 420
-   },
-   {
-    "k": "11n166",
-    "f": false,
-    "s": 420
    }
   ],
-  "pending_count": 62,
+  "pending_count": 59,
   "pending_sample": [
-   "13a4031",
-   "13a4147",
    "13a4693",
    "13n205",
-   "13n256",
    "13n541",
    "13n580",
    "13n736",
@@ -213,7 +210,10 @@
    "13n4358",
    "13n4450",
    "13n4452",
-   "13n4468"
+   "13n4468",
+   "13n4495",
+   "13n4554",
+   "13n4750"
   ]
  },
  "groups": {
@@ -721,11 +721,11 @@
   ],
   [
    "13a4031",
-   "f"
+   "k"
   ],
   [
    "13a4147",
-   "f"
+   "k"
   ],
   [
    "13a4154",
@@ -753,11 +753,11 @@
   ],
   [
    "13n205",
-   "p"
+   "f"
   ],
   [
    "13n256",
-   "p"
+   "k"
   ],
   [
    "13n295",
@@ -805,7 +805,7 @@
   ],
   [
    "13n764",
-   "p"
+   "f"
   ],
   [
    "13n804",
@@ -1382,9 +1382,9 @@
  ],
  "library_counts": {
   "c": 87,
-  "k": 76,
+  "k": 79,
   "f": 4,
-  "p": 58
+  "p": 55
  },
  "ladder": {
   "records": {
@@ -1404,6 +1404,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "cfd0f3c",
+   "t": 1797368234,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
   {
    "h": "92e2e46",
    "t": 1797367922,
@@ -1448,11 +1453,6 @@
    "h": "62465e6",
    "t": 1797365813,
    "s": "queue: note driver relaunch needs max background timeout (full window)"
-  },
-  {
-   "h": "43f67fa",
-   "t": 1797365438,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
  "history": [
