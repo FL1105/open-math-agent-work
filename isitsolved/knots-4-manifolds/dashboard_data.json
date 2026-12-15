@@ -1,5 +1,5 @@
 {
- "generated_at": 1797351331,
+ "generated_at": 1797351643,
  "certified": 85,
  "target": 225,
  "open_remaining": 91,
@@ -1284,16 +1284,21 @@
    "R(3,11)": 46
   },
   "recent": [
-   "2026-12-15T16:04Z heilbronn n=15 start",
-   "{\"slug\": \"heilbronn\", \"n\": 15, \"tries\": 2, \"sec\": 20.0, \"float_min\": 0.00620247, \"exact_min\": \"119011/19209960\", \"exact_min_f\": 0.006195275784020373, \"record_f\": 0.021210541005490628, \"beats_record_local\": false}",
    "2026-12-15T16:04Z heilbronn n=16 start",
    "{\"slug\": \"heilbronn\", \"n\": 16, \"tries\": 2, \"sec\": 25.8, \"float_min\": 0.00658506, \"exact_min\": \"111133/16934400\", \"exact_min_f\": 0.006562559051398337, \"record_f\": 0.020527859237536656, \"beats_record_local\": false}",
    "2026-12-15T16:05Z heilbronn n=10 start",
-   "{\"slug\": \"heilbronn\", \"n\": 10, \"tries\": 8, \"sec\": 14.8, \"float_min\": 0.03465098, \"exact_min\": \"212986849/6147187200\", \"exact_min_f\": 0.03464785471312798, \"record_f\": 0.046537419582541775, \"beats_record_local\": false}"
+   "{\"slug\": \"heilbronn\", \"n\": 10, \"tries\": 8, \"sec\": 14.8, \"float_min\": 0.03465098, \"exact_min\": \"212986849/6147187200\", \"exact_min_f\": 0.03464785471312798, \"record_f\": 0.046537419582541775, \"beats_record_local\": false}",
+   "{\"slug\": \"ramsey-r310\", \"n\": 40, \"found\": false, \"tries\": 272474, \"sec\": 1200.0}",
+   "2026-12-15T16:18Z ramsey-r311 n=47 start"
   ],
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "6fd71b0",
+   "t": 1797351331,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "e3fa51a",
    "t": 1797351018,
@@ -1337,11 +1342,6 @@
   {
    "h": "7cf88d5",
    "t": 1797023887,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "3f35f6c",
-   "t": 1797023573,
    "s": "dashboard: refresh live data"
   }
  ],
