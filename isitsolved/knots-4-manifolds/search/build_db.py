@@ -35,6 +35,12 @@ def main():
     sinv_by = {}
     for e in sinv:
         sinv_by[norm(e.get("knot"))] = e
+    # merge B2 upsilon results if present (keyed by cleaned name)
+    ups = {}
+    try:
+        ups = json.load(open(os.path.join(KN, "upsilon_225.json"))).get("results", {})
+    except Exception:
+        ups = {}
 
     rows = []
     for task in sorted(h1.keys()):
@@ -59,6 +65,8 @@ def main():
         if tau is None: tau = si.get("tau")
         if eps is None: eps = si.get("eps")
         gamma4_smooth = c.get("gamma4_smooth") if c else None
+        u = ups.get(name, {})
+        u_sigma = u.get("sigma"); u_u1 = u.get("u1"); u_bound = u.get("bound")
 
         rows.append({
             "name": name,
@@ -72,9 +80,9 @@ def main():
             "gamma4_smooth": gamma4_smooth,
             "partner_J": partner,
             "s": s, "tau": tau, "eps": eps,
-            "sigma": None,          # filled by B3 (signature)
-            "upsilon": None,        # filled by B2
-            "upsilon_bound": None,  # |upsilon - sigma/2|, filled by B2
+            "sigma": u_sigma,       # standard convention (= -sig of Seifert form)
+            "upsilon": u_u1,        # Y_K(1)
+            "upsilon_bound": u_bound,  # |Y(1) - sigma/2| (B2); <=1 for all computed => settles none
             "batson_bound": None,   # filled by B3
             "nonor_lower": 1,       # best proven lower bound; ALWAYS 1 until a VERIFIED settlement raises it to 2
         })

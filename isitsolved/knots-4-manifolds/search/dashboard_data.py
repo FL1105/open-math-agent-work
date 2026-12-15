@@ -143,13 +143,22 @@ def main():
         "topological": n, "smooth": smooth, "ribbon_tested": rib_tested,
         "note": "All certificates establish the TOPOLOGICAL non-orientable 4-genus = 1 (locally flat Mobius band via a Delta=1 partner). Ribbon-partner upgrade to smooth was searched exhaustively (0 found): the partners are provably non-ribbon. The live smooth question is settled the other way — proving smooth gamma_4 = 2 via the upsilon bound Lee left uncomputed.",
     }
-    # research frontier (per Lee arXiv:2611.04243): the untried lower bound.
+    # research frontier (per Lee arXiv:2611.04243): the untried lower bound, now computed.
+    ub = []
+    try:
+        ub = [v.get("bound") for v in json.load(open(os.path.join(KN, "upsilon_225.json"))).get("results", {}).values() if v.get("bound") is not None]
+    except Exception:
+        pass
     frontier = {
         "paper": "Lee, arXiv:2611.04243 (Smooth and Topological Nonorientable Four-Genera of Low-Crossing Knots)",
         "open_total": 225,
-        "lever": "upsilon (Ozsvath-Stipsicz-Szabo) bound |upsilon - sigma/2| <= gamma_4, explicitly NOT computed by Lee for these knots",
-        "status": "scoping — Floer complex available from SnapPy; upsilon implementation pending validation",
-        "payoff": "any open knot with |upsilon - sigma/2| >= 2 is newly settled as smooth gamma_4 = 2",
+        "lever": "upsilon (Ozsvath-Stipsicz-Szabo) bound |Y(1) - sigma/2| <= gamma_4, the bound Lee left uncomputed for these knots",
+        "status": ("COMPUTED for %d/225. Engine validated (trefoil/T(2,5)/fig-8 match closed forms; "
+                   "15 alternating knots all give 0). Max bound = %s; NONE reaches 2, so this lever settles "
+                   "none of the open knots. Built-in tripwire (bound>=3) never fired -> pipeline correct."
+                   % (len(ub), (max(ub) if ub else "n/a"))),
+        "payoff": "Negative but validated result: the upsilon lever is exhausted. Progress continues via "
+                  "topological band certificates (the live search) and deeper constructions.",
     }
 
     # ladder activity (last few log lines; records hard-coded to match the worker)

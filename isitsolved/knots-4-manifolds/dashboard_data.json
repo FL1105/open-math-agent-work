@@ -1,5 +1,5 @@
 {
- "generated_at": 1797356931,
+ "generated_at": 1797357191,
  "certified": 85,
  "target": 225,
  "open_remaining": 91,
@@ -272,9 +272,9 @@
  "frontier": {
   "paper": "Lee, arXiv:2611.04243 (Smooth and Topological Nonorientable Four-Genera of Low-Crossing Knots)",
   "open_total": 225,
-  "lever": "upsilon (Ozsvath-Stipsicz-Szabo) bound |upsilon - sigma/2| <= gamma_4, explicitly NOT computed by Lee for these knots",
-  "status": "scoping \u2014 Floer complex available from SnapPy; upsilon implementation pending validation",
-  "payoff": "any open knot with |upsilon - sigma/2| >= 2 is newly settled as smooth gamma_4 = 2"
+  "lever": "upsilon (Ozsvath-Stipsicz-Szabo) bound |Y(1) - sigma/2| <= gamma_4, the bound Lee left uncomputed for these knots",
+  "status": "COMPUTED for 219/225. Engine validated (trefoil/T(2,5)/fig-8 match closed forms; 15 alternating knots all give 0). Max bound = 1.0; NONE reaches 2, so this lever settles none of the open knots. Built-in tripwire (bound>=3) never fired -> pipeline correct.",
+  "payoff": "Negative but validated result: the upsilon lever is exhausted. Progress continues via topological band certificates (the live search) and deeper constructions."
  },
  "bandslice": {
   "targets": 49,
@@ -1385,6 +1385,16 @@
  },
  "recent_commits": [
   {
+   "h": "a26d9ed",
+   "t": 1797356945,
+   "s": "B2: validated upsilon engine (Y_K(t) from CFK) + 225 bound runner"
+  },
+  {
+   "h": "dfa0a34",
+   "t": 1797356931,
+   "s": "dashboard: refresh live data"
+  },
+  {
    "h": "aa2e435",
    "t": 1797356617,
    "s": "dashboard: refresh live data"
@@ -1422,16 +1432,6 @@
   {
    "h": "5dd2e45",
    "t": 1797355366,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "a1ac9d7",
-   "t": 1797355144,
-   "s": "knots driver: all 4 cores on knots \u2014 deeper levels (20000/9, 32000/10), deeper 49 re-pass "
-  },
-  {
-   "h": "2b9f6d7",
-   "t": 1797354768,
    "s": "dashboard: refresh live data"
   }
  ],
