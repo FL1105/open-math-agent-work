@@ -1,5 +1,5 @@
 {
- "generated_at": 1797362219,
+ "generated_at": 1797362626,
  "certified": 86,
  "target": 225,
  "open_remaining": 90,
@@ -18,21 +18,26 @@
  },
  "escalation": {
   "level": "12000 8",
-  "processed": 26,
+  "processed": 27,
   "hits_this_pass": 3
  },
  "pass": {
   "level": "12000 8",
   "total_open": 90,
-  "processed": 26,
+  "processed": 27,
   "found": 3,
   "in_flight": [
    "13a4147",
    "13a4000",
    "13a3147",
-   "13a3375"
+   "13a4031"
   ],
   "recent": [
+   {
+    "k": "13a3375",
+    "f": false,
+    "s": 3552
+   },
    {
     "k": "13a3396",
     "f": false,
@@ -157,17 +162,11 @@
     "k": "11n166",
     "f": false,
     "s": 3199
-   },
-   {
-    "k": "11n177",
-    "f": true,
-    "s": 2217
    }
   ],
-  "pending_count": 67,
+  "pending_count": 66,
   "pending_sample": [
    "13a3147",
-   "13a3375",
    "13a4000",
    "13a4010",
    "13a4031",
@@ -213,7 +212,8 @@
    "13n4192",
    "13n4238",
    "13n4260",
-   "13n4290"
+   "13n4290",
+   "13n4323"
   ]
  },
  "groups": {
@@ -697,7 +697,7 @@
   ],
   [
    "13a3375",
-   "f"
+   "k"
   ],
   [
    "13a3396",
@@ -721,7 +721,7 @@
   ],
   [
    "13a4031",
-   "p"
+   "f"
   ],
   [
    "13a4147",
@@ -1382,9 +1382,9 @@
  ],
  "library_counts": {
   "c": 86,
-  "k": 72,
+  "k": 73,
   "f": 4,
-  "p": 63
+  "p": 62
  },
  "ladder": {
   "records": {
@@ -1404,6 +1404,16 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "50ae69f",
+   "t": 1797362624,
+   "s": "paper: regenerate PAPER.md from live registry (B8)"
+  },
+  {
+   "h": "b16d06e",
+   "t": 1797362219,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "6798202",
    "t": 1797361933,
@@ -1442,16 +1452,6 @@
   {
    "h": "ec273a8",
    "t": 1797359748,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "c8b1faf",
-   "t": 1797359435,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "95869a2",
-   "t": 1797359121,
    "s": "dashboard: refresh live data"
   }
  ],
