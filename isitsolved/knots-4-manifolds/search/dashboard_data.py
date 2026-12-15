@@ -111,6 +111,47 @@ def main():
     except Exception:
         pass
 
+    # partner-J breakdown: which slice/ribbon partner each certified knot bands to.
+    # Known smooth status of partners (why most can't upgrade to smooth gamma_4=1):
+    #   11n34 = Conway knot: Delta=1 so topologically slice, but NOT smoothly slice (Piccirillo 2020).
+    #   Partners with s=+/-2 or positive genus are not smoothly slice either.
+    partner_known = {
+        "11n34": "topological only (Conway knot — not smoothly slice)",
+        "K13n866": "topological only (genus 1)",
+        "K13n1496": "topological only (s=2)",
+        "K14n7708": "topological only (s=2)",
+    }
+    partners = []
+    pc = collections.Counter()
+    for e in certs:
+        J = (e.get("J_identified") or "").strip() or "unidentified"
+        pc[J] += 1
+    for J, cnt in pc.most_common():
+        note = ""
+        for key, txt in partner_known.items():
+            if key in J:
+                note = txt; break
+        partners.append({"J": J, "knots": cnt, "note": note})
+
+    # smooth-status block: topological certs vs smooth upgrades, and why ribbon upgrade is exhausted.
+    rib_tested = None
+    try:
+        rib_tested = json.load(open(os.path.join(KN, "smooth_final.json"))).get("ribtested")
+    except Exception:
+        pass
+    smooth_block = {
+        "topological": n, "smooth": smooth, "ribbon_tested": rib_tested,
+        "note": "All certificates establish the TOPOLOGICAL non-orientable 4-genus = 1 (locally flat Mobius band via a Delta=1 partner). Ribbon-partner upgrade to smooth was searched exhaustively (0 found): the partners are provably non-ribbon. The live smooth question is settled the other way — proving smooth gamma_4 = 2 via the upsilon bound Lee left uncomputed.",
+    }
+    # research frontier (per Lee arXiv:2611.04243): the untried lower bound.
+    frontier = {
+        "paper": "Lee, arXiv:2611.04243 (Smooth and Topological Nonorientable Four-Genera of Low-Crossing Knots)",
+        "open_total": 225,
+        "lever": "upsilon (Ozsvath-Stipsicz-Szabo) bound |upsilon - sigma/2| <= gamma_4, explicitly NOT computed by Lee for these knots",
+        "status": "scoping — Floer complex available from SnapPy; upsilon implementation pending validation",
+        "payoff": "any open knot with |upsilon - sigma/2| >= 2 is newly settled as smooth gamma_4 = 2",
+    }
+
     # ladder activity (last few log lines; records hard-coded to match the worker)
     ladder_records = {"R(5,5)": 42, "R(4,6)": 35, "R(3,10)": 39, "R(3,11)": 46}
     ladder_tail = []
@@ -146,6 +187,9 @@ def main():
         "escalation": {"level": level, "processed": processed, "hits_this_pass": hits},
         "pass": pass_view,
         "groups": groups,
+        "partners": partners,
+        "smooth": smooth_block,
+        "frontier": frontier,
         "bandslice": bandslice,
         "library": library,
         "library_counts": library_counts,
