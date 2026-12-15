@@ -17,7 +17,8 @@
 
 ## The queue (ordered by value × safety)
 
-### B1 · Knot database (source of truth) — STATUS: TODO
+### B1 · Knot database (source of truth) — STATUS: DONE (2026-12-15)
+Built `knots_db.json` (225 rows: det, linking form, status, s/τ/ε where known, partner J; σ/υ/batson null for B2/B3). 85 certified / 91 open / 49 obstructed. Generator: `search/build_db.py`. (add_repo for Lee's repo was blocked; built from local h1_225/lf_225/certs/sinvariants instead.)
 Authoritative list of the 225 open knots + per-knot invariants (σ, s, τ, ε, det, h_λ, d-invariants, our status) in one `knots_db.json`. Pull/cross-check against Lee's data repo (github.com/Pinocchio315/linking-forms-nonorientable-genus) and KnotInfo. Foundation for every later build. **Accept:** 225 rows, each with KnotInfo name + invariants we can compute, our status (certified-topo / obstructed / open), reconciled with Lee's appendix A.5.
 
 ### B2 · Upsilon (υ) lower-bound engine — STATUS: TODO
