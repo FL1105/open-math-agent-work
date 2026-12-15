@@ -1,5 +1,5 @@
 {
- "generated_at": 1797357869,
+ "generated_at": 1797358179,
  "certified": 85,
  "target": 225,
  "open_remaining": 91,
@@ -1385,6 +1385,11 @@
  },
  "recent_commits": [
   {
+   "h": "3edeee3",
+   "t": 1797357869,
+   "s": "dashboard: refresh live data"
+  },
+  {
    "h": "7650d7c",
    "t": 1797357554,
    "s": "dashboard: refresh live data"
@@ -1428,11 +1433,6 @@
    "h": "5a2e43a",
    "t": 1797356395,
    "s": "B1: knots_db.json source of truth for the 225 (225 rows, det/lf/status/s-tau-eps)"
-  },
-  {
-   "h": "2d0eab0",
-   "t": 1797356304,
-   "s": "dashboard: refresh live data"
   }
  ],
  "history": [
