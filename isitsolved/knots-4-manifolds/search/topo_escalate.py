@@ -3,10 +3,13 @@ import snappy, random, sys, json, time, os
 from pinch import PD, ki_name, knot_det
 from twist import moves
 from alex import alexander
+MAXSEC=float(os.environ.get('TOPO_MAXSEC','420'))   # per-knot wall-clock cap -> breadth-first over the open list
 def run_deep(task, ndiag, kmax, seed):
     rng=random.Random(seed); name=task if '_' in task else ki_name(task)
-    K0=snappy.Link(PD(name)); tried=0
+    K0=snappy.Link(PD(name)); tried=0; t_start=time.time()
     for t in range(ndiag):
+        if time.time()-t_start > MAXSEC:          # time budget spent; yield the core to the next knot
+            return dict(task=task,name=name,diagrams=t,tried=tried,topo=[])
         K=K0.copy()
         if t>0:
             K.backtrack(steps=rng.randint(10,140))                       # wider range -> more diverse diagrams

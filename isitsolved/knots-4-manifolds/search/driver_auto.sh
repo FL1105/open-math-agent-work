@@ -16,6 +16,7 @@ TL="$K/open_now.txt"; OUT="$K/te_out.jsonl"; touch "$OUT"
 BSO="$K/bs_out.jsonl"; TLBS="$K/obstructed49.txt"; touch "$BSO"
 LVL="$K/te_level"; [ -s "$LVL" ] || echo "2500 6" > "$LVL"
 ND=$(cut -d' ' -f1 "$LVL"); KM=$(cut -d' ' -f2 "$LVL")
+export TOPO_MAXSEC=420   # per-knot wall-clock cap in topo_escalate -> breadth-first over the open frontier
 
 rebuild_open() {
   # open_now.txt = NON-obstructed knots still open (the det=1 band method's reachable frontier).
