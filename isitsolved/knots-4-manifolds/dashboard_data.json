@@ -1,5 +1,5 @@
 {
- "generated_at": 1797350079,
+ "generated_at": 1797350393,
  "certified": 85,
  "target": 225,
  "open_remaining": 91,
@@ -1284,16 +1284,26 @@
    "R(3,11)": 46
   },
   "recent": [
-   "2026-12-11T21:09Z ramsey-r311 n=47 start",
    "Killed",
    "2026-12-11T21:28Z ramsey-r46 n=36 start",
    "2026-12-15T15:49Z ramsey-r310 n=40 start",
    "Killed",
-   "2026-12-15T15:49Z ramsey-r311 n=47 start"
+   "2026-12-15T15:49Z ramsey-r311 n=47 start",
+   "2026-12-15T15:58Z ramsey-r310 n=40 start"
   ],
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "6b88be0",
+   "t": 1797350296,
+   "s": "ladders: add Heilbronn triangle worker to the low-priority explorer lane"
+  },
+  {
+   "h": "cab24f8",
+   "t": 1797350080,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "49a3121",
    "t": 1797024483,
@@ -1332,16 +1342,6 @@
   {
    "h": "7978528",
    "t": 1797022323,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "de76a53",
-   "t": 1797022013,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "3599468",
-   "t": 1797021698,
    "s": "dashboard: refresh live data"
   }
  ],
