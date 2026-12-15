@@ -1,5 +1,5 @@
 {
- "generated_at": 1797353830,
+ "generated_at": 1797354144,
  "certified": 85,
  "target": 225,
  "open_remaining": 91,
@@ -1299,16 +1299,21 @@
    "R(3,11)": 46
   },
   "recent": [
-   "2026-12-15T16:05Z heilbronn n=10 start",
-   "{\"slug\": \"heilbronn\", \"n\": 10, \"tries\": 8, \"sec\": 14.8, \"float_min\": 0.03465098, \"exact_min\": \"212986849/6147187200\", \"exact_min_f\": 0.03464785471312798, \"record_f\": 0.046537419582541775, \"beats_record_local\": false}",
    "{\"slug\": \"ramsey-r310\", \"n\": 40, \"found\": false, \"tries\": 272474, \"sec\": 1200.0}",
    "2026-12-15T16:18Z ramsey-r311 n=47 start",
    "{\"slug\": \"ramsey-r311\", \"n\": 47, \"found\": false, \"tries\": 170804, \"sec\": 1200.0}",
-   "2026-12-15T16:38Z ramsey-r46 n=36 start"
+   "2026-12-15T16:38Z ramsey-r46 n=36 start",
+   "{\"slug\": \"ramsey-r46\", \"n\": 36, \"found\": false, \"tries\": 378698, \"sec\": 1200.0}",
+   "2026-12-15T16:58Z ramsey-r55 n=43 start"
   ],
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "8bfca87",
+   "t": 1797353831,
+   "s": "dashboard: refresh live data"
+  },
   {
    "h": "a3e755e",
    "t": 1797353520,
@@ -1353,11 +1358,6 @@
    "h": "e3fa51a",
    "t": 1797351018,
    "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "a496513",
-   "t": 1797350967,
-   "s": "heilbronn: add live ladder dashboard + wire feed into driver"
   }
  ],
  "history": [
