@@ -1,5 +1,5 @@
 {
- "generated_at": 1797362939,
+ "generated_at": 1797363253,
  "certified": 86,
  "target": 225,
  "open_remaining": 90,
@@ -1405,6 +1405,11 @@
  },
  "recent_commits": [
   {
+   "h": "34f5882",
+   "t": 1797362940,
+   "s": "dashboard: refresh live data"
+  },
+  {
    "h": "8b18425",
    "t": 1797362721,
    "s": "driver: auto-regenerate DB+paper+checklist each window (B8 wiring)"
@@ -1447,11 +1452,6 @@
   {
    "h": "aeca504",
    "t": 1797360684,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "6bf6a63",
-   "t": 1797360370,
    "s": "dashboard: refresh live data"
   }
  ],
