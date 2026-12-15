@@ -1,5 +1,5 @@
 {
- "generated_at": 1797357191,
+ "generated_at": 1797357241,
  "certified": 85,
  "target": 225,
  "open_remaining": 91,
@@ -1385,6 +1385,11 @@
  },
  "recent_commits": [
   {
+   "h": "1c43d40",
+   "t": 1797357192,
+   "s": "B2 result: upsilon(1) bound settles none of the 225 (max bound 1); merge into DB + dashboa"
+  },
+  {
    "h": "a26d9ed",
    "t": 1797356945,
    "s": "B2: validated upsilon engine (Y_K(t) from CFK) + 225 bound runner"
@@ -1427,11 +1432,6 @@
   {
    "h": "6288575",
    "t": 1797355680,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "5dd2e45",
-   "t": 1797355366,
    "s": "dashboard: refresh live data"
   }
  ],
