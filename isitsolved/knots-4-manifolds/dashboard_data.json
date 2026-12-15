@@ -1,5 +1,5 @@
 {
- "generated_at": 1797359748,
+ "generated_at": 1797360058,
  "certified": 86,
  "target": 225,
  "open_remaining": 90,
@@ -298,6 +298,11 @@
   "in_flight": null,
   "recent": [
    {
+    "k": "12n219",
+    "f": false,
+    "s": 1294
+   },
+   {
     "k": "12a976",
     "f": false,
     "s": 1153
@@ -421,11 +426,6 @@
     "k": "13n3399",
     "f": false,
     "s": 1228
-   },
-   {
-    "k": "13n3358",
-    "f": false,
-    "s": 1110
    }
   ],
   "pending_count": 0,
@@ -1400,6 +1400,11 @@
  },
  "recent_commits": [
   {
+   "h": "ec273a8",
+   "t": 1797359748,
+   "s": "dashboard: refresh live data"
+  },
+  {
    "h": "c8b1faf",
    "t": 1797359435,
    "s": "dashboard: refresh live data"
@@ -1443,11 +1448,6 @@
    "h": "a5b5bbc",
    "t": 1797357406,
    "s": "queue: update resume pointer (B1/B2/B9 done; next B8)"
-  },
-  {
-   "h": "e770c0a",
-   "t": 1797357328,
-   "s": "B9: research log (methods, dead ends, honest negatives) + regenerate checklist"
   }
  ],
  "history": [
