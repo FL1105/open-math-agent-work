@@ -38,10 +38,11 @@ PY
 }
 
 relaunch_te() {
-  # 3 cores on the non-obstructed frontier (det=1 band search).
-  for w in 0 1 2; do
-    pgrep -f "topo_escalate.py $TL $ND $KM $OUT $w 3" >/dev/null 2>&1 || \
-      (setsid nohup nice -n 10 python3 topo_escalate.py "$TL" "$ND" "$KM" "$OUT" $w 3 >> "te_$w.log" 2>&1 &)
+  # 4 cores on the non-obstructed frontier (det=1 band search). band_slice lane dropped
+  # (0 hits over a full 49/49 pass; those knots are provably beyond the det=1 method).
+  for w in 0 1 2 3; do
+    pgrep -f "topo_escalate.py $TL $ND $KM $OUT $w 4" >/dev/null 2>&1 || \
+      (setsid nohup nice -n 10 python3 topo_escalate.py "$TL" "$ND" "$KM" "$OUT" $w 4 >> "te_$w.log" 2>&1 &)
   done
 }
 
@@ -85,7 +86,10 @@ except Exception: print('ERR')" 2>/dev/null)
 
 push_retry() {
   n=0; while [ $n -lt 5 ]; do
-    git -C "$REPO" push origin "$BR" >/dev/null 2>&1 && return 0
+    if git -C "$REPO" push origin "$BR" >/dev/null 2>&1; then
+      git -C "$REPO" push -f origin "HEAD:knots-live" >/dev/null 2>&1   # mirror to the stable dashboard branch (fixed URL)
+      return 0
+    fi
     n=$((n+1)); sleep $((n*15))
   done; return 1
 }
@@ -186,11 +190,9 @@ bump_level() {
 rebuild_open >/dev/null 2>&1
 ND=$(cut -d' ' -f1 "$LVL"); KM=$(cut -d' ' -f2 "$LVL")
 relaunch_te
-relaunch_bs
 for i in $(seq 1 228); do
   ND=$(cut -d' ' -f1 "$LVL"); KM=$(cut -d' ' -f2 "$LVL")
   relaunch_te
-  relaunch_bs
   autoverify
   if [ $((i % 6)) -eq 0 ]; then harvest_commit; fi
   if [ $((i % 10)) -eq 0 ]; then commit_dashboard; fi
