@@ -1,5 +1,5 @@
 {
- "generated_at": 1797366667,
+ "generated_at": 1797366977,
  "certified": 86,
  "target": 225,
  "open_remaining": 90,
@@ -265,6 +265,11 @@
    {
     "k": "12a116",
     "f": false,
+    "s": 1134
+   },
+   {
+    "k": "12a116",
+    "f": false,
     "s": 1127
    },
    {
@@ -386,11 +391,6 @@
     "k": "13n3944",
     "f": false,
     "s": 1109
-   },
-   {
-    "k": "13n3664",
-    "f": false,
-    "s": 1179
    }
   ],
   "pending_count": 0,
@@ -1365,6 +1365,11 @@
  },
  "recent_commits": [
   {
+   "h": "44997c2",
+   "t": 1797366667,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "4835caa",
    "t": 1797366353,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1408,11 +1413,6 @@
    "h": "e5e78a6",
    "t": 1797364159,
    "s": "gitignore the slice.pkl runtime cache (pinch.py writes it; regenerable)"
-  },
-  {
-   "h": "086b1d5",
-   "t": 1797364058,
-   "s": "B7 v2 code: TOPO_MAXSEC per-knot cap in topo_escalate + driver export"
   }
  ],
  "history": [
@@ -1606,6 +1606,10 @@
   },
   {
    "t": 1797364186,
+   "n": 86
+  },
+  {
+   "t": 1797366977,
    "n": 86
   }
  ],
