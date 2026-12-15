@@ -43,7 +43,8 @@ Partner-guided + mutation/diagram-diversity expansion in topo_escalate to find m
 ### B8 · Paper v2 auto-generator — STATUS: TODO
 Regenerate a rigorous PAPER.md from knots_db.json: topological certs + any smooth=2 settlements + methods (bands/Freedman, υ, Batson) + tables, auto-updating. **Accept:** paper builds from the DB; numbers match certificates.json exactly.
 
-### B9 · Research log / graveyard — STATUS: TODO
+### B9 · Research log / graveyard — STATUS: DONE (2026-12-15)
+Wrote `RESEARCH_LOG.md` (methods that work / searched-empty / computed-insufficient / deprioritized, with the exact logic and honest dead ends) and regenerated `CHECKLIST.md` (85/49/91). Keeps the project navigable.
 Organized RESEARCH_LOG.md + regenerated CHECKLIST.md: every approach tried, dead ends with reasons, what's settled vs open, per-knot. Keeps the project navigable. **Accept:** log auto-updates each window; CHECKLIST reflects current certificates.json.
 
 ### B10 · isitsolved submission + consolidation — STATUS: TODO
