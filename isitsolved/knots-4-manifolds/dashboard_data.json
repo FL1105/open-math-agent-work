@@ -1,5 +1,5 @@
 {
- "generated_at": 1797352895,
+ "generated_at": 1797353207,
  "certified": 85,
  "target": 225,
  "open_remaining": 91,
@@ -1295,6 +1295,11 @@
  },
  "recent_commits": [
   {
+   "h": "dcfa2d8",
+   "t": 1797352895,
+   "s": "dashboard: refresh live data"
+  },
+  {
    "h": "ab05d64",
    "t": 1797352585,
    "s": "dashboard: refresh live data"
@@ -1338,11 +1343,6 @@
    "h": "88932e4",
    "t": 1797350393,
    "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "6b88be0",
-   "t": 1797350296,
-   "s": "ladders: add Heilbronn triangle worker to the low-priority explorer lane"
   }
  ],
  "history": [
