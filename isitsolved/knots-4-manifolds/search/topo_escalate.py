@@ -8,7 +8,9 @@ def run_deep(task, ndiag, kmax, seed):
     K0=snappy.Link(PD(name)); tried=0
     for t in range(ndiag):
         K=K0.copy()
-        if t>0: K.backtrack(steps=rng.randint(10,90)); K.simplify('basic')   # wider diagram diversity
+        if t>0:
+            K.backtrack(steps=rng.randint(10,140))                       # wider range -> more diverse diagrams
+            K.simplify('basic' if rng.random()<0.5 else 'global')        # alternate representative, bounded size
         B=snappy.Link(K.PD_code())
         for ci,fam,k,h,M in moves(B,kmax):
             tried+=1
@@ -31,7 +33,7 @@ if __name__=='__main__':
             except Exception: pass
     for i,tk in enumerate(tasks):
         if i%nw!=w or tk in done or os.path.exists(f'twtopo_{tk}.json'): continue
-        t0=time.time(); r=run_deep(tk,nd,km,seed=1234)
+        t0=time.time(); r=run_deep(tk,nd,km,seed=1234 + nd*101 + km*7)   # fresh diagram stream per escalation level
         open(out,'a').write(json.dumps(dict(task=tk,found=bool(r['topo']),diagrams=r['diagrams'],tried=r['tried'],sec=round(time.time()-t0)))+'\n')
         print(f"{tk}: {'TOPO-HIT' if r['topo'] else 'none'} ({round(time.time()-t0)}s)",flush=True)
         if r['topo']: json.dump(r,open(f'twtopo_{tk}.json','w')); json.dump(r,open(f'topohit_{tk}.json','w'))

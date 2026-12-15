@@ -169,8 +169,10 @@ bump_level() {
   case "$cur" in
     "2500 6") echo "6000 7" > "$LVL" ;;
     "6000 7") echo "12000 8" > "$LVL" ;;
-    "12000 8") echo "20000 9" > "$LVL" ;;
-    "20000 9") echo "32000 10" > "$LVL" ;;
+    "12000 8") echo "18000 8" > "$LVL" ;;
+    "18000 8") echo "26000 8" > "$LVL" ;;
+    "26000 8") echo "40000 8" > "$LVL" ;;
+    "40000 8") echo "60000 8" > "$LVL" ;;
     *) echo "MAXLEVEL" > "$K/auto_DONE"; return 1 ;;
   esac
   pkill -f topo_escalate.py 2>/dev/null; sleep 2
