@@ -1,18 +1,18 @@
 {
- "generated_at": 1797369175,
- "certified": 87,
+ "generated_at": 1797369490,
+ "certified": 88,
  "target": 225,
- "open_remaining": 89,
+ "open_remaining": 88,
  "smooth_upgrades": 0,
  "by_prefix": {
   "11n": 4,
   "12n": 6,
-  "13n": 67,
+  "13n": 68,
   "13a": 9,
   "12a": 1
  },
  "by_tau_eps": {
-  "(0,0)": 69,
+  "(0,0)": 70,
   "(1,1)": 4,
   "(-1,-1)": 14
  },
@@ -23,13 +23,13 @@
  },
  "pass": {
   "level": "12000 8",
-  "total_open": 89,
+  "total_open": 88,
   "processed": 38,
   "found": 2,
   "in_flight": [
-   "13n1244",
    "13n1255",
    "13n903",
+   "13n1094",
    "13n764"
   ],
   "recent": [
@@ -217,14 +217,14 @@
   ]
  },
  "groups": {
-  "certified": 87,
+  "certified": 88,
   "obstructed_open": 49,
-  "nonobstructed_open": 89
+  "nonobstructed_open": 88
  },
  "partners": [
   {
    "J": "[]",
-   "knots": 39,
+   "knots": 40,
    "note": ""
   },
   {
@@ -284,7 +284,7 @@
   }
  ],
  "smooth": {
-  "topological": 87,
+  "topological": 88,
   "smooth": 0,
   "ribbon_tested": 1275,
   "note": "All certificates establish the TOPOLOGICAL non-orientable 4-genus = 1 (locally flat Mobius band via a Delta=1 partner). Ribbon-partner upgrade to smooth was searched exhaustively (0 found): the partners are provably non-ribbon. The live smooth question is settled the other way \u2014 proving smooth gamma_4 = 2 via the upsilon bound Lee left uncomputed."
@@ -302,6 +302,11 @@
   "hits": 0,
   "in_flight": null,
   "recent": [
+   {
+    "k": "12a976",
+    "f": false,
+    "s": 1185
+   },
    {
     "k": "12a571",
     "f": false,
@@ -426,11 +431,6 @@
     "k": "13n4387",
     "f": false,
     "s": 1333
-   },
-   {
-    "k": "13n4385",
-    "f": false,
-    "s": 1148
    }
   ],
   "pending_count": 0,
@@ -817,7 +817,7 @@
   ],
   [
    "13n849",
-   "k"
+   "c"
   ],
   [
    "13n864",
@@ -845,7 +845,7 @@
   ],
   [
    "13n1094",
-   "p"
+   "f"
   ],
   [
    "13n1213",
@@ -857,7 +857,7 @@
   ],
   [
    "13n1244",
-   "f"
+   "p"
   ],
   [
    "13n1255",
@@ -1381,8 +1381,8 @@
   ]
  ],
  "library_counts": {
-  "c": 87,
-  "k": 86,
+  "c": 88,
+  "k": 85,
   "f": 4,
   "p": 48
  },
@@ -1404,6 +1404,16 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "182bd3f",
+   "t": 1797369302,
+   "s": "knots: auto-harvest certs; topo +[knot-13n849] (now 88 certified)"
+  },
+  {
+   "h": "36a1c80",
+   "t": 1797369175,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
   {
    "h": "1217969",
    "t": 1797368859,
@@ -1442,16 +1452,6 @@
   {
    "h": "75bd6a0",
    "t": 1797366977,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "44997c2",
-   "t": 1797366667,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "4835caa",
-   "t": 1797366353,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
@@ -1655,6 +1655,10 @@
   {
    "t": 1797367297,
    "n": 87
+  },
+  {
+   "t": 1797369490,
+   "n": 88
   }
  ],
  "repo": "FL1105/open-math-agent-work"
