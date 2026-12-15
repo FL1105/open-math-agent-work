@@ -1,5 +1,5 @@
 {
- "generated_at": 1797351017,
+ "generated_at": 1797351331,
  "certified": 85,
  "target": 225,
  "open_remaining": 91,
@@ -1295,6 +1295,11 @@
  },
  "recent_commits": [
   {
+   "h": "e3fa51a",
+   "t": 1797351018,
+   "s": "dashboard: refresh live data"
+  },
+  {
    "h": "a496513",
    "t": 1797350967,
    "s": "heilbronn: add live ladder dashboard + wire feed into driver"
@@ -1337,11 +1342,6 @@
   {
    "h": "3f35f6c",
    "t": 1797023573,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "c91009e",
-   "t": 1797023259,
    "s": "dashboard: refresh live data"
   }
  ],
