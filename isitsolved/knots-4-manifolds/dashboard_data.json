@@ -1,5 +1,5 @@
 {
- "generated_at": 1797375801,
+ "generated_at": 1797376368,
  "certified": 88,
  "target": 225,
  "open_remaining": 88,
@@ -18,106 +18,21 @@
  },
  "escalation": {
   "level": "12000 8",
-  "processed": 24,
+  "processed": 9,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "12000 8",
   "total_open": 88,
-  "processed": 24,
+  "processed": 9,
   "found": 0,
   "in_flight": [
-   "13a4000",
-   "13a4010",
-   "13a4031",
-   "13a4147"
+   "13a281",
+   "13a27",
+   "13a127",
+   "13a274"
   ],
   "recent": [
-   {
-    "k": "13a3396",
-    "f": false,
-    "s": 91
-   },
-   {
-    "k": "13a2575",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "13a3147",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "13a3055",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "13a1668",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "13a2562",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "13a2028",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "13a1835",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "13a281",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "13a1351",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "13a430",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "13a313",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "12n775",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "13a274",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "13a127",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "13a27",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "12a948",
-    "f": false,
-    "s": 91
-   },
    {
     "k": "12n255",
     "f": false,
@@ -129,12 +44,27 @@
     "s": 90
    },
    {
+    "k": "12n775",
+    "f": false,
+    "s": 90
+   },
+   {
     "k": "12n208",
     "f": false,
     "s": 90
    },
    {
+    "k": "12a948",
+    "f": false,
+    "s": 90
+   },
+   {
     "k": "12a933",
+    "f": false,
+    "s": 90
+   },
+   {
+    "k": "11n178",
     "f": false,
     "s": 90
    },
@@ -147,15 +77,25 @@
     "k": "11n166",
     "f": false,
     "s": 90
-   },
-   {
-    "k": "11n178",
-    "f": false,
-    "s": 90
    }
   ],
-  "pending_count": 64,
+  "pending_count": 79,
   "pending_sample": [
+   "13a27",
+   "13a127",
+   "13a274",
+   "13a281",
+   "13a313",
+   "13a430",
+   "13a1351",
+   "13a1668",
+   "13a1835",
+   "13a2028",
+   "13a2562",
+   "13a2575",
+   "13a3055",
+   "13a3147",
+   "13a3396",
    "13a4000",
    "13a4010",
    "13a4031",
@@ -188,22 +128,7 @@
    "13n3445",
    "13n3449",
    "13n3455",
-   "13n3628",
-   "13n3804",
-   "13n3958",
-   "13n4062",
-   "13n4093",
-   "13n4104",
-   "13n4134",
-   "13n4148",
-   "13n4177",
-   "13n4192",
-   "13n4238",
-   "13n4260",
-   "13n4290",
-   "13n4323",
-   "13n4358",
-   "13n4450"
+   "13n3628"
   ]
  },
  "groups": {
@@ -277,7 +202,7 @@
   "topological": 88,
   "smooth": 0,
   "ribbon_tested": 1275,
-  "note": "All certificates establish the TOPOLOGICAL non-orientable 4-genus = 1 (locally flat Mobius band via a Delta=1 partner). Ribbon-partner upgrade to smooth was searched exhaustively (0 found): the partners are provably non-ribbon. The live smooth question is settled the other way \u2014 proving smooth gamma_4 = 2 via the upsilon bound Lee left uncomputed."
+  "note": "Every certificate establishes the TOPOLOGICAL non-orientable 4-genus = 1 (locally flat Mobius band via a Delta=1 partner). Smooth gamma_4 stays open in {1,2} for all 225. Two live attacks: (A) smooth gamma_4 = 1 -- a dedicated core searches ALL 225 for a non-orientable band to a det=square SMOOTHLY-SLICE partner (constructive ribbon disc, independently re-verified); that is the 'smooth' counter and the live band-search panel. (B) smooth gamma_4 = 2 -- the upsilon(1) lower bound is computed and gives <=1 for every knot (settles none); by Golla-Marengon the Batson d-invariant bound coincides with upsilon for quasi-alternating knots and is trivial for alternating ones, so it too is <=1 here. Lower bounds are a known wall for this list; direction (A) is the realistic source of smooth results."
  },
  "frontier": {
   "paper": "Lee, arXiv:2611.04243 (Smooth and Topological Nonorientable Four-Genera of Low-Crossing Knots)",
@@ -287,10 +212,10 @@
   "payoff": "Negative but validated result: the upsilon lever is exhausted. Progress continues via topological band certificates (the live search) and deeper constructions."
  },
  "bandslice": {
-  "targets": 49,
+  "targets": 225,
   "processed": 49,
   "hits": 0,
-  "in_flight": null,
+  "in_flight": "11n36",
   "recent": [
    {
     "k": "12n811",
@@ -423,49 +348,98 @@
     "s": 1248
    }
   ],
-  "pending_count": 0,
-  "pending_sample": [],
+  "pending_count": 176,
+  "pending_sample": [
+   "11n36",
+   "11n40",
+   "11n159",
+   "11n166",
+   "11n177",
+   "11n178",
+   "12a884",
+   "12a933",
+   "12a948",
+   "12a1263",
+   "12n86",
+   "12n208",
+   "12n231",
+   "12n255",
+   "12n371",
+   "12n618",
+   "12n730",
+   "12n764",
+   "12n775",
+   "12n808",
+   "13a27",
+   "13a77",
+   "13a127",
+   "13a274",
+   "13a281",
+   "13a313",
+   "13a430",
+   "13a488",
+   "13a1351",
+   "13a1668",
+   "13a1835",
+   "13a2028",
+   "13a2562",
+   "13a2575",
+   "13a3055",
+   "13a3056",
+   "13a3088",
+   "13a3147",
+   "13a3168",
+   "13a3191",
+   "13a3365",
+   "13a3375",
+   "13a3396",
+   "13a3510",
+   "13a4000",
+   "13a4010",
+   "13a4031",
+   "13a4147"
+  ],
   "queue_sample": [
+   "11n36",
+   "11n40",
+   "11n159",
+   "11n166",
+   "11n177",
+   "11n178",
    "12a116",
    "12a571",
+   "12a884",
+   "12a933",
+   "12a948",
    "12a976",
+   "12a1263",
+   "12n86",
+   "12n208",
    "12n219",
+   "12n231",
+   "12n255",
+   "12n371",
    "12n615",
+   "12n618",
+   "12n730",
+   "12n764",
+   "12n775",
+   "12n808",
    "12n811",
+   "13a27",
    "13a57",
+   "13a77",
+   "13a127",
+   "13a274",
+   "13a281",
+   "13a313",
+   "13a430",
+   "13a488",
    "13a903",
    "13a919",
-   "13a2469",
-   "13a3050",
-   "13a3051",
-   "13a3107",
-   "13a3517",
-   "13a4154",
-   "13a4183",
-   "13n1242",
-   "13n1258",
-   "13n1263",
-   "13n1908",
-   "13n2413",
-   "13n2743",
-   "13n3045",
-   "13n3299",
-   "13n3352",
-   "13n3357",
-   "13n3358",
-   "13n3399",
-   "13n3496",
-   "13n3505",
-   "13n3548",
-   "13n3664",
-   "13n3944",
-   "13n4385",
-   "13n4387",
-   "13n4454",
-   "13n4467",
-   "13n4478",
-   "13n4553",
-   "13n4600"
+   "13a1351",
+   "13a1668",
+   "13a1835"
   ]
  },
  "library": [
@@ -575,7 +549,7 @@
   ],
   [
    "13a27",
-   "k"
+   "f"
   ],
   [
    "13a57",
@@ -587,23 +561,23 @@
   ],
   [
    "13a127",
-   "k"
+   "f"
   ],
   [
    "13a274",
-   "k"
+   "f"
   ],
   [
    "13a281",
-   "k"
+   "f"
   ],
   [
    "13a313",
-   "k"
+   "p"
   ],
   [
    "13a430",
-   "k"
+   "p"
   ],
   [
    "13a488",
@@ -619,19 +593,19 @@
   ],
   [
    "13a1351",
-   "k"
+   "p"
   ],
   [
    "13a1668",
-   "k"
+   "p"
   ],
   [
    "13a1835",
-   "k"
+   "p"
   ],
   [
    "13a2028",
-   "k"
+   "p"
   ],
   [
    "13a2469",
@@ -639,11 +613,11 @@
   ],
   [
    "13a2562",
-   "k"
+   "p"
   ],
   [
    "13a2575",
-   "k"
+   "p"
   ],
   [
    "13a3050",
@@ -655,7 +629,7 @@
   ],
   [
    "13a3055",
-   "k"
+   "p"
   ],
   [
    "13a3056",
@@ -671,7 +645,7 @@
   ],
   [
    "13a3147",
-   "k"
+   "p"
   ],
   [
    "13a3168",
@@ -691,7 +665,7 @@
   ],
   [
    "13a3396",
-   "k"
+   "p"
   ],
   [
    "13a3510",
@@ -703,19 +677,19 @@
   ],
   [
    "13a4000",
-   "f"
+   "p"
   ],
   [
    "13a4010",
-   "f"
+   "p"
   ],
   [
    "13a4031",
-   "f"
+   "p"
   ],
   [
    "13a4147",
-   "f"
+   "p"
   ],
   [
    "13a4154",
@@ -1372,9 +1346,9 @@
  ],
  "library_counts": {
   "c": 88,
-  "k": 73,
+  "k": 58,
   "f": 4,
-  "p": 60
+  "p": 75
  },
  "ladder": {
   "records": {
@@ -1394,6 +1368,16 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "d283f66",
+   "t": 1797376143,
+   "s": "smooth: 3 topo + 1 smooth cores; broaden band_slice to all 225"
+  },
+  {
+   "h": "35db829",
+   "t": 1797375801,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
   {
    "h": "974534d",
    "t": 1797375484,
@@ -1432,16 +1416,6 @@
   {
    "h": "e8497ef",
    "t": 1797372895,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "576bc3c",
-   "t": 1797372609,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "f2031c6",
-   "t": 1797372299,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
