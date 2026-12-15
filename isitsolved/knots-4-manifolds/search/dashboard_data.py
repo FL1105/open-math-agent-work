@@ -84,15 +84,17 @@ def main():
                 except Exception: pass
         import glob as _g
         bs_hits = len(_g.glob(os.path.join(KN, "smoothcert_*.json")))
-        bs_pending = [t for t in obs_open if t not in bs_done]
+        # smooth lane now targets ALL 225 (band -> smoothly-slice partner => smooth gamma_4=1)
+        smooth_queue = [t for t in allk if t not in sset]            # every knot not yet smooth-settled
+        bs_pending = [t for t in smooth_queue if t not in bs_done]
         bs_inflight = bs_pending[0].replace("knot-", "") if bs_pending else None
         bandslice = {
-            "targets": len(obstructed_set), "processed": len(bs_done), "hits": bs_hits,
+            "targets": len(allk), "processed": len(bs_done & set(allk)), "hits": bs_hits,
             "in_flight": bs_inflight,
             "recent": bs_recent[-26:][::-1],
             "pending_count": len(bs_pending),
             "pending_sample": [t.replace("knot-", "") for t in bs_pending[:48]],
-            "queue_sample": [t.replace("knot-", "") for t in obs_open[:40]],
+            "queue_sample": [t.replace("knot-", "") for t in smooth_queue[:40]],
         }
 
         # --- library grid: every one of the 225, one short status code each ---
@@ -141,7 +143,7 @@ def main():
         pass
     smooth_block = {
         "topological": n, "smooth": smooth, "ribbon_tested": rib_tested,
-        "note": "All certificates establish the TOPOLOGICAL non-orientable 4-genus = 1 (locally flat Mobius band via a Delta=1 partner). Ribbon-partner upgrade to smooth was searched exhaustively (0 found): the partners are provably non-ribbon. The live smooth question is settled the other way — proving smooth gamma_4 = 2 via the upsilon bound Lee left uncomputed.",
+        "note": "Every certificate establishes the TOPOLOGICAL non-orientable 4-genus = 1 (locally flat Mobius band via a Delta=1 partner). Smooth gamma_4 stays open in {1,2} for all 225. Two live attacks: (A) smooth gamma_4 = 1 -- a dedicated core searches ALL 225 for a non-orientable band to a det=square SMOOTHLY-SLICE partner (constructive ribbon disc, independently re-verified); that is the 'smooth' counter and the live band-search panel. (B) smooth gamma_4 = 2 -- the upsilon(1) lower bound is computed and gives <=1 for every knot (settles none); by Golla-Marengon the Batson d-invariant bound coincides with upsilon for quasi-alternating knots and is trivial for alternating ones, so it too is <=1 here. Lower bounds are a known wall for this list; direction (A) is the realistic source of smooth results.",
     }
     # research frontier (per Lee arXiv:2611.04243): the untried lower bound, now computed.
     ub = []

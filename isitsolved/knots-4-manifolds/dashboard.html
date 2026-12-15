@@ -79,7 +79,7 @@
     <div class="tab on" data-t="overview">Overview</div>
     <div class="tab" data-t="library">Library · 225</div>
     <div class="tab" data-t="queue">Live search</div>
-    <div class="tab" data-t="the49">The 49 · 2nd angle</div>
+    <div class="tab" data-t="the49">Smooth search · 225</div>
     <div class="tab" data-t="smooth">Smooth &amp; frontier</div>
   </div>
 
@@ -104,7 +104,7 @@
         A knot's <b>nonorientable 4-genus</b> γ₄ is the smallest number of crosscaps on a surface it bounds in the 4-ball.
         Lee determined it for all but <b>225</b> knots ≤13 crossings, which sit in the range <b>[1, 2]</b>.
         <p>We attack the <b>topological</b> side: a nonorientable band from a knot <i>K</i> to a partner <i>J</i> with Alexander polynomial 1 makes <i>J</i> topologically slice (Freedman), so <i>K</i> bounds a locally-flat Möbius band — proving γ₄ᵗᵒᵖ(<i>K</i>) = 1. We've certified this for <b id="o-cnt2">—</b> of the 225.</p>
-        <p class="muted">The remaining <b>smooth</b> question is settled the other way — by Lee's untried <code>υ</code> (upsilon) lower bound. See the <b>Smooth &amp; frontier</b> tab.</p>
+        <p class="muted">The <b>smooth</b> γ₄ stays open in {1,2} for all 225. A dedicated core now hunts smooth Möbius bands across every knot — watch it live on the <b>Smooth search · 225</b> tab. (The lower-bound side, υ / Batson, provably bottoms out at 1 for these knots.)</p>
       </div>
     </div>
     <div class="card">
@@ -155,13 +155,13 @@
   <!-- THE 49 -->
   <section class="view" id="v-the49">
     <div class="grid3" style="margin-bottom:16px">
-      <div class="stat violet"><div class="v" id="t-tgt">—</div><div class="l">obstructed targets</div></div>
-      <div class="stat"><div class="v" id="t-proc">—</div><div class="l">processed (deep pass)</div></div>
-      <div class="stat good"><div class="v" id="t-hit">—</div><div class="l">smooth partners found</div></div>
+      <div class="stat violet"><div class="v" id="t-tgt">—</div><div class="l">smooth targets (all 225)</div></div>
+      <div class="stat"><div class="v" id="t-proc">—</div><div class="l">processed this pass</div></div>
+      <div class="stat good"><div class="v" id="t-hit">—</div><div class="l">smooth γ₄=1 found</div></div>
     </div>
     <div class="card">
-      <h2>The second angle</h2>
-      <div class="lead muted">These 49 are blocked from a band to a determinant-1 partner, so the main method can't reach them. One worker now hunts, at a deeper setting (600 diagrams · band-complexity 8), for a band to a <b>smoothly slice (ribbon)</b> partner — which would give a <b>smooth</b> Möbius band directly. Honest odds: the shallower pass found none, so this is a long shot.</div>
+      <h2>Hunting for smooth Möbius bands</h2>
+      <div class="lead muted">A dedicated worker sweeps <b>all 225</b> knots for a non-orientable band to a <b>smoothly slice</b> partner (determinant an odd square, then a constructive ribbon disc). A hit gives a <b>smooth</b> Möbius band — settling γ₄ = 1 smoothly, strictly stronger than a topological certificate, and it can even upgrade an already-certified knot. Every hit is independently re-verified (rebuilt band → one component, det = odd square, fresh ribbon disc) before it counts. Honest odds: hard — but this is the realistic route to a smooth result, since the lower-bound side (υ / Batson) provably bottoms out at 1 for these knots.</div>
       <div class="note">Now searching: <span class="chip hot" id="t-flight">—</span> · <span id="t-pend">—</span> still queued.</div>
     </div>
     <div class="card">
