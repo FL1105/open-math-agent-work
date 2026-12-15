@@ -1,5 +1,5 @@
 {
- "generated_at": 1797363253,
+ "generated_at": 1797363563,
  "certified": 86,
  "target": 225,
  "open_remaining": 90,
@@ -1405,6 +1405,16 @@
  },
  "recent_commits": [
   {
+   "h": "bf7b182",
+   "t": 1797363451,
+   "s": "B4: independent Seifert-matrix cross-verifier; dual-path gate"
+  },
+  {
+   "h": "b9d8317",
+   "t": 1797363253,
+   "s": "dashboard: refresh live data"
+  },
+  {
    "h": "34f5882",
    "t": 1797362940,
    "s": "dashboard: refresh live data"
@@ -1442,16 +1452,6 @@
   {
    "h": "e254590",
    "t": 1797361309,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "733d985",
-   "t": 1797360996,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "aeca504",
-   "t": 1797360684,
    "s": "dashboard: refresh live data"
   }
  ],
