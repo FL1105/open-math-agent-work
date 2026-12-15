@@ -1,5 +1,5 @@
 {
- "generated_at": 1797355994,
+ "generated_at": 1797356304,
  "certified": 85,
  "target": 225,
  "open_remaining": 91,
@@ -283,6 +283,11 @@
   "in_flight": null,
   "recent": [
    {
+    "k": "12a116",
+    "f": false,
+    "s": 1126
+   },
+   {
     "k": "13n5047",
     "f": false,
     "s": 1352
@@ -406,11 +411,6 @@
     "k": "13n3352",
     "f": false,
     "s": 1186
-   },
-   {
-    "k": "13n3299",
-    "f": false,
-    "s": 1156
    }
   ],
   "pending_count": 0,
@@ -1385,6 +1385,16 @@
  },
  "recent_commits": [
   {
+   "h": "2e8fb5c",
+   "t": 1797356287,
+   "s": "queue: 10 autonomous builds toward settling Lee's 225 (durable, resumable)"
+  },
+  {
+   "h": "2db7f5a",
+   "t": 1797355994,
+   "s": "dashboard: refresh live data"
+  },
+  {
    "h": "e2c21c8",
    "t": 1797355750,
    "s": "dashboard: reform into unified live board (overview, library, queue, 49, smooth+frontier)"
@@ -1422,16 +1432,6 @@
   {
    "h": "8bfca87",
    "t": 1797353831,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "a3e755e",
-   "t": 1797353520,
-   "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "df48f43",
-   "t": 1797353208,
    "s": "dashboard: refresh live data"
   }
  ],
