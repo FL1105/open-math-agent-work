@@ -1,5 +1,5 @@
 {
- "generated_at": 1797360058,
+ "generated_at": 1797360370,
  "certified": 86,
  "target": 225,
  "open_remaining": 90,
@@ -1400,6 +1400,11 @@
  },
  "recent_commits": [
   {
+   "h": "be5d424",
+   "t": 1797360058,
+   "s": "dashboard: refresh live data"
+  },
+  {
    "h": "ec273a8",
    "t": 1797359748,
    "s": "dashboard: refresh live data"
@@ -1443,11 +1448,6 @@
    "h": "7650d7c",
    "t": 1797357554,
    "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "a5b5bbc",
-   "t": 1797357406,
-   "s": "queue: update resume pointer (B1/B2/B9 done; next B8)"
   }
  ],
  "history": [
