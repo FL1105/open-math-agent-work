@@ -1,5 +1,5 @@
 {
- "generated_at": 1797364186,
+ "generated_at": 1797364500,
  "certified": 86,
  "target": 225,
  "open_remaining": 90,
@@ -18,26 +18,39 @@
  },
  "escalation": {
   "level": "12000 8",
-  "processed": 0,
+  "processed": 3,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "12000 8",
   "total_open": 90,
-  "processed": 0,
+  "processed": 3,
   "found": 0,
   "in_flight": [
-   "11n166",
-   "11n178",
-   "12a884",
+   "12a948",
+   "12n208",
+   "12n255",
    "12a933"
   ],
-  "recent": [],
-  "pending_count": 90,
+  "recent": [
+   {
+    "k": "11n166",
+    "f": false,
+    "s": 420
+   },
+   {
+    "k": "11n178",
+    "f": false,
+    "s": 420
+   },
+   {
+    "k": "12a884",
+    "f": false,
+    "s": 420
+   }
+  ],
+  "pending_count": 87,
   "pending_sample": [
-   "11n166",
-   "11n178",
-   "12a884",
    "12a933",
    "12a948",
    "12n208",
@@ -82,7 +95,10 @@
    "13n1686",
    "13n1782",
    "13n1870",
-   "13n1909"
+   "13n1909",
+   "13n2083",
+   "13n2658",
+   "13n2829"
   ]
  },
  "groups": {
@@ -362,7 +378,7 @@
   ],
   [
    "11n166",
-   "f"
+   "k"
   ],
   [
    "11n177",
@@ -370,7 +386,7 @@
   ],
   [
    "11n178",
-   "f"
+   "k"
   ],
   [
    "12a116",
@@ -382,7 +398,7 @@
   ],
   [
    "12a884",
-   "f"
+   "k"
   ],
   [
    "12a933",
@@ -390,7 +406,7 @@
   ],
   [
    "12a948",
-   "p"
+   "f"
   ],
   [
    "12a976",
@@ -406,7 +422,7 @@
   ],
   [
    "12n208",
-   "p"
+   "f"
   ],
   [
    "12n219",
@@ -418,7 +434,7 @@
   ],
   [
    "12n255",
-   "p"
+   "f"
   ],
   [
    "12n371",
@@ -1251,9 +1267,9 @@
  ],
  "library_counts": {
   "c": 86,
+  "k": 52,
   "f": 4,
-  "k": 49,
-  "p": 86
+  "p": 83
  },
  "ladder": {
   "records": {
@@ -1273,6 +1289,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "197b4b4",
+   "t": 1797364187,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
   {
    "h": "e5e78a6",
    "t": 1797364159,
@@ -1317,11 +1338,6 @@
    "h": "8b18425",
    "t": 1797362721,
    "s": "driver: auto-regenerate DB+paper+checklist each window (B8 wiring)"
-  },
-  {
-   "h": "41b9355",
-   "t": 1797362627,
-   "s": "dashboard: refresh live data"
   }
  ],
  "history": [
