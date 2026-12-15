@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# runtime cache written by pinch.py (smoothly-slice knot list); regenerable, not a deliverable
+isitsolved/knots-4-manifolds/slice.pkl
