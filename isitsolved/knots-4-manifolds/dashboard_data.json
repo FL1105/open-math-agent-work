@@ -1,5 +1,5 @@
 {
- "generated_at": 1797364500,
+ "generated_at": 1797364813,
  "certified": 86,
  "target": 225,
  "open_remaining": 90,
@@ -18,21 +18,36 @@
  },
  "escalation": {
   "level": "12000 8",
-  "processed": 3,
+  "processed": 6,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "12000 8",
   "total_open": 90,
-  "processed": 3,
+  "processed": 6,
   "found": 0,
   "in_flight": [
-   "12a948",
-   "12n208",
+   "12n775",
+   "13a27",
    "12n255",
-   "12a933"
+   "12n764"
   ],
   "recent": [
+   {
+    "k": "12a933",
+    "f": false,
+    "s": 420
+   },
+   {
+    "k": "12a948",
+    "f": false,
+    "s": 420
+   },
+   {
+    "k": "12n208",
+    "f": false,
+    "s": 420
+   },
    {
     "k": "11n166",
     "f": false,
@@ -49,11 +64,8 @@
     "s": 420
    }
   ],
-  "pending_count": 87,
+  "pending_count": 84,
   "pending_sample": [
-   "12a933",
-   "12a948",
-   "12n208",
    "12n255",
    "12n764",
    "12n775",
@@ -98,7 +110,10 @@
    "13n1909",
    "13n2083",
    "13n2658",
-   "13n2829"
+   "13n2829",
+   "13n2855",
+   "13n3117",
+   "13n3307"
   ]
  },
  "groups": {
@@ -402,11 +417,11 @@
   ],
   [
    "12a933",
-   "f"
+   "k"
   ],
   [
    "12a948",
-   "f"
+   "k"
   ],
   [
    "12a976",
@@ -422,7 +437,7 @@
   ],
   [
    "12n208",
-   "f"
+   "k"
   ],
   [
    "12n219",
@@ -454,11 +469,11 @@
   ],
   [
    "12n764",
-   "p"
+   "f"
   ],
   [
    "12n775",
-   "p"
+   "f"
   ],
   [
    "12n808",
@@ -470,7 +485,7 @@
   ],
   [
    "13a27",
-   "p"
+   "f"
   ],
   [
    "13a57",
@@ -1267,9 +1282,9 @@
  ],
  "library_counts": {
   "c": 86,
-  "k": 52,
+  "k": 55,
   "f": 4,
-  "p": 83
+  "p": 80
  },
  "ladder": {
   "records": {
@@ -1289,6 +1304,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "0fa5adb",
+   "t": 1797364500,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
   {
    "h": "197b4b4",
    "t": 1797364187,
@@ -1333,11 +1353,6 @@
    "h": "34f5882",
    "t": 1797362940,
    "s": "dashboard: refresh live data"
-  },
-  {
-   "h": "8b18425",
-   "t": 1797362721,
-   "s": "driver: auto-regenerate DB+paper+checklist each window (B8 wiring)"
   }
  ],
  "history": [
