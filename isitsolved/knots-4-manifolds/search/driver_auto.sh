@@ -49,7 +49,7 @@ relaunch_bs() {
   # slice) partner => smooth gamma_4 = 1. The only angle left for this group.
   [ -s "$TLBS" ] || return
   pgrep -f band_slice.py >/dev/null 2>&1 || \
-    (setsid nohup nice -n 10 python3 band_slice.py "$TLBS" "$BSO" 0 1 300 6 >> bs_0.log 2>&1 &)
+    (setsid nohup nice -n 10 python3 band_slice.py "$TLBS" "$BSO" 0 1 600 8 >> bs_0.log 2>&1 &)
 }
 
 relaunch_ladder() {
@@ -154,6 +154,8 @@ bump_level() {
   case "$cur" in
     "2500 6") echo "6000 7" > "$LVL" ;;
     "6000 7") echo "12000 8" > "$LVL" ;;
+    "12000 8") echo "20000 9" > "$LVL" ;;
+    "20000 9") echo "32000 10" > "$LVL" ;;
     *) echo "MAXLEVEL" > "$K/auto_DONE"; return 1 ;;
   esac
   pkill -f topo_escalate.py 2>/dev/null; sleep 2
@@ -167,12 +169,10 @@ rebuild_open >/dev/null 2>&1
 ND=$(cut -d' ' -f1 "$LVL"); KM=$(cut -d' ' -f2 "$LVL")
 relaunch_te
 relaunch_bs
-relaunch_ladder
 for i in $(seq 1 228); do
   ND=$(cut -d' ' -f1 "$LVL"); KM=$(cut -d' ' -f2 "$LVL")
   relaunch_te
   relaunch_bs
-  relaunch_ladder
   autoverify
   if [ $((i % 6)) -eq 0 ]; then harvest_commit; fi
   if [ $((i % 10)) -eq 0 ]; then commit_dashboard; fi
