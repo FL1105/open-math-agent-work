@@ -63,4 +63,36 @@ These 225 are the residual *hard* cases precisely because every standard invaria
 No claim of γ₄ = 2 for any of them is made here — that would require a lower bound we do not have.
 Nothing is recorded as settled unless an independent verifier confirms it.
 
-_Last updated: 2026-12-15 by the autonomous run (after B1 database + B2 upsilon)._
+## 2026-12-15 — γ₄ = 2 confirmed a research wall (Lee's paper, read directly)
+
+Read Lee et al., *Smooth and Topological Nonorientable Four-Genera of Low-Crossing Knots*
+(arXiv:2611.04243) directly, to test whether the 49 linking-form-obstructed knots (or any of the
+225) can be rigorously raised to γ₄ = 2. Findings that bound what is achievable:
+- Their lower bound is the **linking-form Witt-level bound h_λ** (Thm 2.1: h_λ ≤ γ₄^top ≤ γ₄).
+  **224 of the 225 have h_λ = 1** (§3.4); the last (13n3505) has smooth γ₄ = 1 in KnotInfo. So the
+  linking-form bound is *fully computed and equals 1* for these — not a gap we can close by re-running it.
+- Their **Donaldson / Goeritz definite-form obstruction** (Prop 2.7) is already applied in the paper
+  and **settles none of the 225** ("definite checkerboard surfaces settle 64 non-alternating knots,
+  none of them in the 225"). It does not bite for our knots either.
+- The only stronger obstruction needs **d-invariant correction terms the authors state they "cannot
+  compute"** for the relevant non-alternating knots — a genuine research wall, not an engineering gap.
+
+**Consequence:** upgrading any of the 225 (the 49 obstructed included) to γ₄ = 2 is NOT available
+from classical or computable Heegaard-Floer obstructions. Claiming it would be overclaiming. The only
+realistic smooth route remains **direction A**: a non-orientable band to a smoothly-slice / ribbon
+knot ⟹ γ₄ = 1 smoothly.
+
+### Direction A made faster (lossless) — `band_slice.py`
+Each det-square band candidate J is now pre-filtered by **signature σ(J) = 0** (a concordance
+invariant, necessary for smooth sliceness) before the expensive ribbon search. Exact congruence
+diagonalization (Sylvester), validated against known signatures (3_1, 5_1, 5_2, 8_19 nonzero; slice
+4_1, 6_1, 9_46 zero). Lossless: a σ = 0 partner is always kept, and on any computation failure the
+candidate is kept, so no genuine ribbon partner is ever skipped — only dead candidates are pruned.
+
+### Verification integrity
+`crossverify.json` had drifted to 86 while `certificates.json` held 88 (two newest certs not yet in
+the aggregate). Re-ran the full independent Seifert-path re-verification over all 88: 134 band
+entries, **0 failed, 0 errored**. Added `search/xverify_sync.py` (incremental) and wired it into the
+driver so the cross-verification file stays in exact step with the certificate list every window.
+
+_Last updated: 2026-12-15 by the autonomous run (count integrity + Lee-paper reading + band_slice σ-filter)._

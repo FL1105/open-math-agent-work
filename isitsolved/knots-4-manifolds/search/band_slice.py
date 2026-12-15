@@ -20,6 +20,7 @@ Writes smoothcert_<task>.json on a hit; touches bsdone_<task> when a task's budg
 import warnings; warnings.filterwarnings('ignore')
 import snappy, random, sys, json, time, os
 from math import isqrt
+from fractions import Fraction
 from pinch import PD, ki_name, knot_det
 from twist import moves
 import ribbon2
@@ -32,6 +33,52 @@ def is_square(d):
         return False
     r = isqrt(d)
     return r * r == d
+
+def signature_sym(M):
+    """Exact signature (#pos - #neg eigenvalues) of a symmetric integer matrix, by congruence
+    diagonalization (Sylvester's law of inertia). Validated against known knot signatures."""
+    A = [[Fraction(x) for x in row] for row in M]
+    n = len(A); pos = neg = 0; i = 0
+    while i < n:
+        if A[i][i] != 0:
+            p = A[i][i]
+            pos += 1 if p > 0 else 0
+            neg += 1 if p < 0 else 0
+            for r in range(i + 1, n):
+                if A[r][i] != 0:
+                    f = A[r][i] / p
+                    for c in range(i, n):
+                        A[r][c] -= f * A[i][c]
+            for c in range(i + 1, n):
+                if A[i][c] != 0:
+                    f = A[i][c] / p
+                    for r in range(i, n):
+                        A[r][c] -= f * A[r][i]
+            i += 1
+        else:
+            jj = next((j for j in range(i + 1, n) if A[j][j] != 0), None)
+            if jj is not None:
+                A[i], A[jj] = A[jj], A[i]
+                for r in range(n):
+                    A[r][i], A[r][jj] = A[r][jj], A[r][i]
+                continue
+            j = next((j for j in range(i + 1, n) if A[i][j] != 0), None)
+            if j is None:
+                i += 1; continue
+            for c in range(n):
+                A[i][c] += A[j][c]
+            for r in range(n):
+                A[r][i] += A[r][j]
+    return pos - neg
+
+def sig_is_zero(J):
+    """True if signature(J)=0 (necessary for smooth sliceness). On any failure returns True
+    so a candidate is never wrongly skipped -- the filter stays lossless."""
+    try:
+        V = J.seifert_matrix(); n = len(V)
+        return signature_sym([[V[a][b] + V[b][a] for b in range(n)] for a in range(n)]) == 0
+    except Exception:
+        return True
 
 def attack(task, ndiag, kmax, seed, budget_sec):
     rng = random.Random(seed)
@@ -62,6 +109,11 @@ def attack(task, ndiag, kmax, seed, budget_sec):
                 if key in seen:
                     continue
                 seen.add(key); cand += 1
+                # lossless pre-filter: a smoothly slice J has signature 0 (a concordance
+                # invariant), so prune before the expensive ribbon search. det-square is already
+                # checked; signature(J)=0 is independent and prunes many det-square non-slice J.
+                if not sig_is_zero(J):
+                    continue
                 # single-band ribbon test (cheap, tested engine); two-band is left to deeper passes
                 r = ribbon2.ribbon_twisted(J.PD_code(), 40, 3, seed=rng.randint(0, 10**6))
                 if r:
