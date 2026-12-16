@@ -1,5 +1,5 @@
 {
- "generated_at": 1797448378,
+ "generated_at": 1797448696,
  "certified": 93,
  "target": 225,
  "open_remaining": 83,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "40000 10",
-  "processed": 10,
+  "processed": 12,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "40000 10",
   "total_open": 83,
-  "processed": 10,
+  "processed": 12,
   "found": 0,
   "in_flight": [
    "13a281",
    "13a313",
-   "13a127",
-   "13a274"
+   "13a430",
+   "13a1351"
   ],
   "recent": [
+   {
+    "k": "13a274",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13a127",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13a27",
     "f": false,
@@ -84,10 +94,8 @@
     "s": 300
    }
   ],
-  "pending_count": 73,
+  "pending_count": 71,
   "pending_sample": [
-   "13a127",
-   "13a274",
    "13a281",
    "13a313",
    "13a430",
@@ -133,7 +141,9 @@
    "13n3804",
    "13n3958",
    "13n4062",
-   "13n4093"
+   "13n4093",
+   "13n4104",
+   "13n4134"
   ]
  },
  "groups": {
@@ -222,6 +232,11 @@
   "hits": 0,
   "in_flight": "13n4495",
   "recent": [
+   {
+    "k": "11n178",
+    "f": false,
+    "s": 644
+   },
    {
     "k": "11n177",
     "f": false,
@@ -346,11 +361,6 @@
     "k": "13n4177",
     "f": false,
     "s": 380
-   },
-   {
-    "k": "13n4148",
-    "f": false,
-    "s": 323
    }
   ],
   "pending_count": 24,
@@ -542,11 +552,11 @@
   ],
   [
    "13a127",
-   "f"
+   "k"
   ],
   [
    "13a274",
-   "f"
+   "k"
   ],
   [
    "13a281",
@@ -558,7 +568,7 @@
   ],
   [
    "13a430",
-   "k"
+   "f"
   ],
   [
    "13a488",
@@ -574,7 +584,7 @@
   ],
   [
    "13a1351",
-   "k"
+   "f"
   ],
   [
    "13a1668",
@@ -1350,6 +1360,11 @@
  },
  "recent_commits": [
   {
+   "h": "2216d47",
+   "t": 1797448380,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "19747b7",
    "t": 1797448059,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1393,11 +1408,6 @@
    "h": "3f68ec4",
    "t": 1797445828,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "3f94b88",
-   "t": 1797445785,
-   "s": "knots: multi-method smooth attack + topo breadth up (looping, bounded)"
   }
  ],
  "history": [
