@@ -1,5 +1,5 @@
 {
- "generated_at": 1797449016,
+ "generated_at": 1797449338,
  "certified": 93,
  "target": 225,
  "open_remaining": 83,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "40000 10",
-  "processed": 14,
+  "processed": 16,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "40000 10",
   "total_open": 83,
-  "processed": 14,
+  "processed": 16,
   "found": 0,
   "in_flight": [
    "13a1668",
    "13a1835",
-   "13a430",
-   "13a1351"
+   "13a2028",
+   "13a2562"
   ],
   "recent": [
+   {
+    "k": "13a1351",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13a430",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13a313",
     "f": false,
@@ -104,10 +114,8 @@
     "s": 300
    }
   ],
-  "pending_count": 69,
+  "pending_count": 67,
   "pending_sample": [
-   "13a430",
-   "13a1351",
    "13a1668",
    "13a1835",
    "13a2028",
@@ -153,7 +161,9 @@
    "13n4104",
    "13n4134",
    "13n4148",
-   "13n4177"
+   "13n4177",
+   "13n4238",
+   "13n4260"
   ]
  },
  "groups": {
@@ -242,6 +252,11 @@
   "hits": 0,
   "in_flight": "13n4495",
   "recent": [
+   {
+    "k": "12a116",
+    "f": false,
+    "s": 546
+   },
    {
     "k": "11n178",
     "f": false,
@@ -366,11 +381,6 @@
     "k": "13n4192",
     "f": false,
     "s": 388
-   },
-   {
-    "k": "13n4177",
-    "f": false,
-    "s": 380
    }
   ],
   "pending_count": 24,
@@ -578,7 +588,7 @@
   ],
   [
    "13a430",
-   "f"
+   "k"
   ],
   [
    "13a488",
@@ -594,7 +604,7 @@
   ],
   [
    "13a1351",
-   "f"
+   "k"
   ],
   [
    "13a1668",
@@ -606,7 +616,7 @@
   ],
   [
    "13a2028",
-   "k"
+   "f"
   ],
   [
    "13a2469",
@@ -614,7 +624,7 @@
   ],
   [
    "13a2562",
-   "k"
+   "f"
   ],
   [
    "13a2575",
@@ -1370,6 +1380,11 @@
  },
  "recent_commits": [
   {
+   "h": "33f9123",
+   "t": 1797449018,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "9315bbc",
    "t": 1797448698,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1413,11 +1428,6 @@
    "h": "13a7539",
    "t": 1797446147,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "e506264",
-   "t": 1797445854,
-   "s": "knots: selfcheck tracks 2-topo/2-smooth topology (adds smoothup lane, topo threshold 3->2)"
   }
  ],
  "history": [
