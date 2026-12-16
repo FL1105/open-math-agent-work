@@ -1,7 +1,7 @@
 {
 "summary": {
-"total": 88,
-"passed": 134,
+"total": 89,
+"passed": 135,
 "failed": 0,
 "errored": 0
 },
@@ -5358,6 +5358,61 @@
 "alex_is_unit_monomial": true,
 "det_from_VVT": 1,
 "J_vol": 26.90237,
+"OK": true
+},
+{
+"task": "knot-13n4904",
+"move": [
+3,
+"H",
+3,
+1
+],
+"start_iso": true,
+"start_name": "name",
+"start_detail": "[K13n4904(0,0)]",
+"ncomp": 1,
+"seifert_n": 34,
+"alex_coeffs": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"alex_is_unit_monomial": true,
+"det_from_VVT": 1,
+"J_vol": 23.65313,
 "OK": true
 }
 ]
