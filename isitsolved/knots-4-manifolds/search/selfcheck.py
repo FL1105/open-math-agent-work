@@ -27,7 +27,8 @@ def main():
     ncert = len(certs)
 
     procs = {"driver": pgrep("driver_auto.sh"), "escalation": pgrep("topo_escalate.py"),
-             "bandslice": pgrep("band_slice.py"), "ladder": pgrep("ladder_loop.sh")}
+             "bandslice": pgrep("band_slice.py"), "smoothup": pgrep("smoothup_lane.py"),
+             "ladder": pgrep("ladder_loop.sh")}
 
     # escalation per-knot timing + outcomes this pass
     secs = []; found = 0; proc = 0
@@ -78,8 +79,9 @@ def main():
 
     flags = []
     if procs["driver"] == 0: flags.append("DRIVER DOWN")
-    if procs["escalation"] < 3 and open_now > 0: flags.append(f"escalation workers low ({procs['escalation']}/3)")
+    if procs["escalation"] < 2 and open_now > 0: flags.append(f"escalation workers low ({procs['escalation']}/2)")
     if procs["bandslice"] == 0: flags.append("bandslice worker down")
+    if procs["smoothup"] == 0: flags.append("smoothup (Route-2 smooth) worker down")
     if vfail: flags.append(f"VERIFY REJECTS={vfail} (investigate correctness)")
     if errs > 5: flags.append(f"{errs} error lines in worker logs")
     if free < 300*1024*1024: flags.append(f"LOW DISK free={free//(1024*1024)}MB")
