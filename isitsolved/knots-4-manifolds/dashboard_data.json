@@ -1,38 +1,83 @@
 {
- "generated_at": 1797434309,
- "certified": 92,
+ "generated_at": 1797434634,
+ "certified": 93,
  "target": 225,
- "open_remaining": 84,
+ "open_remaining": 83,
  "smooth_upgrades": 0,
  "by_prefix": {
   "11n": 4,
   "12n": 6,
-  "13n": 72,
+  "13n": 73,
   "13a": 9,
   "12a": 1
  },
  "by_tau_eps": {
-  "(0,0)": 73,
+  "(0,0)": 74,
   "(1,1)": 4,
   "(-1,-1)": 15
  },
  "escalation": {
   "level": "40000 8",
-  "processed": 49,
+  "processed": 58,
   "hits_this_pass": 2
  },
  "pass": {
   "level": "40000 8",
-  "total_open": 84,
-  "processed": 49,
+  "total_open": 83,
+  "processed": 58,
   "found": 2,
   "in_flight": [
-   "13n3117",
-   "13n3307",
-   "13n3367",
-   "13n3445"
+   "13n4062",
+   "13n4093",
+   "13n4104",
+   "13n4134"
   ],
   "recent": [
+   {
+    "k": "13n3958",
+    "f": false,
+    "s": 90
+   },
+   {
+    "k": "13n3628",
+    "f": false,
+    "s": 90
+   },
+   {
+    "k": "13n3804",
+    "f": false,
+    "s": 91
+   },
+   {
+    "k": "13n3455",
+    "f": false,
+    "s": 90
+   },
+   {
+    "k": "13n3445",
+    "f": false,
+    "s": 90
+   },
+   {
+    "k": "13n3449",
+    "f": false,
+    "s": 90
+   },
+   {
+    "k": "13n3367",
+    "f": false,
+    "s": 90
+   },
+   {
+    "k": "13n3117",
+    "f": false,
+    "s": 90
+   },
+   {
+    "k": "13n3307",
+    "f": false,
+    "s": 90
+   },
    {
     "k": "13n2855",
     "f": true,
@@ -117,64 +162,10 @@
     "k": "13n256",
     "f": false,
     "s": 91
-   },
-   {
-    "k": "13n541",
-    "f": false,
-    "s": 91
-   },
-   {
-    "k": "13n205",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "13a4147",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "13a4523",
-    "f": false,
-    "s": 91
-   },
-   {
-    "k": "13a4693",
-    "f": false,
-    "s": 91
-   },
-   {
-    "k": "13a4000",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "13a4010",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "13a4031",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "13a3055",
-    "f": false,
-    "s": 90
    }
   ],
-  "pending_count": 36,
+  "pending_count": 27,
   "pending_sample": [
-   "13n3117",
-   "13n3307",
-   "13n3367",
-   "13n3445",
-   "13n3449",
-   "13n3455",
-   "13n3628",
-   "13n3804",
-   "13n3958",
    "13n4062",
    "13n4093",
    "13n4104",
@@ -205,14 +196,14 @@
   ]
  },
  "groups": {
-  "certified": 92,
+  "certified": 93,
   "obstructed_open": 49,
-  "nonobstructed_open": 84
+  "nonobstructed_open": 83
  },
  "partners": [
   {
    "J": "[]",
-   "knots": 44,
+   "knots": 45,
    "note": ""
   },
   {
@@ -272,7 +263,7 @@
   }
  ],
  "smooth": {
-  "topological": 92,
+  "topological": 93,
   "smooth": 0,
   "ribbon_tested": 1275,
   "note": "Every certificate establishes the TOPOLOGICAL non-orientable 4-genus = 1 (locally flat Mobius band via a Delta=1 partner). Smooth gamma_4 stays open in {1,2} for all 225. Two live attacks: (A) smooth gamma_4 = 1 -- a dedicated core searches ALL 225 for a non-orientable band to a det=square SMOOTHLY-SLICE partner (constructive ribbon disc, independently re-verified); that is the 'smooth' counter and the live band-search panel. (B) smooth gamma_4 = 2 -- the upsilon(1) lower bound is computed and gives <=1 for every knot (settles none); by Golla-Marengon the Batson d-invariant bound coincides with upsilon for quasi-alternating knots and is trivial for alternating ones, so it too is <=1 here. Lower bounds are a known wall for this list; direction (A) is the realistic source of smooth results."
@@ -286,10 +277,15 @@
  },
  "bandslice": {
   "targets": 225,
-  "processed": 175,
+  "processed": 176,
   "hits": 0,
-  "in_flight": "13n3981",
+  "in_flight": "13n4000",
   "recent": [
+   {
+    "k": "13n3981",
+    "f": false,
+    "s": 401
+   },
    {
     "k": "13n3958",
     "f": false,
@@ -414,16 +410,10 @@
     "k": "13n3382",
     "f": false,
     "s": 419
-   },
-   {
-    "k": "13n3367",
-    "f": false,
-    "s": 440
    }
   ],
-  "pending_count": 50,
+  "pending_count": 49,
   "pending_sample": [
-   "13n3981",
    "13n4000",
    "13n4035",
    "13n4062",
@@ -470,7 +460,8 @@
    "13n4926",
    "13n4999",
    "13n5025",
-   "13n5037"
+   "13n5037",
+   "13n5040"
   ],
   "queue_sample": [
    "11n36",
@@ -1006,7 +997,7 @@
   ],
   [
    "13n2855",
-   "k"
+   "c"
   ],
   [
    "13n2979",
@@ -1026,7 +1017,7 @@
   ],
   [
    "13n3117",
-   "f"
+   "k"
   ],
   [
    "13n3299",
@@ -1034,7 +1025,7 @@
   ],
   [
    "13n3307",
-   "f"
+   "k"
   ],
   [
    "13n3352",
@@ -1050,7 +1041,7 @@
   ],
   [
    "13n3367",
-   "f"
+   "k"
   ],
   [
    "13n3382",
@@ -1062,7 +1053,7 @@
   ],
   [
    "13n3445",
-   "f"
+   "k"
   ],
   [
    "13n3449",
@@ -1166,7 +1157,7 @@
   ],
   [
    "13n4062",
-   "p"
+   "f"
   ],
   [
    "13n4091",
@@ -1174,11 +1165,11 @@
   ],
   [
    "13n4093",
-   "p"
+   "f"
   ],
   [
    "13n4104",
-   "p"
+   "f"
   ],
   [
    "13n4117",
@@ -1186,7 +1177,7 @@
   ],
   [
    "13n4134",
-   "p"
+   "f"
   ],
   [
    "13n4148",
@@ -1418,10 +1409,10 @@
   ]
  ],
  "library_counts": {
-  "c": 92,
-  "k": 102,
+  "c": 93,
+  "k": 105,
   "f": 4,
-  "p": 27
+  "p": 23
  },
  "ladder": {
   "records": {
@@ -1441,6 +1432,16 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "3f9bc65",
+   "t": 1797434441,
+   "s": "knots: auto-harvest certs; topo +[knot-13n2855] (now 93 certified)"
+  },
+  {
+   "h": "66abcd8",
+   "t": 1797434311,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
   {
    "h": "f0f2318",
    "t": 1797434235,
@@ -1480,16 +1481,6 @@
    "h": "5a74af9",
    "t": 1797432216,
    "s": "knots: auto-harvest certs; topo +[knot-13n4192] (now 91 certified)"
-  },
-  {
-   "h": "1822891",
-   "t": 1797431888,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "a346dd4",
-   "t": 1797431563,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
  "history": [
@@ -1796,6 +1787,10 @@
   {
    "t": 1797434309,
    "n": 92
+  },
+  {
+   "t": 1797434634,
+   "n": 93
   }
  ],
  "repo": "FL1105/open-math-agent-work"
