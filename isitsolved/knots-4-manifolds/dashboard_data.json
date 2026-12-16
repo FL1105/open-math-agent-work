@@ -1,5 +1,5 @@
 {
- "generated_at": 1797445826,
+ "generated_at": 1797446145,
  "certified": 93,
  "target": 225,
  "open_remaining": 83,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "40000 8",
-  "processed": 76,
+  "processed": 78,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "40000 8",
   "total_open": 83,
-  "processed": 76,
+  "processed": 78,
   "found": 0,
   "in_flight": [
    "13n4886",
    "13n4848",
-   "13n4852",
-   "13n4778"
+   "13n5040",
+   "13n4860"
   ],
   "recent": [
+   {
+    "k": "13n4778",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13n4852",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13n4799",
     "f": false,
@@ -152,23 +162,11 @@
     "k": "13n3449",
     "f": false,
     "s": 90
-   },
-   {
-    "k": "13n3455",
-    "f": false,
-    "s": 90
-   },
-   {
-    "k": "13n3445",
-    "f": false,
-    "s": 90
    }
   ],
-  "pending_count": 7,
+  "pending_count": 5,
   "pending_sample": [
-   "13n4778",
    "13n4848",
-   "13n4852",
    "13n4860",
    "13n4886",
    "13n4889",
@@ -261,6 +259,11 @@
   "hits": 0,
   "in_flight": "13n4495",
   "recent": [
+   {
+    "k": "11n36",
+    "f": false,
+    "s": 495
+   },
    {
     "k": "13n4468",
     "f": false,
@@ -385,11 +388,6 @@
     "k": "13n4093",
     "f": false,
     "s": 410
-   },
-   {
-    "k": "13n4091",
-    "f": false,
-    "s": 513
    }
   ],
   "pending_count": 24,
@@ -1285,7 +1283,7 @@
   ],
   [
    "13n4778",
-   "f"
+   "k"
   ],
   [
    "13n4799",
@@ -1305,11 +1303,11 @@
   ],
   [
    "13n4852",
-   "f"
+   "k"
   ],
   [
    "13n4860",
-   "p"
+   "f"
   ],
   [
    "13n4886",
@@ -1353,7 +1351,7 @@
   ],
   [
    "13n5040",
-   "p"
+   "f"
   ],
   [
    "13n5047",
@@ -1366,9 +1364,9 @@
  ],
  "library_counts": {
   "c": 93,
-  "k": 124,
+  "k": 126,
   "f": 5,
-  "p": 3
+  "p": 1
  },
  "ladder": {
   "records": {
@@ -1388,6 +1386,16 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "e506264",
+   "t": 1797445854,
+   "s": "knots: selfcheck tracks 2-topo/2-smooth topology (adds smoothup lane, topo threshold 3->2)"
+  },
+  {
+   "h": "3f68ec4",
+   "t": 1797445828,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
   {
    "h": "3f94b88",
    "t": 1797445785,
@@ -1426,16 +1434,6 @@
   {
    "h": "e176c4f",
    "t": 1797443412,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "338ec8a",
-   "t": 1797443089,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "c6c6172",
-   "t": 1797442772,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
@@ -1758,6 +1756,10 @@
   },
   {
    "t": 1797443410,
+   "n": 93
+  },
+  {
+   "t": 1797446145,
    "n": 93
   }
  ],
