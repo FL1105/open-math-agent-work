@@ -96,3 +96,36 @@ entries, **0 failed, 0 errored**. Added `search/xverify_sync.py` (incremental) a
 driver so the cross-verification file stays in exact step with the certificate list every window.
 
 _Last updated: 2026-12-15 by the autonomous run (count integrity + Lee-paper reading + band_slice σ-filter)._
+
+## 2026-12-16 — Multi-method SMOOTH attack + topo breadth up (looping, bounded)
+Direction shift (user priority): maximize the chance of a *smooth* gamma_4 = 1 (a genuinely new
+result), attacked from multiple independent angles at once, while keeping every lane looping so
+usage stays bounded. Topo lane is near its mathematical wall (93 certified; linking-form ceiling),
+so compute is rebalanced toward smooth.
+
+Driver (driver_auto.sh):
+- Per-knot cap TOPO_MAXSEC 90 -> 300 (the real throttle: the old 90s truncated each knot's search;
+  every recent attempt clustered at 90s). Topo ladder ceiling extended 40000/8 -> 40000/10 -> 60000/12.
+- Core rebalance 3 topo + 1 smooth  ->  2 topo + 2 smooth (both smooth lanes loop; topo still loops
+  with raised breadth).
+
+Smooth lane A (band_slice.py): now attacks each det-square sigma=0 candidate J with BOTH the 1-band
+(ribbon_twisted) AND the 2-band (ribbon_two) engine — previously only 1-band ran in the loop. Done
+markers made per-pass (BS_PASS) so the lane re-attacks with fresh seeds each window instead of idling
+after one sweep (it had effectively stopped after a single pass over all 225).
+
+Smooth lane B (NEW, smoothup_lane.py + apply_smoothupgrade.py) — Route 2, the high-leverage angle:
+every topo-certified K bounds a non-orientable band to a Delta=1 partner J (topologically slice by
+Freedman). If such a J is also SMOOTHLY slice (ribbon), K bounds a smooth Moebius band => smooth
+gamma_4(K)=1. The Delta=1 partners' smooth slice status is OPEN in KnotInfo (the "live candidates"),
+so a deep two-band ribbon search is poured into them. Partners are grouped BY KNOT TYPE (name or
+geometric signature), so one ribbon disc upgrades every K sharing that J at once; partners proven
+not slice (Conway K11n34 and the other knotinfo_slice.json not_slice set) are skipped. Focus set:
+48 groups covering 59 certified knots (the Conway-shared 22 and other proven-not-slice excluded).
+Verification is INDEPENDENT and separate from the battle-tested apply_bandslice gate: rebuild the
+band -> one-component J, then reconstruct a ribbon disc for J from fresh seeds (both engines). Only
+then is the knot's certificate upgraded in place with gamma4_smooth=1. No existing verification is
+weakened; search tuning cannot mis-certify because every hit is independently re-proven.
+Validated: sh -n / py_compile all; no-op apply leaves certificates.json byte-identical; grouping and
+not-slice skip confirmed; all 4 lanes relaunched and confirmed at ~99% CPU. No smooth cert claimed
+yet — this is the search infrastructure to give one a real shot.

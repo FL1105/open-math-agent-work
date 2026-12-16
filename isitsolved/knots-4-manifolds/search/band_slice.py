@@ -114,11 +114,16 @@ def attack(task, ndiag, kmax, seed, budget_sec):
                 # checked; signature(J)=0 is independent and prunes many det-square non-slice J.
                 if not sig_is_zero(J):
                     continue
-                # single-band ribbon test (cheap, tested engine); two-band is left to deeper passes
-                r = ribbon2.ribbon_twisted(J.PD_code(), 40, 3, seed=rng.randint(0, 10**6))
+                # attack J from BOTH angles at once: the cheap 1-band engine, then the stronger
+                # 2-band engine (ribbon_two) -- previously never run in this loop. Every hit is
+                # independently re-verified by apply_bandslice (which itself retries both engines
+                # with fresh seeds), so deepening the search here can only help, never mis-certify.
+                jpd = J.PD_code()
+                r = (ribbon2.ribbon_twisted(jpd, 60, 3, seed=rng.randint(0, 10**6))
+                     or ribbon2.ribbon_two(jpd, 30, 6, 2, seed=rng.randint(0, 10**6)))
                 if r:
                     return dict(task=task, name=name, start=K.PD_code(),
-                                band=[ci, fam, k, h], J_pd=J.PD_code(), det=int(det),
+                                band=[ci, fam, k, h], J_pd=jpd, det=int(det),
                                 ribbon=r, candidates=cand)
             except Exception:
                 continue
@@ -128,11 +133,14 @@ def main():
     tl, out, w, nw = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
     ndiag = int(sys.argv[5]) if len(sys.argv) > 5 else 300
     kmax = int(sys.argv[6]) if len(sys.argv) > 6 else 6
+    _pass = os.environ.get("BS_PASS", "0")   # rotates per driver window -> the lane LOOPS
     tasks = [l.strip() for l in open(tl) if l.strip()]
     for i, tk in enumerate(tasks):
         if i % nw != w:
             continue
-        if os.path.exists(os.path.join(KN, f"smoothcert_{tk}.json")) or os.path.exists(os.path.join(KN, f"bsdone_{tk}")):
+        # a real hit (smoothcert_) is permanent; the "done" marker is per-pass so fresh passes
+        # (new seeds / deeper diagrams) re-attack every knot instead of idling after one sweep.
+        if os.path.exists(os.path.join(KN, f"smoothcert_{tk}.json")) or os.path.exists(os.path.join(KN, f"bsdone_{tk}_p{_pass}")):
             continue
         t0 = time.time()
         _seed = 4242 + int(os.environ.get("BS_PASS", "0")) * 6151   # fresh bands per pass
@@ -143,7 +151,7 @@ def main():
             open(out, "a").write(json.dumps({"task": tk, "found": True, "det": r["det"], "sec": round(time.time() - t0)}) + "\n")
             print(f"{tk}: SMOOTH-HIT det={r['det']} ({round(time.time()-t0)}s)", flush=True)
         else:
-            open(os.path.join(KN, f"bsdone_{tk}"), "w").write("")
+            open(os.path.join(KN, f"bsdone_{tk}_p{_pass}"), "w").write("")
             open(out, "a").write(json.dumps({"task": tk, "found": False, "sec": round(time.time() - t0)}) + "\n")
             print(f"{tk}: none ({round(time.time()-t0)}s)", flush=True)
 

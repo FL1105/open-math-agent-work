@@ -14,12 +14,14 @@ BR=claude/isitsolved-skill-1796856188
 VC="$K/verified_certs.jsonl"; touch "$VC"; mkdir -p vdone
 TL="$K/open_now.txt"; OUT="$K/te_out.jsonl"; touch "$OUT"
 BSO="$K/bs_out.jsonl"; TLBS="$K/smooth_targets.txt"; touch "$BSO"
+SUO="$K/smoothup_out.jsonl"; touch "$SUO"   # smooth Route 2 (deep ribbon on Delta=1 partners)
 LVL="$K/te_level"; [ -s "$LVL" ] || echo "2500 6" > "$LVL"
 ND=$(cut -d' ' -f1 "$LVL"); KM=$(cut -d' ' -f2 "$LVL")
-export TOPO_MAXSEC=90   # per-knot wall-clock cap (hits arrive <~30s; keep all 4 workers cycling the whole frontier)
+export TOPO_MAXSEC=300   # per-knot wall-clock cap, raised 90->300 for deeper per-knot search per pass (still well under the 30min CPU-sink line); seed still rotates each pass
 [ -s "$K/te_pass" ] || echo 0 > "$K/te_pass"
 export TOPO_PASS=$(cat "$K/te_pass")   # rotates the diagram seed every full pass over the open list
 export BS_BUDGET=300   # smooth lane (band_slice): per-knot wall-clock budget over all 225
+export SU_BUDGET=600   # smooth Route 2 (smoothup_lane): per-partner-J deep-ribbon budget
 export BS_PASS=$(cat "$K/te_pass")     # smooth-lane seed, rotates with the pass counter
 
 rebuild_open() {
@@ -45,10 +47,11 @@ PY
 }
 
 relaunch_te() {
-  # 3 cores on the non-obstructed frontier (det=1 band search); 4th core = smooth lane (relaunch_bs).
-  for w in 0 1 2; do
-    pgrep -f "topo_escalate.py $TL $ND $KM $OUT $w 3" >/dev/null 2>&1 || \
-      (setsid nohup nice -n 10 python3 topo_escalate.py "$TL" "$ND" "$KM" "$OUT" $w 3 >> "te_$w.log" 2>&1 &)
+  # 2 cores on the near-walled topological frontier (det=1 band search), kept looping with raised
+  # breadth; the other 2 cores now go to the SMOOTH attack (relaunch_bs + relaunch_su).
+  for w in 0 1; do
+    pgrep -f "topo_escalate.py $TL $ND $KM $OUT $w 2" >/dev/null 2>&1 || \
+      (setsid nohup nice -n 10 python3 topo_escalate.py "$TL" "$ND" "$KM" "$OUT" $w 2 >> "te_$w.log" 2>&1 &)
   done
 }
 
@@ -59,6 +62,14 @@ relaunch_bs() {
   [ -s "$TLBS" ] || return
   pgrep -f band_slice.py >/dev/null 2>&1 || \
     (setsid nohup nice -n 10 python3 band_slice.py "$TLBS" "$BSO" 0 1 600 8 >> bs_0.log 2>&1 &)
+}
+
+relaunch_su() {
+  # SMOOTH Route 2: deep two-band ribbon search on the Delta=1 band partners J of the already
+  # topo-certified knots. A ribbon disc for one shared J upgrades every K that bands to it to
+  # smooth gamma_4 = 1. Search only; apply_smoothupgrade independently re-verifies each hit.
+  pgrep -f smoothup_lane.py >/dev/null 2>&1 || \
+    (setsid nohup nice -n 10 python3 smoothup_lane.py "$SUO" >> su_0.log 2>&1 &)
 }
 
 relaunch_ladder() {
@@ -112,13 +123,18 @@ except Exception: pass" 2>/dev/null)
   bs=$(python3 apply_bandslice.py 2>/dev/null); bsadd=$(printf '%s' "$bs" | python3 -c "import sys,json
 try: print(' '.join(json.load(sys.stdin).get('added_smooth',[])))
 except Exception: pass" 2>/dev/null)
-  [ -z "$added" ] && [ -z "$upg" ] && [ -z "$bsadd" ] && { push_retry; return; }   # nothing new; still flush any unpushed
+  su=$(python3 apply_smoothupgrade.py 2>/dev/null); suadd=$(printf '%s' "$su" | python3 -c "import sys,json
+try: print(' '.join(json.load(sys.stdin).get('added_smooth',[])))
+except Exception: pass" 2>/dev/null)
+  [ -z "$added" ] && [ -z "$upg" ] && [ -z "$bsadd" ] && [ -z "$suadd" ] && { push_retry; return; }   # nothing new; still flush any unpushed
   for t in $added; do cp -f "twtopo_$t.json" "$CD/" 2>/dev/null; done
   for t in $bsadd; do cp -f "smoothcert_$t.json" "$CD/" 2>/dev/null; done
+  for t in $suadd; do cp -f "smoothupcert_$t.json" "$CD/" 2>/dev/null; done
   # stage only the knot data files
   git -C "$REPO" add isitsolved/knots-4-manifolds/certificates.json >/dev/null 2>&1
   for t in $added; do git -C "$REPO" add "isitsolved/knots-4-manifolds/twtopo_$t.json" >/dev/null 2>&1; done
   for t in $bsadd; do git -C "$REPO" add "isitsolved/knots-4-manifolds/smoothcert_$t.json" >/dev/null 2>&1; done
+  for t in $suadd; do git -C "$REPO" add "isitsolved/knots-4-manifolds/smoothupcert_$t.json" >/dev/null 2>&1; done
   # SAFETY: secret-scan every staged file; abort commit if the scanner objects
   staged=$(git -C "$REPO" diff --cached --name-only)
   [ -z "$staged" ] && { push_retry; return; }
@@ -131,6 +147,7 @@ except Exception: pass" 2>/dev/null)
   [ -n "$added" ] && msg="$msg; topo +[$added]"
   [ -n "$upg" ] && msg="$msg; smooth-upgrade +[$upg]"
   [ -n "$bsadd" ] && msg="$msg; SMOOTH band-slice +[$bsadd]"
+  [ -n "$suadd" ] && msg="$msg; SMOOTH-UPGRADE ribbon-partner +[$suadd]"
   n=$(python3 -c "import json;print(len(json.load(open('$CD/certificates.json'))))")
   git -C "$REPO" commit -q -m "$msg (now $n certified)
 
@@ -191,6 +208,8 @@ bump_level() {
     "12000 8") echo "18000 8" > "$LVL" ;;
     "18000 8") echo "26000 8" > "$LVL" ;;
     "26000 8") echo "40000 8" > "$LVL" ;;
+    "40000 8") echo "40000 10" > "$LVL" ;;
+    "40000 10") echo "60000 12" > "$LVL" ;;
     *) : ;;   # hold at max level; TOPO_PASS still rotates the seed -> fresh diagrams each pass
   esac
   pkill -f topo_escalate.py 2>/dev/null; sleep 2
@@ -204,10 +223,12 @@ rebuild_open >/dev/null 2>&1
 ND=$(cut -d' ' -f1 "$LVL"); KM=$(cut -d' ' -f2 "$LVL")
 relaunch_te
 relaunch_bs
+relaunch_su
 for i in $(seq 1 228); do
   ND=$(cut -d' ' -f1 "$LVL"); KM=$(cut -d' ' -f2 "$LVL")
   relaunch_te
   relaunch_bs
+  relaunch_su
   autoverify
   if [ $((i % 6)) -eq 0 ]; then harvest_commit; fi
   if [ $((i % 10)) -eq 0 ]; then commit_dashboard; fi
