@@ -1,6 +1,6 @@
 # Lee's 225 knots — certification ledger (save point)
 
-**Snapshot:** 2026-12-16 14:38 UTC  ·  **Certified:** 90 / 225  ·  **Linking-form obstructed (out of reach of this method):** 49  ·  **Still open:** 86
+**Snapshot:** 2026-12-16 14:43 UTC  ·  **Certified:** 91 / 225  ·  **Linking-form obstructed (out of reach of this method):** 49  ·  **Still open:** 85
 
 Auto-generated save point. Each checked box is an independently re-verified certificate that the knot bounds a locally flat Mobius band in the 4-ball (topological nonorientable 4-genus gamma_4^top = 1), via a nonorientable band to the listed Alexander-polynomial-one partner J (Freedman: J is topologically slice). The authoritative machine-checked data is `certificates.json` in this directory; this file is a human-readable index into it.
 
@@ -14,8 +14,8 @@ Auto-generated save point. Each checked box is an independently re-verified cert
 | 12a | 7 | 1 | 3 | 3 |
 | 12n | 13 | 6 | 3 | 4 |
 | 13a | 40 | 9 | 10 | 21 |
-| 13n | 159 | 70 | 33 | 56 |
-| **total** | **225** | **90** | **49** | **86** |
+| 13n | 159 | 71 | 33 | 55 |
+| **total** | **225** | **91** | **49** | **85** |
 
 ## 11n  (4/6 certified)
 
@@ -95,7 +95,7 @@ Auto-generated save point. Each checked box is an independently re-verified cert
 - [ ] 13a4523  (open)
 - [ ] 13a4693  (open)
 
-## 13n  (70/159 certified)
+## 13n  (71/159 certified)
 
 - [x] **13n39** -> band to J = [K13n65(0,0)], det(J) = 1
 - [x] **13n63** -> band to J = [K13n65(0,0)], det(J) = 1
@@ -201,7 +201,7 @@ Auto-generated save point. Each checked box is an independently re-verified cert
 - [ ] 13n4134  (open)
 - [ ] 13n4148  (open)
 - [ ] 13n4177  (open)
-- [ ] 13n4192  (open)
+- [x] **13n4192** -> band to J = [], det(J) = 1
 - [x] **13n4205** -> band to J = [K14n21673(0,0)], det(J) = 1
 - [ ] 13n4238  (open)
 - [ ] 13n4260  (open)
