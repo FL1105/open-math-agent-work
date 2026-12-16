@@ -1,5 +1,5 @@
 {
- "generated_at": 1797449973,
+ "generated_at": 1797450293,
  "certified": 93,
  "target": 225,
  "open_remaining": 83,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "40000 10",
-  "processed": 20,
+  "processed": 22,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "40000 10",
   "total_open": 83,
-  "processed": 20,
+  "processed": 22,
   "found": 0,
   "in_flight": [
-   "13a2575",
-   "13a3055",
+   "13a4000",
+   "13a4010",
    "13a3147",
    "13a3396"
   ],
   "recent": [
+   {
+    "k": "13a3055",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13a2575",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13a2562",
     "f": false,
@@ -134,10 +144,8 @@
     "s": 300
    }
   ],
-  "pending_count": 63,
+  "pending_count": 61,
   "pending_sample": [
-   "13a2575",
-   "13a3055",
    "13a3147",
    "13a3396",
    "13a4000",
@@ -183,7 +191,9 @@
    "13n4290",
    "13n4323",
    "13n4358",
-   "13n4450"
+   "13n4450",
+   "13n4452",
+   "13n4468"
   ]
  },
  "groups": {
@@ -648,7 +658,7 @@
   ],
   [
    "13a2575",
-   "f"
+   "k"
   ],
   [
    "13a3050",
@@ -660,7 +670,7 @@
   ],
   [
    "13a3055",
-   "f"
+   "k"
   ],
   [
    "13a3056",
@@ -708,11 +718,11 @@
   ],
   [
    "13a4000",
-   "k"
+   "f"
   ],
   [
    "13a4010",
-   "k"
+   "f"
   ],
   [
    "13a4031",
@@ -1400,6 +1410,11 @@
  },
  "recent_commits": [
   {
+   "h": "3a5239f",
+   "t": 1797449975,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "8ea61cb",
    "t": 1797449656,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1442,11 +1457,6 @@
   {
    "h": "5f62739",
    "t": 1797447104,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "b26cd74",
-   "t": 1797446780,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
