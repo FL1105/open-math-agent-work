@@ -1,5 +1,5 @@
 {
- "generated_at": 1797448696,
+ "generated_at": 1797449016,
  "certified": 93,
  "target": 225,
  "open_remaining": 83,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "40000 10",
-  "processed": 12,
+  "processed": 14,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "40000 10",
   "total_open": 83,
-  "processed": 12,
+  "processed": 14,
   "found": 0,
   "in_flight": [
-   "13a281",
-   "13a313",
+   "13a1668",
+   "13a1835",
    "13a430",
    "13a1351"
   ],
   "recent": [
+   {
+    "k": "13a313",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13a281",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13a274",
     "f": false,
@@ -94,10 +104,8 @@
     "s": 300
    }
   ],
-  "pending_count": 71,
+  "pending_count": 69,
   "pending_sample": [
-   "13a281",
-   "13a313",
    "13a430",
    "13a1351",
    "13a1668",
@@ -143,7 +151,9 @@
    "13n4062",
    "13n4093",
    "13n4104",
-   "13n4134"
+   "13n4134",
+   "13n4148",
+   "13n4177"
   ]
  },
  "groups": {
@@ -560,11 +570,11 @@
   ],
   [
    "13a281",
-   "f"
+   "k"
   ],
   [
    "13a313",
-   "f"
+   "k"
   ],
   [
    "13a430",
@@ -588,11 +598,11 @@
   ],
   [
    "13a1668",
-   "k"
+   "f"
   ],
   [
    "13a1835",
-   "k"
+   "f"
   ],
   [
    "13a2028",
@@ -1360,6 +1370,11 @@
  },
  "recent_commits": [
   {
+   "h": "9315bbc",
+   "t": 1797448698,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "2216d47",
    "t": 1797448380,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1403,11 +1418,6 @@
    "h": "e506264",
    "t": 1797445854,
    "s": "knots: selfcheck tracks 2-topo/2-smooth topology (adds smoothup lane, topo threshold 3->2)"
-  },
-  {
-   "h": "3f68ec4",
-   "t": 1797445828,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
  "history": [
@@ -1733,6 +1743,10 @@
   },
   {
    "t": 1797446145,
+   "n": 93
+  },
+  {
+   "t": 1797449016,
    "n": 93
   }
  ],
