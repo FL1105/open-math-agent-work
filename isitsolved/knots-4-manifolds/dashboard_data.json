@@ -1,5 +1,5 @@
 {
- "generated_at": 1797509582,
+ "generated_at": 1797509896,
  "certified": 95,
  "target": 225,
  "open_remaining": 81,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 68,
+  "processed": 70,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "60000 12",
   "total_open": 81,
-  "processed": 68,
+  "processed": 70,
   "found": 0,
   "in_flight": [
-   "13n4468",
-   "13n4495",
+   "13n4756",
+   "13n4775",
    "13n4554",
    "13n4750"
   ],
   "recent": [
+   {
+    "k": "13n4495",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13n4468",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13n4452",
     "f": false,
@@ -152,22 +162,10 @@
     "k": "13n2083",
     "f": false,
     "s": 300
-   },
-   {
-    "k": "13n1870",
-    "f": false,
-    "s": 300
-   },
-   {
-    "k": "13n1782",
-    "f": false,
-    "s": 300
    }
   ],
-  "pending_count": 13,
+  "pending_count": 11,
   "pending_sample": [
-   "13n4468",
-   "13n4495",
    "13n4554",
    "13n4750",
    "13n4756",
@@ -1223,7 +1221,7 @@
   ],
   [
    "13n4468",
-   "f"
+   "k"
   ],
   [
    "13n4478",
@@ -1279,7 +1277,7 @@
   ],
   [
    "13n4756",
-   "p"
+   "f"
   ],
   [
    "13n4773",
@@ -1287,7 +1285,7 @@
   ],
   [
    "13n4775",
-   "p"
+   "f"
   ],
   [
    "13n4778",
@@ -1372,9 +1370,9 @@
  ],
  "library_counts": {
   "c": 95,
-  "k": 117,
-  "f": 4,
-  "p": 9
+  "k": 118,
+  "f": 5,
+  "p": 7
  },
  "ladder": {
   "records": {
@@ -1394,6 +1392,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "b3906f5",
+   "t": 1797509583,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
   {
    "h": "2bc8be4",
    "t": 1797509264,
@@ -1437,11 +1440,6 @@
   {
    "h": "1966ebf",
    "t": 1797506732,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "fc3c68c",
-   "t": 1797506414,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
@@ -1856,6 +1854,10 @@
   },
   {
    "t": 1797507044,
+   "n": 95
+  },
+  {
+   "t": 1797509896,
    "n": 95
   }
  ],
