@@ -1,38 +1,48 @@
 {
- "generated_at": 1797534953,
- "certified": 95,
+ "generated_at": 1797535274,
+ "certified": 96,
  "target": 225,
- "open_remaining": 81,
+ "open_remaining": 80,
  "smooth_upgrades": 0,
  "by_prefix": {
   "11n": 4,
   "12n": 6,
-  "13n": 75,
+  "13n": 76,
   "13a": 9,
   "12a": 1
  },
  "by_tau_eps": {
   "(0,0)": 76,
   "(1,1)": 4,
-  "(-1,-1)": 15
+  "(-1,-1)": 16
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 66,
+  "processed": 68,
   "hits_this_pass": 1
  },
  "pass": {
   "level": "60000 12",
-  "total_open": 81,
-  "processed": 66,
+  "total_open": 80,
+  "processed": 68,
   "found": 1,
   "in_flight": [
-   "13n4468",
    "13n4495",
-   "13n4450",
-   "13n4452"
+   "13n4554",
+   "13n4750",
+   "13n4468"
   ],
   "recent": [
+   {
+    "k": "13n4452",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13n4450",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13n4358",
     "f": false,
@@ -152,22 +162,10 @@
     "k": "13n1870",
     "f": false,
     "s": 300
-   },
-   {
-    "k": "13n1255",
-    "f": false,
-    "s": 300
-   },
-   {
-    "k": "13n1350",
-    "f": false,
-    "s": 300
    }
   ],
-  "pending_count": 15,
+  "pending_count": 13,
   "pending_sample": [
-   "13n4450",
-   "13n4452",
    "13n4468",
    "13n4495",
    "13n4554",
@@ -184,14 +182,14 @@
   ]
  },
  "groups": {
-  "certified": 95,
+  "certified": 96,
   "obstructed_open": 49,
-  "nonobstructed_open": 81
+  "nonobstructed_open": 80
  },
  "partners": [
   {
    "J": "[]",
-   "knots": 47,
+   "knots": 48,
    "note": ""
   },
   {
@@ -251,7 +249,7 @@
   }
  ],
  "smooth": {
-  "topological": 95,
+  "topological": 96,
   "smooth": 0,
   "ribbon_tested": 1275,
   "note": "Every certificate establishes the TOPOLOGICAL non-orientable 4-genus = 1 (locally flat Mobius band via a Delta=1 partner). Smooth gamma_4 stays open in {1,2} for all 225. Two live attacks: (A) smooth gamma_4 = 1 -- a dedicated core searches ALL 225 for a non-orientable band to a det=square SMOOTHLY-SLICE partner (constructive ribbon disc, independently re-verified); that is the 'smooth' counter and the live band-search panel. (B) smooth gamma_4 = 2 -- the upsilon(1) lower bound is computed and gives <=1 for every knot (settles none); by Golla-Marengon the Batson d-invariant bound coincides with upsilon for quasi-alternating knots and is trivial for alternating ones, so it too is <=1 here. Lower bounds are a known wall for this list; direction (A) is the realistic source of smooth results."
@@ -269,6 +267,11 @@
   "hits": 0,
   "in_flight": "13n4495",
   "recent": [
+   {
+    "k": "12n255",
+    "f": false,
+    "s": 339
+   },
    {
     "k": "12n231",
     "f": false,
@@ -393,11 +396,6 @@
     "k": "12n618",
     "f": false,
     "s": 391
-   },
-   {
-    "k": "12n615",
-    "f": false,
-    "s": 521
    }
   ],
   "pending_count": 24,
@@ -1177,7 +1175,7 @@
   ],
   [
    "13n4323",
-   "k"
+   "c"
   ],
   [
    "13n4349",
@@ -1209,11 +1207,11 @@
   ],
   [
    "13n4450",
-   "f"
+   "k"
   ],
   [
    "13n4452",
-   "f"
+   "k"
   ],
   [
    "13n4454",
@@ -1241,7 +1239,7 @@
   ],
   [
    "13n4554",
-   "p"
+   "f"
   ],
   [
    "13n4572",
@@ -1277,7 +1275,7 @@
   ],
   [
    "13n4750",
-   "p"
+   "f"
   ],
   [
    "13n4756",
@@ -1373,10 +1371,10 @@
   ]
  ],
  "library_counts": {
-  "c": 95,
-  "k": 115,
+  "c": 96,
+  "k": 116,
   "f": 4,
-  "p": 11
+  "p": 9
  },
  "ladder": {
   "records": {
@@ -1396,6 +1394,16 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "3b305b4",
+   "t": 1797535022,
+   "s": "knots: auto-harvest certs; topo +[knot-13n4323] (now 96 certified)"
+  },
+  {
+   "h": "1605d9d",
+   "t": 1797534954,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
   {
    "h": "1c3f1af",
    "t": 1797534636,
@@ -1434,16 +1442,6 @@
   {
    "h": "eedff4f",
    "t": 1797532179,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "e4a5aad",
-   "t": 1797531861,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "59927c7",
-   "t": 1797531544,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
@@ -1895,6 +1893,10 @@
   {
    "t": 1797532492,
    "n": 95
+  },
+  {
+   "t": 1797535274,
+   "n": 96
   }
  ],
  "repo": "FL1105/open-math-agent-work"
