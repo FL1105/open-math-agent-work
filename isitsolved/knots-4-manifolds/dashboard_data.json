@@ -1,5 +1,5 @@
 {
- "generated_at": 1797511164,
+ "generated_at": 1797511482,
  "certified": 95,
  "target": 225,
  "open_remaining": 81,
@@ -18,20 +18,31 @@
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 78,
+  "processed": 81,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "60000 12",
   "total_open": 81,
-  "processed": 78,
+  "processed": 81,
   "found": 0,
-  "in_flight": [
-   "13n5040",
-   "13n4886",
-   "13n4889"
-  ],
+  "in_flight": [],
   "recent": [
+   {
+    "k": "13n5040",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13n4886",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13n4889",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13n4848",
     "f": false,
@@ -146,29 +157,10 @@
     "k": "13n4062",
     "f": false,
     "s": 301
-   },
-   {
-    "k": "13n3958",
-    "f": false,
-    "s": 300
-   },
-   {
-    "k": "13n3628",
-    "f": false,
-    "s": 300
-   },
-   {
-    "k": "13n3804",
-    "f": false,
-    "s": 300
    }
   ],
-  "pending_count": 3,
-  "pending_sample": [
-   "13n4886",
-   "13n4889",
-   "13n5040"
-  ]
+  "pending_count": 0,
+  "pending_sample": []
  },
  "groups": {
   "certified": 95,
@@ -1308,7 +1300,7 @@
   ],
   [
    "13n4886",
-   "f"
+   "k"
   ],
   [
    "13n4888",
@@ -1316,7 +1308,7 @@
   ],
   [
    "13n4889",
-   "f"
+   "k"
   ],
   [
    "13n4904",
@@ -1348,7 +1340,7 @@
   ],
   [
    "13n5040",
-   "f"
+   "k"
   ],
   [
    "13n5047",
@@ -1361,8 +1353,8 @@
  ],
  "library_counts": {
   "c": 95,
-  "k": 126,
-  "f": 4
+  "k": 129,
+  "f": 1
  },
  "ladder": {
   "records": {
@@ -1382,6 +1374,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "9c0e1ec",
+   "t": 1797511166,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
   {
    "h": "30078cc",
    "t": 1797510847,
@@ -1425,11 +1422,6 @@
   {
    "h": "324e272",
    "t": 1797508313,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "eed2b99",
-   "t": 1797507995,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
