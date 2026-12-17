@@ -1,38 +1,47 @@
 {
- "generated_at": 1797485097,
- "certified": 93,
+ "generated_at": 1797485422,
+ "certified": 94,
  "target": 225,
- "open_remaining": 83,
+ "open_remaining": 82,
  "smooth_upgrades": 0,
  "by_prefix": {
   "11n": 4,
   "12n": 6,
-  "13n": 73,
+  "13n": 74,
   "13a": 9,
   "12a": 1
  },
  "by_tau_eps": {
-  "(0,0)": 74,
+  "(0,0)": 75,
   "(1,1)": 4,
   "(-1,-1)": 15
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 78,
-  "hits_this_pass": 0
+  "processed": 80,
+  "hits_this_pass": 1
  },
  "pass": {
   "level": "60000 12",
-  "total_open": 83,
-  "processed": 78,
-  "found": 0,
+  "total_open": 82,
+  "processed": 80,
+  "found": 1,
   "in_flight": [
-   "13n4886",
    "13n4889",
-   "13n4852",
-   "13n4860"
+   "13n5040",
+   "13n4886"
   ],
   "recent": [
+   {
+    "k": "13n4852",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13n4860",
+    "f": true,
+    "s": 82
+   },
    {
     "k": "13n4848",
     "f": false,
@@ -152,36 +161,24 @@
     "k": "13n3804",
     "f": false,
     "s": 300
-   },
-   {
-    "k": "13n3628",
-    "f": false,
-    "s": 300
-   },
-   {
-    "k": "13n3455",
-    "f": false,
-    "s": 300
    }
   ],
-  "pending_count": 5,
+  "pending_count": 3,
   "pending_sample": [
-   "13n4852",
-   "13n4860",
    "13n4886",
    "13n4889",
    "13n5040"
   ]
  },
  "groups": {
-  "certified": 93,
+  "certified": 94,
   "obstructed_open": 49,
-  "nonobstructed_open": 83
+  "nonobstructed_open": 82
  },
  "partners": [
   {
    "J": "[]",
-   "knots": 45,
+   "knots": 46,
    "note": ""
   },
   {
@@ -241,7 +238,7 @@
   }
  ],
  "smooth": {
-  "topological": 93,
+  "topological": 94,
   "smooth": 0,
   "ribbon_tested": 1275,
   "note": "Every certificate establishes the TOPOLOGICAL non-orientable 4-genus = 1 (locally flat Mobius band via a Delta=1 partner). Smooth gamma_4 stays open in {1,2} for all 225. Two live attacks: (A) smooth gamma_4 = 1 -- a dedicated core searches ALL 225 for a non-orientable band to a det=square SMOOTHLY-SLICE partner (constructive ribbon disc, independently re-verified); that is the 'smooth' counter and the live band-search panel. (B) smooth gamma_4 = 2 -- the upsilon(1) lower bound is computed and gives <=1 for every knot (settles none); by Golla-Marengon the Batson d-invariant bound coincides with upsilon for quasi-alternating knots and is trivial for alternating ones, so it too is <=1 here. Lower bounds are a known wall for this list; direction (A) is the realistic source of smooth results."
@@ -1303,11 +1300,11 @@
   ],
   [
    "13n4852",
-   "f"
+   "k"
   ],
   [
    "13n4860",
-   "f"
+   "c"
   ],
   [
    "13n4886",
@@ -1351,7 +1348,7 @@
   ],
   [
    "13n5040",
-   "p"
+   "f"
   ],
   [
    "13n5047",
@@ -1363,10 +1360,9 @@
   ]
  ],
  "library_counts": {
-  "c": 93,
-  "k": 126,
-  "f": 5,
-  "p": 1
+  "c": 94,
+  "k": 127,
+  "f": 4
  },
  "ladder": {
   "records": {
@@ -1386,6 +1382,16 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "9bb634c",
+   "t": 1797485295,
+   "s": "knots: auto-harvest certs; topo +[knot-13n4860] (now 94 certified)"
+  },
+  {
+   "h": "9bf16ec",
+   "t": 1797485099,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
   {
    "h": "654983e",
    "t": 1797484781,
@@ -1424,16 +1430,6 @@
   {
    "h": "f282fd8",
    "t": 1797482310,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "da22674",
-   "t": 1797481993,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "c1b489c",
-   "t": 1797481679,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
@@ -1813,6 +1809,10 @@
   {
    "t": 1797483514,
    "n": 93
+  },
+  {
+   "t": 1797485422,
+   "n": 94
   }
  ],
  "repo": "FL1105/open-math-agent-work"
