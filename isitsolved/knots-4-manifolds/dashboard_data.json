@@ -1,5 +1,5 @@
 {
- "generated_at": 1797501112,
+ "generated_at": 1797501430,
  "certified": 95,
  "target": 225,
  "open_remaining": 81,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 14,
+  "processed": 16,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "60000 12",
   "total_open": 81,
-  "processed": 14,
+  "processed": 16,
   "found": 0,
   "in_flight": [
    "13a1668",
    "13a1835",
-   "13a430",
-   "13a1351"
+   "13a2028",
+   "13a2562"
   ],
   "recent": [
+   {
+    "k": "13a1351",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13a430",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13a313",
     "f": false,
@@ -104,10 +114,8 @@
     "s": 300
    }
   ],
-  "pending_count": 67,
+  "pending_count": 65,
   "pending_sample": [
-   "13a430",
-   "13a1351",
    "13a1668",
    "13a1835",
    "13a2028",
@@ -153,7 +161,9 @@
    "13n4134",
    "13n4148",
    "13n4177",
-   "13n4238"
+   "13n4238",
+   "13n4260",
+   "13n4290"
   ]
  },
  "groups": {
@@ -242,6 +252,11 @@
   "hits": 0,
   "in_flight": "13n4495",
   "recent": [
+   {
+    "k": "12n764",
+    "f": false,
+    "s": 430
+   },
    {
     "k": "12n730",
     "f": false,
@@ -366,11 +381,6 @@
     "k": "12n811",
     "f": false,
     "s": 334
-   },
-   {
-    "k": "12n808",
-    "f": false,
-    "s": 309
    }
   ],
   "pending_count": 24,
@@ -578,7 +588,7 @@
   ],
   [
    "13a430",
-   "f"
+   "k"
   ],
   [
    "13a488",
@@ -594,7 +604,7 @@
   ],
   [
    "13a1351",
-   "f"
+   "k"
   ],
   [
    "13a1668",
@@ -606,7 +616,7 @@
   ],
   [
    "13a2028",
-   "k"
+   "f"
   ],
   [
    "13a2469",
@@ -614,7 +624,7 @@
   ],
   [
    "13a2562",
-   "k"
+   "f"
   ],
   [
    "13a2575",
@@ -1370,6 +1380,11 @@
  },
  "recent_commits": [
   {
+   "h": "8efe1c5",
+   "t": 1797501114,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "1bc4a43",
    "t": 1797500795,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1412,11 +1427,6 @@
   {
    "h": "2fa75db",
    "t": 1797498258,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "eb808bf",
-   "t": 1797497940,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
@@ -1819,6 +1829,10 @@
   },
   {
    "t": 1797498574,
+   "n": 95
+  },
+  {
+   "t": 1797501430,
    "n": 95
   }
  ],
