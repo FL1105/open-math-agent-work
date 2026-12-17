@@ -1,38 +1,53 @@
 {
- "generated_at": 1797492627,
- "certified": 94,
+ "generated_at": 1797492952,
+ "certified": 95,
  "target": 225,
- "open_remaining": 82,
+ "open_remaining": 81,
  "smooth_upgrades": 0,
  "by_prefix": {
   "11n": 4,
   "12n": 6,
-  "13n": 74,
+  "13n": 75,
   "13a": 9,
   "12a": 1
  },
  "by_tau_eps": {
-  "(0,0)": 75,
+  "(0,0)": 76,
   "(1,1)": 4,
   "(-1,-1)": 15
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 42,
-  "hits_this_pass": 0
+  "processed": 45,
+  "hits_this_pass": 1
  },
  "pass": {
   "level": "60000 12",
-  "total_open": 82,
-  "processed": 42,
-  "found": 0,
+  "total_open": 81,
+  "processed": 45,
+  "found": 1,
   "in_flight": [
-   "13n1870",
    "13n2083",
-   "13n1686",
-   "13n1782"
+   "13n2658",
+   "13n3117",
+   "13n3307"
   ],
   "recent": [
+   {
+    "k": "13n1870",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13n1782",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13n1686",
+    "f": true,
+    "s": 87
+   },
    {
     "k": "13n1350",
     "f": false,
@@ -147,28 +162,10 @@
     "k": "13a2562",
     "f": false,
     "s": 301
-   },
-   {
-    "k": "13a2028",
-    "f": false,
-    "s": 301
-   },
-   {
-    "k": "13a1835",
-    "f": false,
-    "s": 300
-   },
-   {
-    "k": "13a1668",
-    "f": false,
-    "s": 300
    }
   ],
-  "pending_count": 40,
+  "pending_count": 37,
   "pending_sample": [
-   "13n1686",
-   "13n1782",
-   "13n1870",
    "13n2083",
    "13n2658",
    "13n3117",
@@ -209,14 +206,14 @@
   ]
  },
  "groups": {
-  "certified": 94,
+  "certified": 95,
   "obstructed_open": 49,
-  "nonobstructed_open": 82
+  "nonobstructed_open": 81
  },
  "partners": [
   {
    "J": "[]",
-   "knots": 46,
+   "knots": 47,
    "note": ""
   },
   {
@@ -276,7 +273,7 @@
   }
  ],
  "smooth": {
-  "topological": 94,
+  "topological": 95,
   "smooth": 0,
   "ribbon_tested": 1275,
   "note": "Every certificate establishes the TOPOLOGICAL non-orientable 4-genus = 1 (locally flat Mobius band via a Delta=1 partner). Smooth gamma_4 stays open in {1,2} for all 225. Two live attacks: (A) smooth gamma_4 = 1 -- a dedicated core searches ALL 225 for a non-orientable band to a det=square SMOOTHLY-SLICE partner (constructive ribbon disc, independently re-verified); that is the 'smooth' counter and the live band-search panel. (B) smooth gamma_4 = 2 -- the upsilon(1) lower bound is computed and gives <=1 for every knot (settles none); by Golla-Marengon the Batson d-invariant bound coincides with upsilon for quasi-alternating knots and is trivial for alternating ones, so it too is <=1 here. Lower bounds are a known wall for this list; direction (A) is the realistic source of smooth results."
@@ -902,7 +899,7 @@
   ],
   [
    "13n1686",
-   "f"
+   "c"
   ],
   [
    "13n1720",
@@ -918,7 +915,7 @@
   ],
   [
    "13n1782",
-   "f"
+   "k"
   ],
   [
    "13n1822",
@@ -926,7 +923,7 @@
   ],
   [
    "13n1870",
-   "f"
+   "k"
   ],
   [
    "13n1908",
@@ -974,7 +971,7 @@
   ],
   [
    "13n2658",
-   "k"
+   "f"
   ],
   [
    "13n2743",
@@ -1006,7 +1003,7 @@
   ],
   [
    "13n3117",
-   "k"
+   "f"
   ],
   [
    "13n3299",
@@ -1014,7 +1011,7 @@
   ],
   [
    "13n3307",
-   "k"
+   "f"
   ],
   [
    "13n3352",
@@ -1398,8 +1395,8 @@
   ]
  ],
  "library_counts": {
-  "c": 94,
-  "k": 115,
+  "c": 95,
+  "k": 114,
   "f": 5,
   "p": 11
  },
@@ -1421,6 +1418,16 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "9c833fc",
+   "t": 1797492700,
+   "s": "knots: auto-harvest certs; topo +[knot-13n1686] (now 95 certified)"
+  },
+  {
+   "h": "4710ad0",
+   "t": 1797492628,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
   {
    "h": "7d7cc4e",
    "t": 1797492314,
@@ -1459,16 +1466,6 @@
   {
    "h": "b05e63a",
    "t": 1797489860,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "1118918",
-   "t": 1797489542,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "e3cab1c",
-   "t": 1797489224,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
@@ -1860,6 +1857,10 @@
   {
    "t": 1797491045,
    "n": 94
+  },
+  {
+   "t": 1797492952,
+   "n": 95
   }
  ],
  "repo": "FL1105/open-math-agent-work"
