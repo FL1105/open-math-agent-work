@@ -1,5 +1,5 @@
 {
- "generated_at": 1797538131,
+ "generated_at": 1797538449,
  "certified": 96,
  "target": 225,
  "open_remaining": 80,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 4,
+  "processed": 6,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "60000 12",
   "total_open": 80,
-  "processed": 4,
+  "processed": 6,
   "found": 0,
   "in_flight": [
-   "12a948",
-   "12n208",
+   "12n775",
+   "13a27",
    "12n255",
    "12n764"
   ],
   "recent": [
+   {
+    "k": "12n208",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "12a948",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "12a884",
     "f": false,
@@ -54,10 +64,8 @@
     "s": 300
    }
   ],
-  "pending_count": 76,
+  "pending_count": 74,
   "pending_sample": [
-   "12a948",
-   "12n208",
    "12n255",
    "12n764",
    "12n775",
@@ -103,7 +111,9 @@
    "13n3367",
    "13n3445",
    "13n3449",
-   "13n3455"
+   "13n3455",
+   "13n3628",
+   "13n3804"
   ]
  },
  "groups": {
@@ -436,7 +446,7 @@
   ],
   [
    "12a948",
-   "f"
+   "k"
   ],
   [
    "12a976",
@@ -452,7 +462,7 @@
   ],
   [
    "12n208",
-   "f"
+   "k"
   ],
   [
    "12n219",
@@ -488,7 +498,7 @@
   ],
   [
    "12n775",
-   "k"
+   "f"
   ],
   [
    "12n808",
@@ -500,7 +510,7 @@
   ],
   [
    "13a27",
-   "k"
+   "f"
   ],
   [
    "13a57",
@@ -1320,6 +1330,11 @@
  },
  "recent_commits": [
   {
+   "h": "e8c6630",
+   "t": 1797538132,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "9f53167",
    "t": 1797537815,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1363,11 +1378,6 @@
    "h": "5667c49",
    "t": 1797535276,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "3b305b4",
-   "t": 1797535022,
-   "s": "knots: auto-harvest certs; topo +[knot-13n4323] (now 96 certified)"
   }
  ],
  "history": [
