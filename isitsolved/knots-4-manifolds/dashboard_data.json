@@ -1,5 +1,5 @@
 {
- "generated_at": 1797471622,
+ "generated_at": 1797471935,
  "certified": 93,
  "target": 225,
  "open_remaining": 83,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 76,
+  "processed": 78,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "60000 12",
   "total_open": 83,
-  "processed": 76,
+  "processed": 78,
   "found": 0,
   "in_flight": [
-   "13n4799",
-   "13n4848",
+   "13n4886",
+   "13n4889",
    "13n4852",
    "13n4860"
   ],
   "recent": [
+   {
+    "k": "13n4799",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13n4848",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13n4775",
     "f": false,
@@ -152,22 +162,10 @@
     "k": "13n3455",
     "f": false,
     "s": 300
-   },
-   {
-    "k": "13n3445",
-    "f": false,
-    "s": 300
-   },
-   {
-    "k": "13n3449",
-    "f": false,
-    "s": 300
    }
   ],
-  "pending_count": 7,
+  "pending_count": 5,
   "pending_sample": [
-   "13n4799",
-   "13n4848",
    "13n4852",
    "13n4860",
    "13n4886",
@@ -1289,7 +1287,7 @@
   ],
   [
    "13n4799",
-   "f"
+   "k"
   ],
   [
    "13n4818",
@@ -1301,7 +1299,7 @@
   ],
   [
    "13n4848",
-   "f"
+   "k"
   ],
   [
    "13n4852",
@@ -1313,7 +1311,7 @@
   ],
   [
    "13n4886",
-   "p"
+   "f"
   ],
   [
    "13n4888",
@@ -1321,7 +1319,7 @@
   ],
   [
    "13n4889",
-   "p"
+   "f"
   ],
   [
    "13n4904",
@@ -1366,9 +1364,9 @@
  ],
  "library_counts": {
   "c": 93,
-  "k": 124,
+  "k": 126,
   "f": 5,
-  "p": 3
+  "p": 1
  },
  "ladder": {
   "records": {
@@ -1388,6 +1386,11 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "1ace20c",
+   "t": 1797471623,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
   {
    "h": "4de4764",
    "t": 1797471307,
@@ -1431,11 +1434,6 @@
   {
    "h": "b1cddb2",
    "t": 1797468582,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "5450b68",
-   "t": 1797468268,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
@@ -1794,6 +1792,10 @@
   },
   {
    "t": 1797469092,
+   "n": 93
+  },
+  {
+   "t": 1797471935,
    "n": 93
   }
  ],
