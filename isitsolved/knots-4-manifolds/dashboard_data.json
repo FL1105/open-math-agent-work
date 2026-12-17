@@ -1,5 +1,5 @@
 {
- "generated_at": 1797537813,
+ "generated_at": 1797538131,
  "certified": 96,
  "target": 225,
  "open_remaining": 80,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 2,
+  "processed": 4,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "60000 12",
   "total_open": 80,
-  "processed": 2,
+  "processed": 4,
   "found": 0,
   "in_flight": [
    "12a948",
    "12n208",
-   "12a884",
-   "12a933"
+   "12n255",
+   "12n764"
   ],
   "recent": [
+   {
+    "k": "12a884",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "12a933",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "11n178",
     "f": false,
@@ -44,10 +54,8 @@
     "s": 300
    }
   ],
-  "pending_count": 78,
+  "pending_count": 76,
   "pending_sample": [
-   "12a884",
-   "12a933",
    "12a948",
    "12n208",
    "12n255",
@@ -93,7 +101,9 @@
    "13n3117",
    "13n3307",
    "13n3367",
-   "13n3445"
+   "13n3445",
+   "13n3449",
+   "13n3455"
   ]
  },
  "groups": {
@@ -182,6 +192,11 @@
   "hits": 0,
   "in_flight": "13n4495",
   "recent": [
+   {
+    "k": "12n775",
+    "f": false,
+    "s": 373
+   },
    {
     "k": "12n764",
     "f": false,
@@ -306,11 +321,6 @@
     "k": "13a27",
     "f": false,
     "s": 451
-   },
-   {
-    "k": "12n811",
-    "f": false,
-    "s": 402
    }
   ],
   "pending_count": 24,
@@ -418,11 +428,11 @@
   ],
   [
    "12a884",
-   "f"
+   "k"
   ],
   [
    "12a933",
-   "f"
+   "k"
   ],
   [
    "12a948",
@@ -454,7 +464,7 @@
   ],
   [
    "12n255",
-   "k"
+   "f"
   ],
   [
    "12n371",
@@ -474,7 +484,7 @@
   ],
   [
    "12n764",
-   "k"
+   "f"
   ],
   [
    "12n775",
@@ -1310,6 +1320,11 @@
  },
  "recent_commits": [
   {
+   "h": "9f53167",
+   "t": 1797537815,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "61c24e6",
    "t": 1797537500,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1353,11 +1368,6 @@
    "h": "3b305b4",
    "t": 1797535022,
    "s": "knots: auto-harvest certs; topo +[knot-13n4323] (now 96 certified)"
-  },
-  {
-   "h": "1605d9d",
-   "t": 1797534954,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
  "history": [
@@ -1811,6 +1821,10 @@
   },
   {
    "t": 1797535274,
+   "n": 96
+  },
+  {
+   "t": 1797538131,
    "n": 96
   }
  ],
