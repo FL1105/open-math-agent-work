@@ -1,5 +1,5 @@
 {
- "generated_at": 1797597510,
+ "generated_at": 1797597833,
  "certified": 98,
  "target": 225,
  "open_remaining": 78,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 26,
+  "processed": 28,
   "hits_this_pass": 2
  },
  "pass": {
   "level": "60000 12",
   "total_open": 78,
-  "processed": 26,
+  "processed": 28,
   "found": 2,
   "in_flight": [
-   "13a4031",
-   "13a4147",
+   "13n205",
+   "13n256",
    "13a4523",
    "13a4693"
   ],
   "recent": [
+   {
+    "k": "13a4031",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13a4147",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13a4000",
     "f": false,
@@ -152,22 +162,10 @@
     "k": "12a884",
     "f": false,
     "s": 300
-   },
-   {
-    "k": "11n178",
-    "f": false,
-    "s": 300
-   },
-   {
-    "k": "11n166",
-    "f": false,
-    "s": 300
    }
   ],
-  "pending_count": 54,
+  "pending_count": 52,
   "pending_sample": [
-   "13a4031",
-   "13a4147",
    "13a4523",
    "13a4693",
    "13n205",
@@ -213,7 +211,9 @@
    "13n4750",
    "13n4756",
    "13n4775",
-   "13n4778"
+   "13n4778",
+   "13n4799",
+   "13n4848"
   ]
  },
  "groups": {
@@ -302,6 +302,11 @@
   "hits": 0,
   "in_flight": "13n4495",
   "recent": [
+   {
+    "k": "13a4154",
+    "f": false,
+    "s": 548
+   },
    {
     "k": "13a4147",
     "f": false,
@@ -426,11 +431,6 @@
     "k": "13a1351",
     "f": false,
     "s": 426
-   },
-   {
-    "k": "13a919",
-    "f": false,
-    "s": 622
    }
   ],
   "pending_count": 24,
@@ -746,11 +746,11 @@
   ],
   [
    "13a4031",
-   "f"
+   "k"
   ],
   [
    "13a4147",
-   "f"
+   "k"
   ],
   [
    "13a4154",
@@ -778,11 +778,11 @@
   ],
   [
    "13n205",
-   "k"
+   "f"
   ],
   [
    "13n256",
-   "k"
+   "f"
   ],
   [
    "13n295",
@@ -1430,6 +1430,11 @@
  },
  "recent_commits": [
   {
+   "h": "2f29428",
+   "t": 1797597515,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "f0d10dd",
    "t": 1797597195,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1473,11 +1478,6 @@
    "h": "63a0c6b",
    "t": 1797594888,
    "s": "knots: auto-harvest certs; topo +[knot-12n255] (now 98 certified)"
-  },
-  {
-   "h": "8cc0c9e",
-   "t": 1797594692,
-   "s": "knots: auto-harvest certs; topo +[knot-12n764] (now 97 certified)"
   }
  ],
  "history": [
@@ -2011,6 +2011,10 @@
   },
   {
    "t": 1797594954,
+   "n": 98
+  },
+  {
+   "t": 1797597833,
    "n": 98
   }
  ],
