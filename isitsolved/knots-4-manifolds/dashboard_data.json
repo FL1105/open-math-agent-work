@@ -1,5 +1,5 @@
 {
- "generated_at": 1797573266,
+ "generated_at": 1797573587,
  "certified": 96,
  "target": 225,
  "open_remaining": 80,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 24,
+  "processed": 26,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "60000 12",
   "total_open": 80,
-  "processed": 24,
+  "processed": 26,
   "found": 0,
   "in_flight": [
-   "13a4000",
-   "13a4010",
+   "13a4523",
+   "13a4693",
    "13a4031",
    "13a4147"
   ],
   "recent": [
+   {
+    "k": "13a4000",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13a4010",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13a3147",
     "f": false,
@@ -154,10 +164,8 @@
     "s": 300
    }
   ],
-  "pending_count": 56,
+  "pending_count": 54,
   "pending_sample": [
-   "13a4000",
-   "13a4010",
    "13a4031",
    "13a4147",
    "13a4523",
@@ -203,7 +211,9 @@
    "13n4495",
    "13n4554",
    "13n4750",
-   "13n4756"
+   "13n4756",
+   "13n4775",
+   "13n4778"
   ]
  },
  "groups": {
@@ -292,6 +302,11 @@
   "hits": 0,
   "in_flight": "13n4495",
   "recent": [
+   {
+    "k": "12n255",
+    "f": false,
+    "s": 408
+   },
    {
     "k": "12n231",
     "f": false,
@@ -416,11 +431,6 @@
     "k": "12n371",
     "f": false,
     "s": 689
-   },
-   {
-    "k": "12n255",
-    "f": false,
-    "s": 459
    }
   ],
   "pending_count": 24,
@@ -728,11 +738,11 @@
   ],
   [
    "13a4000",
-   "f"
+   "k"
   ],
   [
    "13a4010",
-   "f"
+   "k"
   ],
   [
    "13a4031",
@@ -752,11 +762,11 @@
   ],
   [
    "13a4523",
-   "k"
+   "f"
   ],
   [
    "13a4693",
-   "k"
+   "f"
   ],
   [
    "13n39",
@@ -1420,6 +1430,11 @@
  },
  "recent_commits": [
   {
+   "h": "4d42d4b",
+   "t": 1797573270,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "06c8791",
    "t": 1797572948,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1463,11 +1478,6 @@
    "h": "fe14b4f",
    "t": 1797570187,
    "s": "boolean-localdim: exact small-case data for Conjecture 3 (dim, ldim, sigma)"
-  },
-  {
-   "h": "563948b",
-   "t": 1797570173,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
  "history": [
