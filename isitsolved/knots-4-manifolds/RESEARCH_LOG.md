@@ -216,3 +216,15 @@ Consequences:
 - [topo throughput] rank open knots by "closest miss" (best band genus / smallest |Δ_J|−1 reached so
   far) and bias compute toward near-certifiable knots instead of pure round-robin. Needs a small
   instrumentation field in topo_escalate output; search-only, no verification change.
+
+### 2026-12-18 — Lean certificate checker (foundation) added under leancert/
+User asked for a Lean-backed way to "100% know what's verified", especially for smooth bands.
+Built KnotCert.lean (Lean 4 core, no Mathlib): a kernel-checked checker for the combinatorial core
+of a γ₄=1 certificate — (1) the band move K→J is correct, (2) J reduces to the unlink via a recorded
+trace of type-preserving diagram moves. The deep topology (Freedman; ribbon⇒slice⇒Möbius band) is
+stated as explicit CITED axioms, not formalized — the trust base is {Lean kernel + the small Move
+semantics + those axioms}, not SnapPy or the search. Sound move subset implemented and unit-tested
+by native_decide (R1 hardened against component-dropping, loopify, dropLoop, relabel, band); a full
+hand certificate passes `valid` end-to-end, and bogus/degenerate moves are rejected. NOT yet done:
+sound Reidemeister II/III on PD (omitted rather than shipped unsound), and a Python trace-emitter —
+both required before the 96 live certs or a real ribbon witness can be checked. See leancert/README.md.

@@ -1,0 +1,4 @@
+*.olean
+.lake/
+build/
+lake-packages/
