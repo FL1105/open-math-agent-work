@@ -1,5 +1,5 @@
 {
- "generated_at": 1797582743,
+ "generated_at": 1797583059,
  "certified": 96,
  "target": 225,
  "open_remaining": 80,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 6,
+  "processed": 8,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "60000 12",
   "total_open": 80,
-  "processed": 6,
+  "processed": 8,
   "found": 0,
   "in_flight": [
    "12n775",
    "13a27",
-   "12n255",
-   "12n764"
+   "13a127",
+   "13a274"
   ],
   "recent": [
+   {
+    "k": "12n255",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "12n764",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "12a948",
     "f": false,
@@ -64,10 +74,8 @@
     "s": 300
    }
   ],
-  "pending_count": 74,
+  "pending_count": 72,
   "pending_sample": [
-   "12n255",
-   "12n764",
    "12n775",
    "13a27",
    "13a127",
@@ -113,7 +121,9 @@
    "13n3449",
    "13n3455",
    "13n3628",
-   "13n3804"
+   "13n3804",
+   "13n3958",
+   "13n4062"
   ]
  },
  "groups": {
@@ -202,6 +212,11 @@
   "hits": 0,
   "in_flight": "13n4495",
   "recent": [
+   {
+    "k": "13a281",
+    "f": false,
+    "s": 432
+   },
    {
     "k": "13a274",
     "f": false,
@@ -326,11 +341,6 @@
     "k": "12a116",
     "f": false,
     "s": 473
-   },
-   {
-    "k": "11n178",
-    "f": false,
-    "s": 386
    }
   ],
   "pending_count": 24,
@@ -474,7 +484,7 @@
   ],
   [
    "12n255",
-   "f"
+   "k"
   ],
   [
    "12n371",
@@ -494,7 +504,7 @@
   ],
   [
    "12n764",
-   "f"
+   "k"
   ],
   [
    "12n775",
@@ -522,11 +532,11 @@
   ],
   [
    "13a127",
-   "k"
+   "f"
   ],
   [
    "13a274",
-   "k"
+   "f"
   ],
   [
    "13a281",
@@ -1330,6 +1340,11 @@
  },
  "recent_commits": [
   {
+   "h": "3da8424",
+   "t": 1797582746,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "68a1d3a",
    "t": 1797582711,
    "s": "leancert: named all-96 theorem + Lake project (v4.33.1) for isitsolved receipt; paper Lean"
@@ -1372,11 +1387,6 @@
   {
    "h": "3ce012f",
    "t": 1797580821,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "1d16739",
-   "t": 1797580499,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
