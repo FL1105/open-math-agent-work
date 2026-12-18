@@ -1,5 +1,5 @@
 {
- "generated_at": 1797602795,
+ "generated_at": 1797603116,
  "certified": 99,
  "target": 225,
  "open_remaining": 77,
@@ -18,21 +18,36 @@
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 61,
+  "processed": 64,
   "hits_this_pass": 3
  },
  "pass": {
   "level": "60000 12",
   "total_open": 77,
-  "processed": 61,
+  "processed": 64,
   "found": 3,
   "in_flight": [
-   "13n4290",
-   "13n4177",
+   "13n4468",
+   "13n4358",
    "13n4450",
-   "13n4260"
+   "13n4452"
   ],
   "recent": [
+   {
+    "k": "13n4260",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13n4290",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13n4177",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13n4238",
     "f": false,
@@ -147,28 +162,10 @@
     "k": "13n1244",
     "f": false,
     "s": 300
-   },
-   {
-    "k": "13n869",
-    "f": false,
-    "s": 300
-   },
-   {
-    "k": "13n903",
-    "f": false,
-    "s": 300
-   },
-   {
-    "k": "13n736",
-    "f": false,
-    "s": 300
    }
   ],
-  "pending_count": 19,
+  "pending_count": 16,
   "pending_sample": [
-   "13n4177",
-   "13n4260",
-   "13n4290",
    "13n4358",
    "13n4450",
    "13n4452",
@@ -273,6 +270,11 @@
   "hits": 0,
   "in_flight": "13n4495",
   "recent": [
+   {
+    "k": "13n352",
+    "f": false,
+    "s": 425
+   },
    {
     "k": "13n295",
     "f": false,
@@ -397,11 +399,6 @@
     "k": "13a3055",
     "f": false,
     "s": 372
-   },
-   {
-    "k": "13a3051",
-    "f": false,
-    "s": 413
    }
   ],
   "pending_count": 24,
@@ -1153,7 +1150,7 @@
   ],
   [
    "13n4177",
-   "f"
+   "k"
   ],
   [
    "13n4192",
@@ -1169,7 +1166,7 @@
   ],
   [
    "13n4260",
-   "f"
+   "k"
   ],
   [
    "13n4283",
@@ -1177,7 +1174,7 @@
   ],
   [
    "13n4290",
-   "f"
+   "k"
   ],
   [
    "13n4323",
@@ -1189,7 +1186,7 @@
   ],
   [
    "13n4358",
-   "k"
+   "f"
   ],
   [
    "13n4371",
@@ -1217,7 +1214,7 @@
   ],
   [
    "13n4452",
-   "k"
+   "f"
   ],
   [
    "13n4454",
@@ -1229,7 +1226,7 @@
   ],
   [
    "13n4468",
-   "k"
+   "f"
   ],
   [
    "13n4478",
@@ -1401,6 +1398,11 @@
  },
  "recent_commits": [
   {
+   "h": "b905838",
+   "t": 1797602799,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "39683cb",
    "t": 1797602482,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1444,11 +1446,6 @@
    "h": "1a60b4c",
    "t": 1797599915,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "e093fb9",
-   "t": 1797599782,
-   "s": "knots: auto-harvest certs; topo +[knot-13n1350] (now 99 certified)"
   }
  ],
  "history": [
