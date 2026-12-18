@@ -207,3 +207,12 @@ Consequences:
   infrastructure (V_m, V₀, φ, ν⁺ from CFK^∞). It still writes nothing; it only computes.
 - No certificate, db field, or site record is changed by this finding (it settles nothing). The
   topological and smooth γ₄=1 search continues unchanged on all open knots.
+
+### Improvement backlog (hourly scan, 2026-12-18) — ideas, not yet implemented
+- [smooth, high value] band_slice near-miss logging: when a nonorientable band gives J with Δ_J=1
+  but ribbon is unconfirmed, append J's PD + band data to smooth_nearmiss.jsonl. Lets a focused
+  ribbon search (symmetric-union / fusion-number-1 presentations) target only those J. Pure logging,
+  zero risk to verification. Worth doing next cycle if band_slice exposes the J candidate cleanly.
+- [topo throughput] rank open knots by "closest miss" (best band genus / smallest |Δ_J|−1 reached so
+  far) and bias compute toward near-certifiable knots instead of pure round-robin. Needs a small
+  instrumentation field in topo_escalate output; search-only, no verification change.
