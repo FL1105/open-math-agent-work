@@ -177,13 +177,18 @@ commit_dashboard() {
   python3 "$CD/search/build_db.py" >/dev/null 2>&1
   python3 "$CD/search/gen_paper.py" >/dev/null 2>&1
   python3 "$CD/search/gen_checklist.py" >/dev/null 2>&1
+  # keep the Lean kernel artifacts in step with the live registry: AllCerts.lean (topo Δ_J=1
+  # partners) + SmoothCerts.lean (smooth cert partners, det an odd square). Regenerated from
+  # certificates.json so a new smooth hit is instantly kernel-checkable (lake build / receipt).
+  python3 -c "import sys;sys.path.insert(0,'$CD/leancert');import emit_alex;emit_alex.emit_all_certs('$CD/certificates.json','$CD/leancert/AllCerts.lean');emit_alex.emit_all_smooth_certs('$CD/certificates.json','$CD/leancert/SmoothCerts.lean')" >/dev/null 2>&1
   git -C "$REPO" add isitsolved/knots-4-manifolds/dashboard_data.json isitsolved/knots-4-manifolds/heilbronn_data.json \
       isitsolved/knots-4-manifolds/knots_db.json isitsolved/knots-4-manifolds/PAPER.md \
       isitsolved/knots-4-manifolds/CHECKLIST.md isitsolved/knots-4-manifolds/crossverify.json \
       isitsolved/knots-4-manifolds/ladders_data.json isitsolved/knots-4-manifolds/ladders.html \
-      isitsolved/knots-4-manifolds/search_status.json >/dev/null 2>&1
+      isitsolved/knots-4-manifolds/search_status.json \
+      isitsolved/knots-4-manifolds/leancert/AllCerts.lean isitsolved/knots-4-manifolds/leancert/SmoothCerts.lean >/dev/null 2>&1
   git -C "$REPO" diff --cached --quiet && return
-  if ! sh "$SS" "$CD/dashboard_data.json" "$CD/heilbronn_data.json" "$CD/knots_db.json" "$CD/PAPER.md" "$CD/CHECKLIST.md" "$CD/crossverify.json" "$CD/ladders_data.json" "$CD/ladders.html" "$CD/search_status.json" >/dev/null 2>&1; then
+  if ! sh "$SS" "$CD/dashboard_data.json" "$CD/heilbronn_data.json" "$CD/knots_db.json" "$CD/PAPER.md" "$CD/CHECKLIST.md" "$CD/crossverify.json" "$CD/ladders_data.json" "$CD/ladders.html" "$CD/search_status.json" "$CD/leancert/AllCerts.lean" "$CD/leancert/SmoothCerts.lean" >/dev/null 2>&1; then
     echo "dashboard secret-scan failed; skip" >> "$K/auto_driver.log"; git -C "$REPO" reset >/dev/null 2>&1; return
   fi
   git -C "$REPO" commit -q -m "docs+dashboard: refresh live data, DB, paper, checklist" >/dev/null 2>&1

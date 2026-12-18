@@ -1,8 +1,14 @@
 name = "knotcert"
-defaultTargets = ["KnotAlex", "AllCerts"]
+defaultTargets = ["KnotAlex", "AllCerts", "KnotSmooth", "SmoothCerts"]
 
 [[lean_lib]]
 name = "KnotAlex"
 
 [[lean_lib]]
 name = "AllCerts"
+
+[[lean_lib]]
+name = "KnotSmooth"
+
+[[lean_lib]]
+name = "SmoothCerts"
