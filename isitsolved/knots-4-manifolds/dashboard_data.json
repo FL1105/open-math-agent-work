@@ -1,5 +1,5 @@
 {
- "generated_at": 1797629328,
+ "generated_at": 1797629648,
  "certified": 99,
  "target": 225,
  "open_remaining": 77,
@@ -1389,6 +1389,11 @@
  },
  "recent_commits": [
   {
+   "h": "023da14",
+   "t": 1797629331,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "a301efb",
    "t": 1797629094,
    "s": "leancert: pre-build kernel-checked SMOOTH gamma_4=1 checker (KnotSmooth)"
@@ -1431,11 +1436,6 @@
   {
    "h": "4bd7d77",
    "t": 1797626880,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "31013e8",
-   "t": 1797626559,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
