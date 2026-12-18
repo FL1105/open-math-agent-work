@@ -1,5 +1,5 @@
 {
- "generated_at": 1797601835,
+ "generated_at": 1797602157,
  "certified": 99,
  "target": 225,
  "open_remaining": 77,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 55,
+  "processed": 57,
   "hits_this_pass": 3
  },
  "pass": {
   "level": "60000 12",
   "total_open": 77,
-  "processed": 55,
+  "processed": 57,
   "found": 3,
   "in_flight": [
    "13n4148",
    "13n4093",
-   "13n4104",
-   "13n3958"
+   "13n4238",
+   "13n4134"
   ],
   "recent": [
+   {
+    "k": "13n4104",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13n3958",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13n4062",
     "f": false,
@@ -152,23 +162,11 @@
     "k": "13n205",
     "f": false,
     "s": 300
-   },
-   {
-    "k": "13n256",
-    "f": false,
-    "s": 300
-   },
-   {
-    "k": "13a4523",
-    "f": false,
-    "s": 300
    }
   ],
-  "pending_count": 25,
+  "pending_count": 23,
   "pending_sample": [
-   "13n3958",
    "13n4093",
-   "13n4104",
    "13n4134",
    "13n4148",
    "13n4177",
@@ -279,6 +277,11 @@
   "hits": 0,
   "in_flight": "13n4495",
   "recent": [
+   {
+    "k": "13n256",
+    "f": false,
+    "s": 557
+   },
    {
     "k": "13n205",
     "f": false,
@@ -403,11 +406,6 @@
     "k": "13a3050",
     "f": false,
     "s": 307
-   },
-   {
-    "k": "13a2575",
-    "f": false,
-    "s": 441
    }
   ],
   "pending_count": 24,
@@ -1115,7 +1113,7 @@
   ],
   [
    "13n3958",
-   "f"
+   "k"
   ],
   [
    "13n3981",
@@ -1143,7 +1141,7 @@
   ],
   [
    "13n4104",
-   "f"
+   "k"
   ],
   [
    "13n4117",
@@ -1151,7 +1149,7 @@
   ],
   [
    "13n4134",
-   "k"
+   "f"
   ],
   [
    "13n4148",
@@ -1171,7 +1169,7 @@
   ],
   [
    "13n4238",
-   "k"
+   "f"
   ],
   [
    "13n4260",
@@ -1407,6 +1405,11 @@
  },
  "recent_commits": [
   {
+   "h": "d899830",
+   "t": 1797601839,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "f24e64b",
    "t": 1797601520,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1449,11 +1452,6 @@
   {
    "h": "f2d6b82",
    "t": 1797599115,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "2fe32e5",
-   "t": 1797598795,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
