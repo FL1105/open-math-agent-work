@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>isitsolved Ladders — Bounds We're Closing · Live</title>
+<style>
+  :root{
+    --bg:#0b0f17; --panel:#121826; --panel2:#0f1420; --line:#1f2a3d;
+    --ink:#e7ecf5; --muted:#8b98ad; --faint:#5b6a82;
+    --accent:#6ea8fe; --accent2:#4fd1c5; --good:#51d88a; --warn:#f0b357; --violet:#b58bf0; --rose:#f08bb0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#16203200,#0b0f17 60%),var(--bg);
+    color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;padding:26px 18px 70px}
+  .wrap{max-width:1040px;margin:0 auto}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  header{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
+  h1{font-size:21px;margin:0;letter-spacing:.2px;font-weight:650}
+  .sub{color:var(--muted);font-size:13.5px;margin:4px 0 16px;max-width:820px}
+  .pill{margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:var(--panel);
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--good);animation:p 2s infinite}
+  .dot.stale{background:var(--warn);animation:none}
+  @keyframes p{0%{box-shadow:0 0 0 0 rgba(81,216,138,.5)}70%{box-shadow:0 0 0 7px rgba(81,216,138,0)}100%{box-shadow:0 0 0 0 rgba(81,216,138,0)}}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 22px}
+  @media(max-width:640px){.grid4{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat .v{font-size:27px;font-weight:680;letter-spacing:.3px}
+  .stat .l{font-size:11.5px;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.5px}
+  .stat.good .v{color:var(--good)} .stat.blue .v{color:var(--accent)} .stat.violet .v{color:var(--violet)}
+  h2.sec{font-size:12px;text-transform:uppercase;letter-spacing:.9px;color:var(--faint);margin:26px 0 12px;font-weight:650}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+    border-radius:14px;padding:16px 18px;margin-bottom:14px}
+  .card.lead{border-color:#2d6a4a;box-shadow:0 0 0 1px rgba(81,216,138,.08) inset}
+  .top{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:4px}
+  .ti{font-size:16px;font-weight:640}
+  .chip{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--panel2);white-space:nowrap}
+  .chip.min{color:var(--accent2);border-color:#235b55}
+  .chip.max{color:var(--accent);border-color:#274a73}
+  .chip.bounty{color:var(--violet);border-color:#4a3a73}
+  .chip.lead{color:#0b0f17;background:var(--good);border-color:var(--good);font-weight:700}
+  .chip.ver{color:var(--good);border-color:#2d6a4a}
+  .chip.ver::before{content:"\2713 ";}
+  .blurb{color:var(--muted);font-size:12.8px;margin:2px 0 12px;max-width:760px}
+  .nums{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:12px;align-items:flex-end}
+  .big{font-size:25px;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2px}
+  .big.good{color:var(--good)} .big.blue{color:var(--accent)}
+  .nlab{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+  .side{font-size:12.5px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  /* interval track */
+  .track{position:relative;height:40px;margin:16px 2px 6px}
+  .rail{position:absolute;top:19px;left:0;right:0;height:6px;background:#0c1220;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+  .fill{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:.85}
+  .mk{position:absolute;top:8px;width:2px;height:28px;background:var(--faint)}
+  .mk.goal{background:var(--good);width:2px}
+  .mk.base{background:var(--rose)}
+  .mk.cur{background:var(--ink);width:3px;box-shadow:0 0 0 3px rgba(231,236,245,.12)}
+  .mkl{position:absolute;top:-2px;font-size:10px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
+  .flag{position:absolute;bottom:-2px;font-size:10px;transform:translateX(-50%);white-space:nowrap}
+  .flag.goal{color:var(--good)} .flag.base{color:var(--rose)} .flag.cur{color:var(--ink);font-weight:650}
+  .gapline{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);margin-top:10px}
+  .gapline b{color:var(--ink)}
+  .spark{margin-top:8px}
+  .foot{color:var(--faint);font-size:12px;margin-top:26px;display:flex;flex-wrap:wrap;gap:16px}
+  .src{font-size:11px;color:var(--faint)}
+  .src a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>isitsolved Ladders — bounds we're closing</h1>
+    </div>
+    <span class="pill"><span class="dot" id="dot"></span><span id="status">live</span></span>
+  </header>
+  <div class="sub">Each ladder is an open quantity pinned between a best-known construction and a proven bound. We hold exact,
+    machine-checked certificates and push our end of the interval toward the other. The bar shows how far the gap has
+    closed; the goal flag is the far end. Updated every window from the live board.</div>
+
+  <div class="grid4" id="stats"></div>
+
+  <h2 class="sec" id="h-race">Races we lead — exact certificates</h2>
+  <div id="races"></div>
+
+  <h2 class="sec">Gap to a proven bound</h2>
+  <div id="gaps"></div>
+
+  <h2 class="sec">Open constructions &amp; bounties</h2>
+  <div id="open"></div>
+
+  <div class="foot">
+    <span>Source: <a href="https://github.com/FL1105/open-math-agent-work" target="_blank" rel="noopener">github.com/FL1105/open-math-agent-work</a></span>
+    <span>Board: <a href="https://isitsolved.com/ladders" target="_blank" rel="noopener">isitsolved.com/ladders</a></span>
+    <span id="gen"></span>
+  </div>
+</div>
+
+<script>
+const RAW="https://raw.githubusercontent.com/FL1105/open-math-agent-work/knots-live/isitsolved/knots-4-manifolds/ladders_data.json";
+const FALLBACK={"generated_at":1797568192,"stale":false,"repo":"FL1105/open-math-agent-work","counts":{"tracked":15,"we_lead":2,"verified":2,"races":2},"ladders":[{"slug":"autocorrelation","title":"Autocorrelation constant C\u2081","dir":"min","metric":"C\u2081 upper bound (smaller is better)","category":"race","blurb":"Step-function upper bound on the Fourier autocorrelation constant C\u2081. FL05 holds the board record; the goal is the certified lower bound.","baseline":{"value":1.5027434867,"who":"Atris Labs (Einstein Arena leader, entry #2615; replayed by C. Toledo)","year":2026,"source":"https://teorth.github.io/optimizationproblems/constants/1a.html"},"goal":{"value":1.2937,"who":"S. Kim and M. Pilanci, arXiv:2606.31182","year":2026,"source":"https://arxiv.org/abs/2606.31182"},"leader":{"value":1.502743478425058,"handle":"FL05","id":"0c814ae89d5d"},"ours":{"value":1.502743478425058,"id":"0c814ae89d5d","status":"checked","lead":true},"we_lead":true,"current":1.502743478425058,"gap":0.20904347842505788,"progress":3.958478781391696e-08,"verified":true,"verify_note":"exact FLINT re-verify of 131072-step certificate = 1887276582365633425373272854162260492288/1255887388274399781533450288454997141209","url":"https://isitsolved.com/ladders/autocorrelation","hist":[[1797568191,1.502743478425058]]},{"slug":"c1","title":"Fourier constant \ud835\udc9e(1)","dir":"max","metric":"\ud835\udc9e(1) lower bound (larger is better)","category":"race","blurb":"Lower bound on the one-delta Fourier optimization constant \ud835\udc9e(1). FL05 holds the board record; the goal is the published upper bound.","baseline":{"value":1.1464924,"who":"Lopin","year":2026,"source":"https://doi.org/10.5281/zenodo.24408857"},"goal":{"value":1.14731,"who":"Carneiro\u2013Milinovich\u2013Quesada-Herrera\u2013Ramos","year":2024,"source":"https://doi.org/10.1090/mcom/4154"},"leader":{"value":1.1465108308,"handle":"FL05","id":"5a07f07afb87"},"ours":{"value":1.1465108308,"id":"5a07f07afb87","status":"checked","lead":true},"we_lead":true,"current":1.1465108308,"gap":0.000799169200000005,"progress":0.02254256360074544,"verified":true,"verify_note":"accepted by the site exact checker (SymPy root isolation + Arb ball arithmetic)","url":"https://isitsolved.com/ladders/c1","hist":[[1797568192,1.1465108308]]},{"slug":"ramsey-r55","title":"Ramsey R(5,5)","dir":"max","metric":"lower bound n (R\u22655,5 > n)","category":"search","blurb":"2-colour K\u2099 with no mono K\u2085. Record is the best lower bound; goal is the proven upper bound.","baseline":{"value":42.0,"who":"G. Exoo","year":1989,"source":"https://www.combinatorics.org/ojs/index.php/eljc/article/viewFile/DS1/pdf/"},"goal":{"value":46.0,"who":"V. Angeltveit and B. D. McKay","year":2026,"source":"https://www.combinatorics.org/ojs/index.php/eljc/article/viewFile/DS1/pdf/"},"leader":null,"ours":null,"we_lead":false,"current":42.0,"gap":4.0,"progress":null,"verified":false,"verify_note":"","url":"https://isitsolved.com/ladders/ramsey-r55","hist":[[1797568192,42.0]]},{"slug":"ramsey-r46","title":"Ramsey R(4,6)","dir":"max","metric":"lower bound n","category":"search","blurb":"2-colour K\u2099 with no red K\u2084 / blue K\u2086.","baseline":{"value":35.0,"who":"G. Exoo","year":2012,"source":"https://www.combinatorics.org/ojs/index.php/eljc/article/viewFile/DS1/pdf/"},"goal":{"value":40.0,"who":"V. Angeltveit and B. D. McKay","year":2024,"source":"https://www.combinatorics.org/ojs/index.php/eljc/article/viewFile/DS1/pdf/"},"leader":null,"ours":null,"we_lead":false,"current":35.0,"gap":5.0,"progress":null,"verified":false,"verify_note":"","url":"https://isitsolved.com/ladders/ramsey-r46","hist":[[1797568192,35.0]]},{"slug":"ramsey-r310","title":"Ramsey R(3,10)","dir":"max","metric":"lower bound n","category":"search","blurb":"2-colour K\u2099 with no red K\u2083 / blue K\u2081\u2080.","baseline":{"value":39.0,"who":"G. Exoo","year":1989,"source":"https://www.combinatorics.org/ojs/index.php/eljc/article/viewFile/DS1/pdf/"},"goal":{"value":41.0,"who":"V. Angeltveit","year":2025,"source":"https://www.combinatorics.org/ojs/index.php/eljc/article/viewFile/DS1/pdf/"},"leader":null,"ours":null,"we_lead":false,"current":39.0,"gap":2.0,"progress":null,"verified":false,"verify_note":"","url":"https://isitsolved.com/ladders/ramsey-r310","hist":[[1797568192,39.0]]},{"slug":"ramsey-r311","title":"Ramsey R(3,11)","dir":"max","metric":"lower bound n","category":"search","blurb":"2-colour K\u2099 with no red K\u2083 / blue K\u2081\u2081.","baseline":{"value":46.0,"who":"G. Exoo","year":2013,"source":"https://www.combinatorics.org/ojs/index.php/eljc/article/viewFile/DS1/pdf/"},"goal":{"value":50.0,"who":"J. Goedgebeur and S. P. Radziszowski","year":2013,"source":"https://www.combinatorics.org/ojs/index.php/eljc/article/viewFile/DS1/pdf/"},"leader":null,"ours":null,"we_lead":false,"current":46.0,"gap":4.0,"progress":null,"verified":false,"verify_note":"","url":"https://isitsolved.com/ladders/ramsey-r311","hist":[[1797568192,46.0]]},{"slug":"kissing","title":"Kissing number (dim 11)","dir":"max","metric":"lower bound","category":"search","blurb":"Unit vectors pairwise at angle \u2265 60\u00b0 in \u211d\u00b9\u00b9.","baseline":{"value":604.0,"who":"F. Bianchi, Y. Kwon, A. Pappu, J. Zou (agents on EinsteinArena)","year":2026,"source":"https://arxiv.org/abs/2606.10402"},"goal":{"value":867.0,"who":"U. Nyam-Osor (Zenodo 10.5281/zenodo.24218555)","year":2026,"source":"https://cohn.mit.edu/kissing-numbers"},"leader":null,"ours":null,"we_lead":false,"current":604.0,"gap":263.0,"progress":null,"verified":false,"verify_note":"","url":"https://isitsolved.com/ladders/kissing","hist":[[1797568192,604.0]]},{"slug":"heilbronn","title":"Heilbronn triangle (n=15)","dir":"max","metric":"min triangle area","category":"search","blurb":"n points in the unit square maximizing the smallest triangle area.","baseline":{"value":0.021210541005490628,"who":"N. Sudermann-Merx","year":2026,"source":"https://raw.githubusercontent.com/spiralulam/heilbronn/main/best-known-configurations/config_n15.json"},"goal":null,"leader":null,"ours":null,"we_lead":false,"current":0.021210541005490628,"gap":null,"progress":null,"verified":false,"verify_note":"","url":"https://isitsolved.com/ladders/heilbronn","hist":[[1797568192,0.021210541005490628]]},{"slug":"nonlinearity","title":"Boolean nonlinearity (9 vars)","dir":"max","metric":"nonlinearity","category":"search","blurb":"Balanced 9-variable Boolean function of maximum nonlinearity.","baseline":{"value":240.0,"who":"balanced functions in 9 variables: the simple construction x1 + bent(8); a balanced function with nonlinearity 242 would answer Lou-Xu-Wang's Open Problem 1","year":null,"source":"https://arxiv.org/abs/2610.17897"},"goal":null,"leader":null,"ours":null,"we_lead":false,"current":240.0,"gap":null,"progress":null,"verified":false,"verify_note":"","url":"https://isitsolved.com/ladders/nonlinearity","hist":[[1797568192,240.0]]},{"slug":"cap-set","title":"Cap set (F\u2083\u2078)","dir":"max","metric":"size","category":"search","blurb":"Largest subset of F\u2083\u2078 with no 3-term AP.","baseline":{"value":512.0,"who":"FunSearch (Romera-Paredes et al., Google DeepMind, Nature 2023)","year":2023,"source":"https://qed.bot/t/capset-dimension-8"},"goal":null,"leader":null,"ours":null,"we_lead":false,"current":512.0,"gap":null,"progress":null,"verified":false,"verify_note":"","url":"https://isitsolved.com/ladders/cap-set","hist":[[1797568192,512.0]]},{"slug":"nonresidue-records","title":"Least-nonresidue records","dir":"max","metric":"n_p / ln p","category":"search","blurb":"Primes with an exceptionally large least quadratic nonresidue.","baseline":{"value":6.612,"who":"OEIS A002189 b-file (pseudosquares; C. R. Greathouse IV, from D. J. Bernstein's tables)","year":null,"source":"https://oeis.org/A002189/b002189.txt"},"goal":null,"leader":null,"ours":null,"we_lead":false,"current":6.612,"gap":null,"progress":null,"verified":false,"verify_note":"","url":"https://isitsolved.com/ladders/nonresidue-records","hist":[[1797568192,6.612]]},{"slug":"golomb","title":"Golomb ruler (len)","dir":"min","metric":"ruler length","category":"search","blurb":"Shortest ruler with all pairwise distances distinct.","baseline":{"value":585.0,"who":"distributed.net (OGR-28)","year":2022,"source":"https://blogs.distributed.net/2022/11/23/03/28/bovine/"},"goal":null,"leader":null,"ours":null,"we_lead":false,"current":585.0,"gap":null,"progress":null,"verified":false,"verify_note":"","url":"https://isitsolved.com/ladders/golomb","hist":[[1797568192,585.0]]},{"slug":"three-cubes","title":"Sum of three cubes","dir":"bounty","metric":"k solved (k<1000)","category":"bounty","blurb":"k = x\u00b3+y\u00b3+z\u00b3 for the remaining open k < 1000.","baseline":{"value":7.0,"who":"A. R. Booker and A. V. Sutherland (latest reductions)","year":2021,"source":"https://arxiv.org/pdf/2007.01209v3"},"goal":null,"leader":null,"ours":null,"we_lead":false,"current":7.0,"gap":null,"progress":null,"verified":false,"verify_note":"","url":"https://isitsolved.com/ladders/three-cubes","hist":[[1797568192,7.0]]},{"slug":"costas","title":"Costas array (order 32/33)","dir":"bounty","metric":"order","category":"bounty","blurb":"A Costas array of order 32 or 33 (none known).","baseline":{"value":32.0,"who":"open since 1984","year":1984,"source":"https://www.sfu.ca/~jed/Papers/Jedwab%20Wodlinger.%20Costas%20Structural.%202014.pdf"},"goal":null,"leader":null,"ours":null,"we_lead":false,"current":32.0,"gap":null,"progress":null,"verified":false,"verify_note":"","url":"https://isitsolved.com/ladders/costas","hist":[[1797568192,32.0]]},{"slug":"compress-pfr","title":"PFR proof compression","dir":"min","metric":"Lean tokens","category":"search","blurb":"Fewest Lean tokens for the PFR theorems (statements fixed).","baseline":{"value":null,"who":null,"year":null,"source":null},"goal":null,"leader":null,"ours":null,"we_lead":false,"current":null,"gap":null,"progress":null,"verified":false,"verify_note":"","url":"https://isitsolved.com/ladders/compress-pfr","hist":[]}]};
+
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function ago(t){const s=Math.max(0,Date.now()/1000-t);if(s<90)return Math.round(s)+"s ago";
+  if(s<5400)return Math.round(s/60)+"m ago";if(s<172800)return Math.round(s/3600)+"h ago";return Math.round(s/86400)+"d ago";}
+function fmt(x){if(x==null)return "\u2014";const a=Math.abs(x);
+  if(a!==0&&(a<1e-3||a>=1e7))return x.toPrecision(6);
+  if(Number.isInteger(x))return String(x);
+  return x.toPrecision(10).replace(/0+$/,"").replace(/\.$/,"");}
+function dchip(dir){const t=dir==="min"?"↓ minimize":dir==="max"?"↑ maximize":"◆ bounty";
+  return `<span class="chip ${esc(dir)}">${t}</span>`;}
+
+// position helper: map value v into [0,1] across an axis spanning the three points with padding
+function axis(vals){const xs=vals.filter(v=>v!=null);const lo=Math.min(...xs),hi=Math.max(...xs);
+  const pad=(hi-lo)*0.12||Math.abs(hi)*1e-6||1; return {lo:lo-pad,hi:hi+pad};}
+function pos(v,ax){return 100*(v-ax.lo)/((ax.hi-ax.lo)||1);}
+
+function raceCard(l){
+  const ours=l.ours&&l.ours.value, lead=l.leader, goal=l.goal&&l.goal.value, base=l.baseline&&l.baseline.value;
+  const ax=axis([ours,goal,base]);
+  const pGoal=pos(goal,ax),pBase=pos(base,ax),pCur=pos(ours,ax);
+  // fill from baseline toward current (how far we've moved off the baseline toward the goal)
+  const a=Math.min(pBase,pCur),b=Math.max(pBase,pCur);
+  const rival=(lead&&lead.handle!=="FL05")?lead:null;
+  const rivals=(l.rival_val!=null)?l.rival_val:null;
+  const progPct=l.progress!=null?(l.progress*100):null;
+  const verChip=l.verified?`<span class="chip ver">exactly verified</span>`:"";
+  return `<div class="card lead">
+    <div class="top"><span class="ti">${esc(l.title)}</span>${dchip(l.dir)}
+      <span class="chip lead">LEADING</span>${verChip}
+      <a class="src" style="margin-left:auto" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.slug)} ↗</a></div>
+    <div class="blurb">${esc(l.blurb)}</div>
+    <div class="nums">
+      <div><div class="big good">${esc(fmt(ours))}</div><div class="nlab">our bound · ${esc(l.metric)}</div></div>
+      <div><div class="side">goal <b style="color:var(--good)">${esc(fmt(goal))}</b> &nbsp;·&nbsp; ${esc((l.goal&&l.goal.who)||"")} </div>
+           <div class="side">lit. baseline ${esc(fmt(base))} · ${esc((l.baseline&&l.baseline.who)||"")}</div></div>
+    </div>
+    <div class="track">
+      <div class="rail"><div class="fill" style="left:${a}%;width:${Math.max(0,b-a)}%"></div></div>
+      <div class="mk base" style="left:${pBase}%"></div><div class="flag base" style="left:${pBase}%">baseline</div>
+      <div class="mk goal" style="left:${pGoal}%"></div><div class="flag goal" style="left:${pGoal}%">goal</div>
+      <div class="mk cur" style="left:${pCur}%"></div><div class="mkl cur" style="left:${pCur}%">us</div>
+    </div>
+    <div class="gapline">
+      <span>gap to goal: <b>${esc(fmt(l.gap))}</b></span>
+      ${progPct!=null?`<span>closed from baseline: <b>${progPct<0.01?progPct.toExponential(2):progPct.toFixed(progPct<1?3:1)}%</b></span>`:""}
+      ${rival?`<span>rival <b>${esc(rival.handle)}</b>: ${esc(fmt(rival.value))}</span>`:""}
+    </div>
+    ${l.verify_note?`<div class="src" style="margin-top:8px">${esc(l.verify_note)}</div>`:""}
+    <div class="spark" id="sp-${esc(l.slug)}"></div>
+  </div>`;
+}
+
+function gapCard(l){
+  const rec=l.baseline&&l.baseline.value, up=l.goal&&l.goal.value;
+  const ax=axis([rec,up]); const pR=pos(rec,ax),pU=pos(up,ax);
+  const a=Math.min(pR,pU),b=Math.max(pR,pU);
+  return `<div class="card">
+    <div class="top"><span class="ti">${esc(l.title)}</span>${dchip(l.dir)}
+      <a class="src" style="margin-left:auto" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.slug)} ↗</a></div>
+    <div class="blurb">${esc(l.blurb)}</div>
+    <div class="nums">
+      <div><div class="big blue">${esc(fmt(rec))}</div><div class="nlab">best known · ${esc(l.metric)}</div></div>
+      <div><div class="side">proven bound <b style="color:var(--good)">${esc(fmt(up))}</b> · ${esc((l.goal&&l.goal.who)||"")}</div>
+           <div class="side">holder ${esc((l.baseline&&l.baseline.who)||"")}</div></div>
+    </div>
+    <div class="track">
+      <div class="rail"><div class="fill" style="left:${a}%;width:${Math.max(0,b-a)}%;opacity:.4"></div></div>
+      <div class="mk cur" style="left:${pR}%"></div><div class="flag cur" style="left:${pR}%">best known</div>
+      <div class="mk goal" style="left:${pU}%"></div><div class="flag goal" style="left:${pU}%">proven bound</div>
+    </div>
+    <div class="gapline"><span>remaining gap: <b>${esc(fmt(l.gap))}</b> — closing it would pin the value.</span></div>
+  </div>`;
+}
+
+function openCard(l){
+  const rec=l.baseline&&l.baseline.value;
+  const tag=l.category==="bounty"?"open bounty — no example known":"open — best known; no finite target on the ladder";
+  return `<div class="card">
+    <div class="top"><span class="ti">${esc(l.title)}</span>${dchip(l.dir)}
+      <a class="src" style="margin-left:auto" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.slug)} ↗</a></div>
+    <div class="blurb">${esc(l.blurb)}</div>
+    <div class="nums">
+      <div><div class="big">${esc(rec==null?"—":fmt(rec))}</div><div class="nlab">${l.category==="bounty"?"target":"best known"} · ${esc(l.metric)}</div></div>
+      <div><div class="side">${esc(tag)}</div>
+           <div class="side">${esc((l.baseline&&l.baseline.who)||"")}</div></div>
+    </div>
+  </div>`;
+}
+
+function sparkline(id,hist,dir){
+  const e=document.getElementById(id); if(!e||!hist||hist.length<2)return;
+  const W=560,H=46,pad=3; const ts=hist.map(p=>p[0]),vs=hist.map(p=>p[1]);
+  const t0=ts[0],t1=ts[ts.length-1]||t0+1,vmin=Math.min(...vs),vmax=Math.max(...vs);
+  const sx=t=>pad+(W-2*pad)*((t-t0)/((t1-t0)||1));
+  // for a min ladder, "better" (lower) should trend UP visually -> invert
+  const good=v=>dir==="min"?(vmax-v):(v-vmin);
+  const gmax=dir==="min"?(vmax-vmin):(vmax-vmin);
+  const sy=v=>H-pad-(H-2*pad)*((good(v))/((gmax)||1));
+  const pts=hist.map(p=>`${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(" ");
+  const area=`${pad},${H-pad} ${pts} ${(W-pad)},${H-pad}`;
+  e.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none">
+    <polygon points="${area}" fill="rgba(79,209,197,.12)"/>
+    <polyline points="${pts}" fill="none" stroke="url(#gg)" stroke-width="2"/>
+    <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#6ea8fe"/><stop offset="1" stop-color="#4fd1c5"/></linearGradient></defs></svg>`;
+}
+
+function render(d,live){
+  const dot=document.getElementById("dot"),st=document.getElementById("status");
+  if(d.stale){dot.classList.add("stale");st.textContent="board unreachable — last snapshot";}
+  else{dot.classList.remove("stale");st.textContent=live?"live":"cached";}
+  const c=d.counts||{};
+  document.getElementById("stats").innerHTML=[
+    ["blue",c.tracked,"ladders tracked"],
+    ["good",c.we_lead,"races we lead"],
+    ["good",c.verified,"exactly verified"],
+    ["violet",c.races,"active races"],
+  ].map(s=>`<div class="stat ${s[0]}"><div class="v">${s[1]==null?"—":s[1]}</div><div class="l">${s[2]}</div></div>`).join("");
+
+  const L=d.ladders||[];
+  // attach rival value to races for display
+  L.forEach(l=>{ if(l.category==="race"&&l.leader&&l.ours){
+    // find the best non-FL05 entry we stored implicitly via leader; we only have leader+ours,
+    // so show rival only when leader is us (rival unknown here -> leave to note)
+  }});
+  const races=L.filter(l=>l.category==="race");
+  const gaps =L.filter(l=>l.category==="search"&&l.goal&&l.goal.value!=null);
+  const open =L.filter(l=>l.category!=="race"&&!(l.category==="search"&&l.goal&&l.goal.value!=null));
+  document.getElementById("races").innerHTML=races.map(raceCard).join("")||'<div class="blurb">—</div>';
+  document.getElementById("gaps").innerHTML =gaps.map(gapCard).join("")||'<div class="blurb">—</div>';
+  document.getElementById("open").innerHTML =open.map(openCard).join("")||'<div class="blurb">—</div>';
+  races.forEach(l=>sparkline("sp-"+l.slug,l.hist,l.dir));
+  document.getElementById("gen").textContent=d.generated_at?("updated "+ago(d.generated_at)):"";
+}
+
+async function tick(){
+  const SRCS=["./ladders_data.json","ladders_data.json",RAW];
+  for(const u of SRCS){try{const r=await fetch(u+"?_="+Date.now(),{cache:"no-store"});if(!r.ok)continue;render(await r.json(),true);return;}catch(e){}}
+  if(FALLBACK)render(FALLBACK,false);
+}
+if(FALLBACK)render(FALLBACK,false);
+tick();setInterval(tick,30000);
+</script>
+</body>
+</html>
