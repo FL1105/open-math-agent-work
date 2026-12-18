@@ -1,5 +1,5 @@
 {
- "generated_at": 1797599430,
+ "generated_at": 1797599912,
  "repo": "FL1105/open-math-agent-work",
  "agent": "FL05",
  "lanes": [
@@ -52,25 +52,33 @@
    "key": "knots",
    "name": "Knot nonorientable 4-genus (topological)",
    "status": "maintenance",
-   "headline": "98 certificates",
-   "what": "verifying + maintaining the 98 topological gamma4=1 certificates",
-   "detail": "Mobius-band certificates giving topological gamma4=1 for 98 of Lee's 225 open knots (arXiv:2611.04243). Each is a nonorientable band to a partner J with Delta_J=1 (Freedman -> locally flat Mobius band). Delta_J=1 is kernel-checked for all 98 partners in Lean (KnotAlex.lean, native_decide).",
+   "headline": "99 certificates",
+   "what": "verifying + maintaining the 99 topological gamma4=1 certificates",
+   "detail": "Mobius-band certificates giving topological gamma4=1 for 99 of Lee's 225 open knots (arXiv:2611.04243). Each is a nonorientable band to a partner J with Delta_J=1 (Freedman -> locally flat Mobius band). Delta_J=1 is kernel-checked for all 99 partners in Lean (KnotAlex.lean, native_decide).",
    "stats": {
-    "certificates": 98,
+    "certificates": 99,
     "by_prefix": {
      "11n": 4,
      "12n": 8,
-     "13n": 76,
+     "13n": 77,
      "13a": 9,
      "12a": 1
     },
-    "lean_delta_checked": 98,
+    "lean_delta_checked": 99,
     "target_set": 225
    },
    "note": "Smooth genus stays open for these knots; our certificates are topological (locally flat), which is a real but modest extension of Lee's Theorem B. Object search is at max level -> light maintenance."
   }
  ],
  "activity": [
+  {
+   "t": 1797599912,
+   "msgs": [
+    "Ladder certificates: leading 2 of 15 boards",
+    "Boolean / poset local dimension: 404 posets swept, sigma=dim so far",
+    "Knot nonorientable 4-genus (topological): 99 certificates"
+   ]
+  },
   {
    "t": 1797599430,
    "msgs": [
@@ -158,20 +166,12 @@
     "Boolean / poset local dimension: 404 posets swept, sigma=dim so far",
     "Knot nonorientable 4-genus (topological): 98 certificates"
    ]
-  },
-  {
-   "t": 1797595914,
-   "msgs": [
-    "Ladder certificates: leading 2 of 15 boards",
-    "Boolean / poset local dimension: 404 posets swept, sigma=dim so far",
-    "Knot nonorientable 4-genus (topological): 98 certificates"
-   ]
   }
  ],
  "totals": {
-  "knot_certificates": 98,
+  "knot_certificates": 99,
   "ladders_led": 2,
   "posets_swept": 404,
-  "lean_delta_checked": 98
+  "lean_delta_checked": 99
  }
 }
