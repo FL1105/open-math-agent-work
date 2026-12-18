@@ -1,5 +1,5 @@
 {
- "generated_at": 1797586111,
+ "generated_at": 1797586427,
  "certified": 96,
  "target": 225,
  "open_remaining": 80,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 28,
+  "processed": 30,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "60000 12",
   "total_open": 80,
-  "processed": 28,
+  "processed": 30,
   "found": 0,
   "in_flight": [
-   "13a4523",
-   "13a4693",
+   "13n541",
+   "13n580",
    "13n205",
    "13n256"
   ],
   "recent": [
+   {
+    "k": "13a4523",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13a4693",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13a4031",
     "f": false,
@@ -152,22 +162,10 @@
     "k": "12n208",
     "f": false,
     "s": 300
-   },
-   {
-    "k": "12a884",
-    "f": false,
-    "s": 300
-   },
-   {
-    "k": "12a933",
-    "f": false,
-    "s": 300
    }
   ],
-  "pending_count": 52,
+  "pending_count": 50,
   "pending_sample": [
-   "13a4523",
-   "13a4693",
    "13n205",
    "13n256",
    "13n541",
@@ -213,7 +211,9 @@
    "13n4775",
    "13n4778",
    "13n4799",
-   "13n4848"
+   "13n4848",
+   "13n4852",
+   "13n4886"
   ]
  },
  "groups": {
@@ -762,11 +762,11 @@
   ],
   [
    "13a4523",
-   "f"
+   "k"
   ],
   [
    "13a4693",
-   "f"
+   "k"
   ],
   [
    "13n39",
@@ -814,11 +814,11 @@
   ],
   [
    "13n541",
-   "k"
+   "f"
   ],
   [
    "13n580",
-   "k"
+   "f"
   ],
   [
    "13n667",
@@ -1430,6 +1430,11 @@
  },
  "recent_commits": [
   {
+   "h": "54ffbe0",
+   "t": 1797586114,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "9a8d41c",
    "t": 1797585794,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1473,11 +1478,6 @@
    "h": "6c0f2d5",
    "t": 1797583285,
    "s": "paper: regenerate with Lean receipt cite; ignore ephemeral search activity feed"
-  },
-  {
-   "h": "b055502",
-   "t": 1797583252,
-   "s": "research-log: note untried two-band topological lane idea for the 96-cert plateau"
   }
  ],
  "history": [
