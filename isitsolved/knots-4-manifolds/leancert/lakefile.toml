@@ -1,0 +1,8 @@
+name = "knotcert"
+defaultTargets = ["KnotAlex", "AllCerts"]
+
+[[lean_lib]]
+name = "KnotAlex"
+
+[[lean_lib]]
+name = "AllCerts"

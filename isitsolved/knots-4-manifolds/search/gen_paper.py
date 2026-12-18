@@ -210,6 +210,30 @@ certificates re-verify clean by both independent paths** (0 disagreements over {
 entries). The driver now gates every newly found certificate on *both* paths before recording
 it. The smooth invariants are **not** uniformly zero — that is the subject of §4.
 
+**Kernel-checked verification in Lean.** The decisive algebraic content of each topological
+certificate is a single fact — **Δ_J = 1** — and we check exactly that fact in Lean 4 (core,
+no Mathlib) at the proof-kernel level (`leancert/KnotAlex.lean`). From J's *signed* planar
+diagram (trusted input), the module builds the Alexander matrix over ℤ[t] by Wirtinger + Fox
+calculus (the same convention as `search/alex2.py`, which reproduces known Alexander
+polynomials), then evaluates the deleted-minor determinant `D(t)` at `n` distinct integers by
+exact integer Bareiss elimination. Because every matrix entry is affine in `t`, `deg D ≤ n−1`,
+so agreement with `s·tᵏ` at `n` points *proves* `D(t) = s·tᵏ` (`s = ±1`), i.e. Δ_J normalises
+to 1 — this is a finite, kernel-checkable argument, **not a numerical sample**. The emitter
+`emit_alex.py` turns the live `certificates.json` into `AllCerts.lean`, whose single
+`native_decide` confirms Δ_J = 1 for **all {N}** partners at once (≈4 s; running
+`LEAN_PATH=. lean AllCerts.lean` prints `{N}` then `true`). Kernel-executed unit tests reject
+the trefoil and 6₁ (Δ ≠ 1) and accept the unknot, the **Conway knot** (Δ = 1), and a live
+certificate partner. **Trust boundary (stated explicitly in the Lean source).** Freedman's
+theorem (Δ = 1 ⇒ topologically slice) and its Möbius-band consequence (γ₄^top ≤ 1) are
+research-level 4-manifold topology; they are *not* formalised but declared as named, cited
+`axiom`s (`freedman`, `mobius_of_topslice_partner`), and `native_decide` trusts compiled code
+for the arithmetic rather than re-running it in the kernel. Trusting a Lean-checked certificate
+therefore means trusting: the Lean kernel, the signed-PD input, these two cited axioms, and the
+`native_decide` compiler path — and nothing about SnapPy or the search heuristics. A persistent
+proof-development ledger (`leancert/proof_ledger.json`, driven by `pdh.py`) tracks the open goal
+of upgrading the `native_decide` step to a fully kernel-checked `decide`-style soundness proof
+(a Mathlib `Polynomial` degree/roots argument), with Freedman tracked as a permanent cited axiom.
+
 ## 4. The topological/smooth gap, made precise
 
 The certificates settle γ₄^top = 1 but say nothing smooth, and the data shows exactly why.
