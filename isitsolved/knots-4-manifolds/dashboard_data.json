@@ -1,5 +1,5 @@
 {
- "generated_at": 1797602478,
+ "generated_at": 1797602795,
  "certified": 99,
  "target": 225,
  "open_remaining": 77,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 59,
+  "processed": 61,
   "hits_this_pass": 3
  },
  "pass": {
   "level": "60000 12",
   "total_open": 77,
-  "processed": 59,
+  "processed": 61,
   "found": 3,
   "in_flight": [
    "13n4290",
    "13n4177",
-   "13n4238",
-   "13n4134"
+   "13n4450",
+   "13n4260"
   ],
   "recent": [
+   {
+    "k": "13n4238",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13n4134",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13n4148",
     "f": false,
@@ -152,23 +162,11 @@
     "k": "13n736",
     "f": false,
     "s": 300
-   },
-   {
-    "k": "13n764",
-    "f": false,
-    "s": 301
-   },
-   {
-    "k": "13n541",
-    "f": false,
-    "s": 300
    }
   ],
-  "pending_count": 21,
+  "pending_count": 19,
   "pending_sample": [
-   "13n4134",
    "13n4177",
-   "13n4238",
    "13n4260",
    "13n4290",
    "13n4358",
@@ -275,6 +273,11 @@
   "hits": 0,
   "in_flight": "13n4495",
   "recent": [
+   {
+    "k": "13n295",
+    "f": false,
+    "s": 433
+   },
    {
     "k": "13n256",
     "f": false,
@@ -399,11 +402,6 @@
     "k": "13a3051",
     "f": false,
     "s": 413
-   },
-   {
-    "k": "13a3050",
-    "f": false,
-    "s": 307
    }
   ],
   "pending_count": 24,
@@ -1147,7 +1145,7 @@
   ],
   [
    "13n4134",
-   "f"
+   "k"
   ],
   [
    "13n4148",
@@ -1167,11 +1165,11 @@
   ],
   [
    "13n4238",
-   "f"
+   "k"
   ],
   [
    "13n4260",
-   "k"
+   "f"
   ],
   [
    "13n4283",
@@ -1215,7 +1213,7 @@
   ],
   [
    "13n4450",
-   "k"
+   "f"
   ],
   [
    "13n4452",
@@ -1403,6 +1401,11 @@
  },
  "recent_commits": [
   {
+   "h": "39683cb",
+   "t": 1797602482,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "613de64",
    "t": 1797602161,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1446,11 +1449,6 @@
    "h": "e093fb9",
    "t": 1797599782,
    "s": "knots: auto-harvest certs; topo +[knot-13n1350] (now 99 certified)"
-  },
-  {
-   "h": "b652d7c",
-   "t": 1797599432,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
  "history": [
@@ -1992,6 +1990,10 @@
   },
   {
    "t": 1797599910,
+   "n": 99
+  },
+  {
+   "t": 1797602795,
    "n": 99
   }
  ],
