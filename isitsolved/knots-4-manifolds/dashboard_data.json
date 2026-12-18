@@ -1,5 +1,5 @@
 {
- "generated_at": 1797569214,
+ "generated_at": 1797569529,
  "certified": 96,
  "target": 225,
  "open_remaining": 80,
@@ -18,21 +18,29 @@
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 76,
+  "processed": 78,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "60000 12",
   "total_open": 80,
-  "processed": 76,
+  "processed": 78,
   "found": 0,
   "in_flight": [
-   "13n4852",
-   "13n4886",
    "13n4889",
    "13n5040"
   ],
   "recent": [
+   {
+    "k": "13n4852",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13n4886",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13n4799",
     "f": false,
@@ -152,22 +160,10 @@
     "k": "13n3628",
     "f": false,
     "s": 300
-   },
-   {
-    "k": "13n3455",
-    "f": false,
-    "s": 300
-   },
-   {
-    "k": "13n3449",
-    "f": false,
-    "s": 300
    }
   ],
-  "pending_count": 4,
+  "pending_count": 2,
   "pending_sample": [
-   "13n4852",
-   "13n4886",
    "13n4889",
    "13n5040"
   ]
@@ -1302,7 +1298,7 @@
   ],
   [
    "13n4852",
-   "f"
+   "k"
   ],
   [
    "13n4860",
@@ -1310,7 +1306,7 @@
   ],
   [
    "13n4886",
-   "f"
+   "k"
   ],
   [
    "13n4888",
@@ -1363,8 +1359,8 @@
  ],
  "library_counts": {
   "c": 96,
-  "k": 124,
-  "f": 5
+  "k": 126,
+  "f": 3
  },
  "ladder": {
   "records": {
@@ -1384,6 +1380,16 @@
   "hit": false
  },
  "recent_commits": [
+  {
+   "h": "3e5a5c4",
+   "t": 1797569467,
+   "s": "boolean-localdim: exact local-realizer checker for ldim(B_n)"
+  },
+  {
+   "h": "108c688",
+   "t": 1797569216,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
   {
    "h": "306df8b",
    "t": 1797568897,
@@ -1422,16 +1428,6 @@
   {
    "h": "a22b94c",
    "t": 1797567625,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "eafbf3b",
-   "t": 1797567310,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "9739896",
-   "t": 1797566991,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
