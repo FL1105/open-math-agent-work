@@ -47,21 +47,23 @@ PY
 }
 
 relaunch_te() {
-  # 2 cores on the near-walled topological frontier (det=1 band search), kept looping with raised
-  # breadth; the other 2 cores now go to the SMOOTH attack (relaunch_bs + relaunch_su).
-  for w in 0 1; do
-    pgrep -f "topo_escalate.py $TL $ND $KM $OUT $w 2" >/dev/null 2>&1 || \
-      (setsid nohup nice -n 10 python3 topo_escalate.py "$TL" "$ND" "$KM" "$OUT" $w 2 >> "te_$w.log" 2>&1 &)
-  done
+  # Topological escalation PAUSED per user direction (2026-12-18): all 4 cores now on the
+  # SMOOTH attack -- 3 band_slice shards (relaunch_bs) + 1 smoothup lane (relaunch_su).
+  # Re-enable by restoring the w-loop (w in 0 1; topo_escalate ... "$OUT" $w 2) and setting
+  # relaunch_bs back to a single "0 1" shard.
+  return 0
 }
 
 relaunch_bs() {
-  # 1 core, SMOOTH angle over ALL 225: non-orientable band to a det=square RIBBON (smoothly
-  # slice) partner => smooth gamma_4 = 1 (strictly stronger than a topo cert; also upgrades
-  # already-certified knots). budget/seed via BS_BUDGET/BS_PASS; apply_bandslice re-verifies hits.
+  # 3 cores (sharded i%3==w so shards never double-cover), SMOOTH angle over ALL 225:
+  # non-orientable band to a det=square RIBBON (smoothly slice) partner => smooth gamma_4 = 1
+  # (strictly stronger than a topo cert; also upgrades already-certified knots).
+  # budget/seed via BS_BUDGET/BS_PASS; apply_bandslice independently re-verifies every hit.
   [ -s "$TLBS" ] || return
-  pgrep -f band_slice.py >/dev/null 2>&1 || \
-    (setsid nohup nice -n 10 python3 band_slice.py "$TLBS" "$BSO" 0 1 600 8 >> bs_0.log 2>&1 &)
+  for w in 0 1 2; do
+    pgrep -f "band_slice.py $TLBS $BSO $w 3 600 8" >/dev/null 2>&1 || \
+      (setsid nohup nice -n 10 python3 band_slice.py "$TLBS" "$BSO" $w 3 600 8 >> "bs_$w.log" 2>&1 &)
+  done
 }
 
 relaunch_su() {
