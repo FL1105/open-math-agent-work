@@ -59,6 +59,32 @@ Until (1) and (2) land, KnotCert verifies the *logic and the machinery*, not the
 certificates. It is the foundation that makes the **first smooth ribbon witness** checkable the
 moment the smooth lanes produce one.
 
+## Algebra track — `KnotAlex.lean` (verifies the 96 live certificates NOW)
+
+The 96 current certificates are **topological**, so their real content is **Δ_J = 1**. `KnotAlex.lean`
+machine-checks exactly that, from J's *signed* planar diagram, in core Lean (no Mathlib, no
+rationals):
+
+- builds the Alexander matrix over ℤ[t] via Wirtinger + Fox calculus (same convention as
+  `search/alex2.py`, which reproduces known Alexander polynomials and gives Δ=1 on all 96 partners);
+- evaluates the deleted-minor determinant `D(t)` at `n` distinct integers by exact integer Bareiss;
+- since `deg D ≤ n−1`, agreement with `s·tᵏ` at `n` points *proves* `D(t)=s·tᵏ`, i.e. Δ normalises
+  to 1. This is a finite, kernel-checkable proof — not a sample.
+
+Freedman's theorem and the Möbius-band consequence are cited `axiom`s (`freedman`,
+`mobius_of_topslice_partner`); the signed PD of J is trusted input, everything after it is computed.
+
+Unit tests (kernel-executed): trefoil and 6_1 are **rejected** (Δ≠1); the unknot, the **Conway knot**
+(Δ=1), and a **real live-cert partner** are **accepted**. `emit_alex.py` turns the live
+`certificates.json` into `AllCerts.lean`, whose one `native_decide` checks **all 96** partners at
+once (≈4 s):
+
+```bash
+python3 leancert/emit_alex.py >/dev/null   # (helper; see emit_all_certs to regenerate AllCerts.lean)
+lean -o KnotAlex.olean KnotAlex.lean        # compile the module (also runs its unit tests)
+LEAN_PATH=. lean AllCerts.lean              # => prints 96 and true: Δ_J=1 checked for every live cert
+```
+
 ## Build / run
 
 Lean is not committed (toolchain is large and environment-specific). Install once:

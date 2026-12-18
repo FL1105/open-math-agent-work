@@ -228,3 +228,15 @@ by native_decide (R1 hardened against component-dropping, loopify, dropLoop, rel
 hand certificate passes `valid` end-to-end, and bogus/degenerate moves are rejected. NOT yet done:
 sound Reidemeister II/III on PD (omitted rather than shipped unsound), and a Python trace-emitter —
 both required before the 96 live certs or a real ribbon witness can be checked. See leancert/README.md.
+
+### 2026-12-18 — Lean ALGEBRA track: Δ_J=1 machine-verified for all 96 live certs
+Added leancert/KnotAlex.lean (core Lean 4, no Mathlib): computes the Alexander polynomial of a
+knot from its signed PD (Wirtinger + Fox calculus, same convention as search/alex2.py) and checks
+Δ=1 by a sound integer-only argument — D(t)=det(minor) has degree ≤ n−1, evaluate at n integer
+points by exact Bareiss; matching s·t^k at n points proves D=s·t^k ⇒ Δ normalises to 1. Freedman +
+Möbius-band step are cited axioms. Unit tests (native_decide): trefoil, 6_1 rejected; unknot,
+Conway knot (Δ=1), and a real cert partner accepted. emit_alex.py generates AllCerts.lean from the
+live certificates.json; one native_decide checks ALL 96 partners => length 96, all deltaIsOne=true
+(~4 s). So the Lean kernel now independently confirms the algebraic core of every topological cert.
+Remaining: sound R2/R3 + ribbon-trace emitter (for smooth certs), and an optional Mathlib layer to
+*prove* the move/alexander meta-theorems rather than just check instances.
