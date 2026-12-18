@@ -129,3 +129,81 @@ weakened; search tuning cannot mis-certify because every hit is independently re
 Validated: sh -n / py_compile all; no-op apply leaves certificates.json byte-identical; grouping and
 not-slice skip confirmed; all 4 lanes relaunched and confirmed at ~99% CPU. No smooth cert claimed
 yet — this is the search infrastructure to give one a real shot.
+
+## 2026-12-17 — Lower-bound direction: Batson / Golla–Marengon γ₄≥2 lane (verified theory)
+
+The pipeline is structurally one-sided: it only ever certifies γ₄^top=1 (Möbius-band upper
+bounds). Any of Lee's 225 whose true nonorientable 4-genus is **2** can never receive such a
+cert and sits "open" forever, also wasting topo-search CPU. The db confirms nonor_lower=1 for
+all 225 and batson_bound never computed.
+
+Verified the exact lower-bound theorems against the source PDFs (σ = Murasugi signature,
+Batson's σ(right trefoil T(2,3)) = −2; same convention as the project's stored σ, which already
+matches the OSS bound it computes):
+
+- (1.1) Batson 2014 (arXiv:1204.1985, Thm 1):   γ₄(K) ≥ | σ(K)/2 − d(S³₋₁(K)) |
+- (1.2) Ozsváth–Stipsicz–Szabó (IMRN 2017):      γ₄(K) ≥ | σ(K)/2 − υ(K) |   ← the project's existing upsilon_bound ✓
+- (1.3) Golla–Marengon (arXiv:1607.08117, Thm 1.1): γ₄(K) ≥ | σ(K)/2 − φ(K) |,
+        φ(K) = min_{m≥0} { m + 2·V_m(K̄) },  K̄ = mirror of K,  V_m = Ni–Wu/Rasmussen invariants.
+  Identity: d(S³₋₁(K)) = 2·V₀(K̄), so (1.3) ≥ (1.1) ≥ nothing-from-σ-alone.
+
+Caveat (GM Prop 6.2): for alternating / quasi-alternating / L-space knots all three bounds
+COINCIDE with OSS (1.2). Since the project already computes (1.2) and it is 0 for every residual
+knot (e.g. the high-|σ| open knots 12n764 σ=−6, 13n3307 σ=−4, 13a4147 σ=+4 all have υ=σ/2 exactly),
+the ONLY knots that can gain are **non-alternating** ones where V_m(K̄) breaks the υ=σ/2 cancellation.
+13a4147 is alternating → excluded; 12n764, 13n3307 and other n-knots are the real candidates.
+
+Computational target: V_m(K̄) from CFK∞ of the mirror (same SnapPy complex upsilon.py already
+extracts). V_m = −d(A_m^+)/2 where A_m^+ = C{max(i,j−m)≥0}; tower-bottom-grading method over F₂.
+Integrity gate (NOT weakened): a γ₄=2 settlement (nonor_lower→2) requires the V_m module to pass a
+selftest oracle (L-space torsion-coefficient formula + known V₀ of torus knots + mirror sanity),
+plus independent re-verification, plus user sign-off before any site/db write — same standard as
+the Υ code. Build in progress in search/batson_bound.py.
+
+### Status update (same day): V_m validated, bound application BLOCKED on convention
+
+- search/batson_bound.py: V_m(K) via CFK^inf (method A) is VALIDATED — `python3 batson_bound.py
+  selftest` passes: V0 = 1,1,2 for T(2,3),T(2,5),T(2,7) (agreeing with the L-space torsion-coeff
+  oracle), V0(mirror trefoil)=0, V0(fig-8)=0, V_m monotone decreasing to 0. This piece is trustworthy.
+- BLOCKER: the Batson bound value |σ/2 − d(S³₋₁(K))| with d(S³₋₁(K))=2V0(Kbar) gives an IMPOSSIBLE
+  value of 3 for the positive T(2,7) (which bounds a Möbius band ⇒ γ₄=1). The two surgery identities
+  d(S³₊₁(K))=−2V0(K), d(S³₋₁(K))=2V0(Kbar) are verified on the trefoil (give 0,−2 correctly), yet the
+  combined bound violates γ₄≥bound for one chirality of each T(2,n). So the σ-sign / chirality
+  pairing in the inequality is not yet correctly reproduced. No γ₄=2 claim is made. bounds_for is
+  marked UNVALIDATED.
+- TO RESOLVE (next): compute d(S³₋₁) directly and independently (not via the V0 shortcut) for
+  T(2,7) to find its true value; confirm the σ convention Batson uses vs the project's stored σ;
+  then require a bound-level selftest (bound ≤ γ₄ for both chiralities of T(2,3/5/7/9) and a knot
+  with known γ₄=2, e.g. from Jabuka–Kelly / Allen tables) BEFORE raising any nonor_lower to 2.
+- Durable gain regardless: exact theorems recorded; a validated V_m/V0 computation now exists in-repo
+  (reusable for τ/ν⁺/φ and smooth-slice obstructions too).
+
+### 2026-12-18 — RESOLVED: the bug was `|·|`; GM/Batson settle NONE of the residuals (verified)
+
+Convention pinned directly from the source PDFs (batson.txt / gm.txt):
+- Batson Thm 1 and Golla–Marengon Thm 1.1 are **signed** inequalities, NOT absolute values:
+  γ₄(K) ≥ σ(K)/2 − d(S³₋₁(K))  and  γ₄(K) ≥ σ(K)/2 − φ(K),  φ(K)=min_{m≥0}{m+2V_m(K̄)}.
+  The earlier `|σ/2 − …|` was the error — it manufactured the impossible 3 for T(2,7).
+- Correct use: since γ₄(K)=γ₄(K̄), apply the signed bound to both chiralities and take the max:
+  γ₄(K) ≥ max( σ/2 − φ(K),  −σ/2 − φ(K̄) ),  φ(K̄)=min_m{m+2V_m(K)}.
+- Sign is now locked by a bound-level selftest (`batson_bound.py selftest`, PASSES): for the
+  positive torus knots T(2,3/5/7) the signed max is EXACTLY 0 (was 3 under the bug); fig-8 → 0.
+  A flipped σ sign would give +1/+2/+3 and fail the assertions.
+
+**Negative result (verified).** Swept the GM bound over every open knot using stored σ and
+CFK-computed V_m of K and its mirror. The max-over-chirality signed bound is ≤ 0 for ALL of them —
+non-alternating and alternating alike. HITS(gm≥2) = ∅. No knot is settled to γ₄=2 by Batson/GM.
+Reason: a settlement needs |σ|≥4 AND the opposite chirality's φ to vanish; for every open knot
+with |σ|∈{4,6} (12n764, 13n3307, 13a4147, 13n4385, 13n4818, 13n4888) the opposite-chirality φ
+exactly consumes the σ/2 headroom (e.g. the σ=−6 knots have φ(K̄)=3 ⇒ term = 0). 13a4147
+(alternating) gives 0, consistent with GM Prop 6.2 (= OSS there). 13n4104 has |σ|=2 ⇒ bound ≤ 1
+by the triangle inequality irrespective of φ (the one truncation-error knot; cannot settle 2).
+
+Consequences:
+- The Batson/GM avenue to the γ₄=2 side is definitively closed for Lee's 225; any residual that is
+  truly 2 needs a different obstruction (e.g. a stronger d-invariant / Γ-set argument, or the
+  n-twisted double-branched-cover bounds). No knot may be pruned as "truly 2".
+- search/batson_bound.py is now CORRECT and validated (signed max-over-chirality); kept as reusable
+  infrastructure (V_m, V₀, φ, ν⁺ from CFK^∞). It still writes nothing; it only computes.
+- No certificate, db field, or site record is changed by this finding (it settles nothing). The
+  topological and smooth γ₄=1 search continues unchanged on all open knots.
