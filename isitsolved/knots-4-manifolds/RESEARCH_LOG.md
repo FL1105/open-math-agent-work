@@ -270,3 +270,14 @@ Current standings (both FL05 #1, exactly verified):
 Not expanded: heavy optimizers (autocorrelation L-BFGS, heilbronn basin-hopping) stay in the
 existing niced `ladder_loop.sh`; heilbronn is a confirmed clean negative across n=10..16, so the
 loop's value here is honest re-verification + the live map, not more restarts.
+
+## 2026-12-18 — plateau idea (topological lane at 96, 8h flat at level 60000/12)
+Single-band topological search is near its ceiling (49 knots provably single-band-obstructed).
+Untried, testable direction: a **two-band topological lane** — the topological analogue of
+smoothup_lane's deep two-band ribbon search. Instead of one nonorientable band to a Δ=1 partner,
+search sequences of TWO band moves whose end knot J has Δ_J=1; Freedman still gives a locally flat
+Möbius band for the original K (b₁ rises by 1 per nonorientable band, so parity/one-sidedness must
+be tracked). This can reach plateau'd knots that no single band sends to a Δ=1 knot. Implement as a
+search-only lane feeding the same independent re-verifier (verify_topo.py) — never a new axiom.
+Not implemented this cycle (would need a one-core budget; cores currently better spent on the two
+SMOOTH lanes, which alone can settle the actual desk-task question).
