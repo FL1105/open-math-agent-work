@@ -1,0 +1,35 @@
+{
+ "note": "Proof-development ledger (see pdh.py). Concrete path for the 'prove, do not just unit-test' layer. status: open | proved | failed | blocked. 'blocked' = needs machinery we are citing as an axiom for now (e.g. a formalised link invariant, or Freedman).",
+ "next_id": 10,
+ "nodes": [
+  {"id": 1, "title": "deltaIsOne point-check is SOUND (vs its own spec)",
+   "goal": "If deltaIsOne D = true then the Alexander minor determinant D(t):Polynomial Int equals s * t^k for some s in {1,-1}, k. (Upgrades KnotAlex from unit-tested to proven-sound.)",
+   "context": "mathlib", "parent": null, "status": "open", "attempts": [],
+   "children_ids": [2, 3, 4]},
+
+  {"id": 2, "title": "polynomial with > degree roots is zero",
+   "goal": "For p : Polynomial Int, if p.natDegree <= m and p has m+1 distinct roots then p = 0. (Mathlib: Polynomial.card_roots_le_degree / eq_zero_of_natDegree_lt...)",
+   "context": "mathlib", "parent": 1, "status": "open", "attempts": [],
+   "hint": "search Mathlib: `exact?` after `Polynomial.card_roots`"},
+
+  {"id": 3, "title": "Alexander minor determinant has degree <= n-1",
+   "goal": "Each matrix entry is affine in t (degree <= 1), so det of the (n-1)x(n-1) minor has natDegree <= n-1.",
+   "context": "mathlib", "parent": 1, "status": "open", "attempts": []},
+
+  {"id": 4, "title": "assemble: point-agreement at n points => D = s*t^k",
+   "goal": "Combine 2 and 3: D(t) - s*t^k has degree <= n-1 and n distinct roots {2..n+1}, hence is 0.",
+   "context": "mathlib", "parent": 1, "status": "open", "attempts": []},
+
+  {"id": 5, "title": "Move.apply? preserves link type (KnotCert soundness)",
+   "goal": "Each accepted Move preserves the (framed) link type, e.g. the Kauffman bracket is invariant under r1Remove/r2/r3 and the component count is tracked correctly by band/loopify.",
+   "context": "core", "parent": null, "status": "blocked",
+   "blocked_reason": "needs a link invariant (Kauffman bracket) formalised in Lean; cited as the trusted move-semantics for now. Revisit after node 1.",
+   "attempts": []},
+
+  {"id": 6, "title": "CITED (not to be proved here): Freedman / ribbon => slice => Mobius band",
+   "goal": "Delta=1 => topologically slice (Freedman); ribbon => smoothly slice; slice partner across a nonorientable band => gamma_4 <= 1.",
+   "context": "mathlib", "parent": null, "status": "blocked",
+   "blocked_reason": "research-level topology, not in Mathlib; remains an explicit axiom. Listed so the trust boundary is tracked, not to be attempted.",
+   "attempts": []}
+ ]
+}

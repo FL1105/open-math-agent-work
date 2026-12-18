@@ -2,3 +2,4 @@
 .lake/
 build/
 lake-packages/
+_pdh_tmp.lean

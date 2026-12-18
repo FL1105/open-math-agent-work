@@ -85,6 +85,29 @@ lean -o KnotAlex.olean KnotAlex.lean        # compile the module (also runs its 
 LEAN_PATH=. lean AllCerts.lean              # => prints 96 and true: Δ_J=1 checked for every live cert
 ```
 
+## Proof-dev harness — `pdh.py` + `proof_ledger.json`
+
+A live, stepwise Lean driver plus a persistent branch/dead-end ledger, for the "prove, don't just
+unit-test" layer. It runs Lean snippets in two contexts — `core` (plain Lean, for KnotCert/KnotAlex)
+and `mathlib` (`lake env lean`, for library-backed proofs) — and records every attempt against a
+goal node, so dead-ends are marked and never retried and alternatives live as sibling branches. The
+ledger persists across sessions.
+
+```bash
+python3 pdh.py try  core    "example : deltaIsOne Test.conway = true := by native_decide"
+python3 pdh.py auto core    "2 + 2 = 4"          # try a menu of closing tactics, report which work
+python3 pdh.py add  "title" "goal type"          # add a goal node
+python3 pdh.py attempt <id> mathlib "<snippet>"  # run; record result; mark proved on success
+python3 pdh.py tree ; python3 pdh.py frontier    # see the path / the open leaves to work on next
+```
+
+`proof_ledger.json` seeds the concrete path: node 1 (deltaIsOne point-check is provably sound) with
+sub-goals 2–4 (a Mathlib polynomial-roots argument), and nodes 5–6 marked `blocked`/cited (the link
+invariant and Freedman stay axioms for now, tracked so the trust boundary is explicit).
+
+This harness accelerates **checking/formalising**; it does not discover geometric witnesses — the
+object-search lanes do that, Lean certifies.
+
 ## Build / run
 
 Lean is not committed (toolchain is large and environment-specific). Install once:
