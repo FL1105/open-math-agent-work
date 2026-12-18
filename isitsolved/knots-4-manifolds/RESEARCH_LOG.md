@@ -281,3 +281,4 @@ be tracked). This can reach plateau'd knots that no single band sends to a Δ=1 
 search-only lane feeding the same independent re-verifier (verify_topo.py) — never a new axiom.
 Not implemented this cycle (would need a one-core budget; cores currently better spent on the two
 SMOOTH lanes, which alone can settle the actual desk-task question).
+- (2026-12-18) All 4 cores now on smooth; with 3x band_slice budget, consider deeper per-target ribbon-partner search (raise band_slice ndiag/kmax) — test coverage-vs-depth before deploying, keep every hit independently re-verified.
