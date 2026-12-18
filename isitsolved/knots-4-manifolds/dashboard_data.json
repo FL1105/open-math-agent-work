@@ -1,5 +1,5 @@
 {
- "generated_at": 1797588027,
+ "generated_at": 1797588343,
  "certified": 96,
  "target": 225,
  "open_remaining": 80,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 42,
+  "processed": 44,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "60000 12",
   "total_open": 80,
-  "processed": 42,
+  "processed": 44,
   "found": 0,
   "in_flight": [
    "13n2083",
    "13n2658",
-   "13n1782",
-   "13n1870"
+   "13n3117",
+   "13n3307"
   ],
   "recent": [
+   {
+    "k": "13n1782",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13n1870",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13n1255",
     "f": false,
@@ -152,22 +162,10 @@
     "k": "13a2562",
     "f": false,
     "s": 300
-   },
-   {
-    "k": "13a1668",
-    "f": false,
-    "s": 300
-   },
-   {
-    "k": "13a1835",
-    "f": false,
-    "s": 300
    }
   ],
-  "pending_count": 38,
+  "pending_count": 36,
   "pending_sample": [
-   "13n1782",
-   "13n1870",
    "13n2083",
    "13n2658",
    "13n3117",
@@ -916,7 +914,7 @@
   ],
   [
    "13n1782",
-   "f"
+   "k"
   ],
   [
    "13n1822",
@@ -924,7 +922,7 @@
   ],
   [
    "13n1870",
-   "f"
+   "k"
   ],
   [
    "13n1908",
@@ -1004,7 +1002,7 @@
   ],
   [
    "13n3117",
-   "k"
+   "f"
   ],
   [
    "13n3299",
@@ -1012,7 +1010,7 @@
   ],
   [
    "13n3307",
-   "k"
+   "f"
   ],
   [
    "13n3352",
@@ -1420,6 +1418,11 @@
  },
  "recent_commits": [
   {
+   "h": "2615c5c",
+   "t": 1797588030,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "d05a3fe",
    "t": 1797587708,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1462,11 +1465,6 @@
   {
    "h": "ae6ab9c",
    "t": 1797584977,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "7315a9a",
-   "t": 1797584660,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
@@ -1985,6 +1983,10 @@
   },
   {
    "t": 1797585470,
+   "n": 96
+  },
+  {
+   "t": 1797588343,
    "n": 96
   }
  ],
