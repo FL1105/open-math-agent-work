@@ -1,5 +1,5 @@
 {
- "generated_at": 1797582102,
+ "generated_at": 1797582422,
  "certified": 96,
  "target": 225,
  "open_remaining": 80,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 2,
+  "processed": 4,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "60000 12",
   "total_open": 80,
-  "processed": 2,
+  "processed": 4,
   "found": 0,
   "in_flight": [
    "12a948",
    "12n208",
-   "12a884",
-   "12a933"
+   "12n255",
+   "12n764"
   ],
   "recent": [
+   {
+    "k": "12a884",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "12a933",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "11n166",
     "f": false,
@@ -44,10 +54,8 @@
     "s": 300
    }
   ],
-  "pending_count": 78,
+  "pending_count": 76,
   "pending_sample": [
-   "12a884",
-   "12a933",
    "12a948",
    "12n208",
    "12n255",
@@ -93,7 +101,9 @@
    "13n3117",
    "13n3307",
    "13n3367",
-   "13n3445"
+   "13n3445",
+   "13n3449",
+   "13n3455"
   ]
  },
  "groups": {
@@ -182,6 +192,11 @@
   "hits": 0,
   "in_flight": "13n4495",
   "recent": [
+   {
+    "k": "13a274",
+    "f": false,
+    "s": 308
+   },
    {
     "k": "13a127",
     "f": false,
@@ -306,11 +321,6 @@
     "k": "11n178",
     "f": false,
     "s": 386
-   },
-   {
-    "k": "11n177",
-    "f": false,
-    "s": 531
    }
   ],
   "pending_count": 24,
@@ -418,11 +428,11 @@
   ],
   [
    "12a884",
-   "f"
+   "k"
   ],
   [
    "12a933",
-   "f"
+   "k"
   ],
   [
    "12a948",
@@ -454,7 +464,7 @@
   ],
   [
    "12n255",
-   "k"
+   "f"
   ],
   [
    "12n371",
@@ -474,7 +484,7 @@
   ],
   [
    "12n764",
-   "k"
+   "f"
   ],
   [
    "12n775",
@@ -1310,6 +1320,16 @@
  },
  "recent_commits": [
   {
+   "h": "57d4a8f",
+   "t": 1797582314,
+   "s": "dashboard: live 'what we're searching' panel + search_status feed"
+  },
+  {
+   "h": "c6f7678",
+   "t": 1797582105,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "a82b1ea",
    "t": 1797582027,
    "s": "boolean-localdim: exhaustive n<=6 sweep + S_n/B_n/B1_n family data for Conjecture 3"
@@ -1347,16 +1367,6 @@
   {
    "h": "721adb0",
    "t": 1797579861,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "71510ff",
-   "t": 1797579540,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "655147b",
-   "t": 1797579219,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
@@ -1867,6 +1877,10 @@
   },
   {
    "t": 1797579536,
+   "n": 96
+  },
+  {
+   "t": 1797582422,
    "n": 96
   }
  ],
