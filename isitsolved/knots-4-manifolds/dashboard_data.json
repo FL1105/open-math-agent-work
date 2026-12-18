@@ -1,5 +1,5 @@
 {
- "generated_at": 1797558497,
+ "generated_at": 1797558815,
  "certified": 96,
  "target": 225,
  "open_remaining": 80,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 8,
+  "processed": 10,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "60000 12",
   "total_open": 80,
-  "processed": 8,
+  "processed": 10,
   "found": 0,
   "in_flight": [
-   "12n775",
-   "13a27",
+   "13a281",
+   "13a313",
    "13a127",
    "13a274"
   ],
   "recent": [
+   {
+    "k": "13a27",
+    "f": false,
+    "s": 302
+   },
+   {
+    "k": "12n775",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "12n764",
     "f": false,
@@ -74,10 +84,8 @@
     "s": 300
    }
   ],
-  "pending_count": 72,
+  "pending_count": 70,
   "pending_sample": [
-   "12n775",
-   "13a27",
    "13a127",
    "13a274",
    "13a281",
@@ -123,7 +131,9 @@
    "13n3628",
    "13n3804",
    "13n3958",
-   "13n4062"
+   "13n4062",
+   "13n4093",
+   "13n4104"
   ]
  },
  "groups": {
@@ -212,6 +222,11 @@
   "hits": 0,
   "in_flight": "13n4495",
   "recent": [
+   {
+    "k": "12n255",
+    "f": false,
+    "s": 459
+   },
    {
     "k": "12n231",
     "f": false,
@@ -336,11 +351,6 @@
     "k": "12n615",
     "f": false,
     "s": 633
-   },
-   {
-    "k": "12n371",
-    "f": false,
-    "s": 555
    }
   ],
   "pending_count": 24,
@@ -508,7 +518,7 @@
   ],
   [
    "12n775",
-   "f"
+   "k"
   ],
   [
    "12n808",
@@ -520,7 +530,7 @@
   ],
   [
    "13a27",
-   "f"
+   "k"
   ],
   [
    "13a57",
@@ -540,11 +550,11 @@
   ],
   [
    "13a281",
-   "k"
+   "f"
   ],
   [
    "13a313",
-   "k"
+   "f"
   ],
   [
    "13a430",
@@ -1340,6 +1350,11 @@
  },
  "recent_commits": [
   {
+   "h": "58478cc",
+   "t": 1797558498,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "ef5abdc",
    "t": 1797558184,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1383,11 +1398,6 @@
    "h": "f4a605d",
    "t": 1797553655,
    "s": "lower-bound: fix signed Batson/GM bound (drop erroneous |.|), verified negative sweep"
-  },
-  {
-   "h": "3139935",
-   "t": 1797548438,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
  "history": [
