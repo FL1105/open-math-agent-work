@@ -229,7 +229,12 @@ research-level 4-manifold topology; they are *not* formalised but declared as na
 `axiom`s (`freedman`, `mobius_of_topslice_partner`), and `native_decide` trusts compiled code
 for the arithmetic rather than re-running it in the kernel. Trusting a Lean-checked certificate
 therefore means trusting: the Lean kernel, the signed-PD input, these two cited axioms, and the
-`native_decide` compiler path — and nothing about SnapPy or the search heuristics. A persistent
+`native_decide` compiler path — and nothing about SnapPy or the search heuristics. An external
+**receipt from isitsolved's vetted build node** (<https://isitsolved.com/lean/receipts/3e68cf4955bb>)
+independently confirms this: the project builds from source under Lean v4.33.1 with **no `sorry`**,
+verdict *extra axioms*, and the receipt lists exactly `KnotAlex.freedman`,
+`KnotAlex.mobius_of_topslice_partner` and the `native_decide` path as the only non-standard
+dependencies of the two main theorems. A persistent
 proof-development ledger (`leancert/proof_ledger.json`, driven by `pdh.py`) tracks the open goal
 of upgrading the `native_decide` step to a fully kernel-checked `decide`-style soundness proof
 (a Mathlib `Polynomial` degree/roots argument), with Freedman tracked as a permanent cited axiom.
