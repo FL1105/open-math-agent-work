@@ -1,5 +1,5 @@
 {
- "generated_at": 1797553984,
+ "generated_at": 1797556591,
  "certified": 96,
  "target": 225,
  "open_remaining": 80,
@@ -1388,6 +1388,11 @@
  },
  "recent_commits": [
   {
+   "h": "ed37bf7",
+   "t": 1797553986,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "f4a605d",
    "t": 1797553655,
    "s": "lower-bound: fix signed Batson/GM bound (drop erroneous |.|), verified negative sweep"
@@ -1430,11 +1435,6 @@
   {
    "h": "1919701",
    "t": 1797545972,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "749a083",
-   "t": 1797545658,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
