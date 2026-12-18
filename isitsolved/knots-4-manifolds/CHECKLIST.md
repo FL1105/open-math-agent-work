@@ -1,6 +1,6 @@
 # Lee's 225 knots — certification ledger (save point)
 
-**Snapshot:** 2026-12-18 11:50 UTC  ·  **Certified:** 96 / 225  ·  **Linking-form obstructed (out of reach of this method):** 49  ·  **Still open:** 80
+**Snapshot:** 2026-12-18 11:55 UTC  ·  **Certified:** 98 / 225  ·  **Linking-form obstructed (out of reach of this method):** 49  ·  **Still open:** 78
 
 Auto-generated save point. Each checked box is an independently re-verified certificate that the knot bounds a locally flat Mobius band in the 4-ball (topological nonorientable 4-genus gamma_4^top = 1), via a nonorientable band to the listed Alexander-polynomial-one partner J (Freedman: J is topologically slice). The authoritative machine-checked data is `certificates.json` in this directory; this file is a human-readable index into it.
 
@@ -12,10 +12,10 @@ Auto-generated save point. Each checked box is an independently re-verified cert
 |---|---:|---:|---:|---:|
 | 11n | 6 | 4 | 0 | 2 |
 | 12a | 7 | 1 | 3 | 3 |
-| 12n | 13 | 6 | 3 | 4 |
+| 12n | 13 | 8 | 3 | 2 |
 | 13a | 40 | 9 | 10 | 21 |
 | 13n | 159 | 76 | 33 | 50 |
-| **total** | **225** | **96** | **49** | **80** |
+| **total** | **225** | **98** | **49** | **78** |
 
 ## 11n  (4/6 certified)
 
@@ -36,18 +36,18 @@ Auto-generated save point. Each checked box is an independently re-verified cert
 - [ ] 12a976  (obstructed - second-angle target)
 - [x] **12a1263** -> band to J = [], det(J) = 1
 
-## 12n  (6/13 certified)
+## 12n  (8/13 certified)
 
 - [x] **12n86** -> band to J = [K14n5486(0,0)], det(J) = 1
 - [ ] 12n208  (open)
 - [ ] 12n219  (obstructed - second-angle target)
 - [x] **12n231** -> band to J = [11_51(0,0), K11n34(0,0)], det(J) = 1
-- [ ] 12n255  (open)
+- [x] **12n255** -> band to J = [], det(J) = 1
 - [x] **12n371** -> band to J = [K13n1496(0,0)], det(J) = 1
 - [ ] 12n615  (obstructed - second-angle target)
 - [x] **12n618** -> band to J = [], det(J) = 1
 - [x] **12n730** -> band to J = [], det(J) = 1
-- [ ] 12n764  (open)
+- [x] **12n764** -> band to J = [], det(J) = 1
 - [ ] 12n775  (open)
 - [x] **12n808** -> band to J = [K13n4582(0,0)], det(J) = 1
 - [ ] 12n811  (obstructed - second-angle target)
