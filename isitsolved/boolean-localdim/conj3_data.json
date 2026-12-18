@@ -1,0 +1,116 @@
+{
+ "generated_at": 1797570074,
+ "rows": [
+  {
+   "poset": "chain_3",
+   "n": 3,
+   "dim": 1,
+   "ldim": 1,
+   "sigma": 1,
+   "lb": "exact",
+   "ldim_lt_dim": false,
+   "sec": 0.0
+  },
+  {
+   "poset": "antichain_3",
+   "n": 3,
+   "dim": 2,
+   "ldim": 2,
+   "sigma": 2,
+   "lb": "exact",
+   "ldim_lt_dim": false,
+   "sec": 0.0
+  },
+  {
+   "poset": "antichain_4",
+   "n": 4,
+   "dim": 2,
+   "ldim": 2,
+   "sigma": 2,
+   "lb": "exact",
+   "ldim_lt_dim": false,
+   "sec": 0.0
+  },
+  {
+   "poset": "S_2",
+   "n": 4,
+   "dim": 2,
+   "ldim": 2,
+   "sigma": 2,
+   "lb": "exact",
+   "ldim_lt_dim": false,
+   "sec": 0.0
+  },
+  {
+   "poset": "S_3",
+   "n": 6,
+   "dim": 3,
+   "ldim": 3,
+   "sigma": 3,
+   "lb": "exact",
+   "ldim_lt_dim": false,
+   "sec": 0.1
+  },
+  {
+   "poset": "S_4",
+   "n": 8,
+   "dim": 4,
+   "ldim": 3,
+   "sigma": 4,
+   "lb": "exact",
+   "ldim_lt_dim": true,
+   "sec": 0.4
+  },
+  {
+   "poset": "B_2",
+   "n": 4,
+   "dim": 2,
+   "ldim": 2,
+   "sigma": 2,
+   "lb": "exact",
+   "ldim_lt_dim": false,
+   "sec": 0.1
+  },
+  {
+   "poset": "B_3",
+   "n": 8,
+   "dim": 3,
+   "ldim": 3,
+   "sigma": 3,
+   "lb": "exact",
+   "ldim_lt_dim": false,
+   "sec": 0.3
+  },
+  {
+   "poset": "B1_2",
+   "n": 3,
+   "dim": 2,
+   "ldim": 2,
+   "sigma": 2,
+   "lb": "exact",
+   "ldim_lt_dim": false,
+   "sec": 0.0
+  },
+  {
+   "poset": "B1_3",
+   "n": 7,
+   "dim": 3,
+   "ldim": 3,
+   "sigma": 3,
+   "lb": "exact",
+   "ldim_lt_dim": false,
+   "sec": 0.2
+  },
+  {
+   "poset": "B1_4",
+   "n": 15,
+   "dim": 4,
+   "ldim": 3,
+   "sigma": 4,
+   "lb": "exact",
+   "ldim_lt_dim": true,
+   "sec": 2.1
+  }
+ ],
+ "note": "ldim/sigma upper bounds are independently re-verified realizers; lb=floor means ldim=2 is unconditional, lb=<=K.. means optimal under the part cap."
+}

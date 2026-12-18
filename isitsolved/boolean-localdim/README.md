@@ -71,3 +71,45 @@ python3 -I ldim_check.py selftest
 python3 -I ldim_check.py data/orders4.in data/orders7.in
 python3 -I ldim_check.py <your_realizer.in>
 ```
+
+## Small-case data on Conjecture 3 (this work)
+
+`conj3_data.py` computes, exactly and with independent re-verification, the triple
+(`dim`, `ldim`, `σ`) for small posets, where **σ(P) = min number of parts in a local
+realizer that already achieves the optimal frequency ldim(P)** — the quantity Conjecture 3
+bounds by a function of dim alone. Method: for a fixed part-count K, decide (z3) whether a
+local realizer of frequency ≤ F exists; useful parts have ≥2 elements, so ⌊F·n/2⌋ parts is
+a **sound cap** for deciding frequency F, making both ldim and σ exact (not heuristic).
+Every realizer found is re-checked by the general checker; `dim` is validated against known
+values (chains 1, antichains 2, standard examples S_n → n, B_n → n).
+
+| poset | n | dim | ldim | σ | note |
+|-------|---|-----|------|---|------|
+| chain₃ | 3 | 1 | 1 | 1 | |
+| antichain₃ | 3 | 2 | 2 | 2 | |
+| antichain₄ | 4 | 2 | 2 | 2 | |
+| S₂ | 4 | 2 | 2 | 2 | |
+| S₃ | 6 | 3 | 3 | 3 | |
+| **S₄** | 8 | **4** | **3** | **4** | ldim < dim |
+| B₂ | 4 | 2 | 2 | 2 | |
+| B₃ | 8 | 3 | 3 | 3 | |
+| B¹₂ | 3 | 2 | 2 | 2 | |
+| B¹₃ | 7 | 3 | 3 | 3 | |
+| **B¹₄** | 15 | **4** | **3** | **4** | ldim < dim |
+
+All values are exact (every ldim lower bound is certified by infeasibility at ldim−1 under
+the sound part cap).
+
+**Findings.**
+1. `ldim(S₄) = ldim(B¹₄) = 3 < 4 = dim` — computed exactly; the first regime where local
+   dimension strictly beats dimension.
+2. **σ = dim in every case computed**, so `f(d) = d` suffices across all these instances —
+   consistent with Conjecture 3 and the first concrete σ-data for it.
+3. Whenever `ldim < dim`, we find `σ > ldim` (S₄, B¹₄: σ = 4 > ldim = 3): achieving the
+   optimal frequency genuinely costs more parts than the frequency itself — a small, exact
+   instance of the size/frequency tension Conjecture 3 is about. For the family B¹ₙ this
+   tension is what the paper's Theorem 4 shows must grow superlinearly; n ≤ 4 is the regime
+   just before that blow-up, where σ still equals dim. Pushing to B¹₅ (31 elements) is the
+   natural next data point but is beyond this exact z3 approach as written.
+
+Reproduce: `python3 conj3_data.py selftest` then `python3 conj3_data.py table`.
