@@ -1,6 +1,6 @@
 # Lee's 225 knots — certification ledger (save point)
 
-**Snapshot:** 2026-12-18 12:27 UTC  ·  **Certified:** 98 / 225  ·  **Linking-form obstructed (out of reach of this method):** 49  ·  **Still open:** 78
+**Snapshot:** 2026-12-18 12:33 UTC  ·  **Certified:** 98 / 225  ·  **Linking-form obstructed (out of reach of this method):** 49  ·  **Still open:** 78
 
 Auto-generated save point. Each checked box is an independently re-verified certificate that the knot bounds a locally flat Mobius band in the 4-ball (topological nonorientable 4-genus gamma_4^top = 1), via a nonorientable band to the listed Alexander-polynomial-one partner J (Freedman: J is topologically slice). The authoritative machine-checked data is `certificates.json` in this directory; this file is a human-readable index into it.
 
