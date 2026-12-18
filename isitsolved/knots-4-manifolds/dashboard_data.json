@@ -1,5 +1,5 @@
 {
- "generated_at": 1797632207,
+ "generated_at": 1797632528,
  "certified": 99,
  "target": 225,
  "open_remaining": 77,
@@ -262,6 +262,16 @@
   "in_flight": "13n4495",
   "recent": [
    {
+    "k": "12n808",
+    "f": false,
+    "s": 603
+   },
+   {
+    "k": "12n811",
+    "f": false,
+    "s": 439
+   },
+   {
     "k": "12n764",
     "f": false,
     "s": 487
@@ -380,16 +390,6 @@
     "k": "11n40",
     "f": false,
     "s": 309
-   },
-   {
-    "k": "13n2083",
-    "f": false,
-    "s": 694
-   },
-   {
-    "k": "13n1965",
-    "f": false,
-    "s": 1196
    }
   ],
   "pending_count": 24,
@@ -1389,6 +1389,11 @@
  },
  "recent_commits": [
   {
+   "h": "04bf9e1",
+   "t": 1797632211,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "e3af99b",
    "t": 1797631893,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1432,11 +1437,6 @@
    "h": "023da14",
    "t": 1797629331,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "a301efb",
-   "t": 1797629094,
-   "s": "leancert: pre-build kernel-checked SMOOTH gamma_4=1 checker (KnotSmooth)"
   }
  ],
  "history": [
