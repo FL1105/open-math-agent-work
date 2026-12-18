@@ -1,5 +1,5 @@
 {
- "generated_at": 1797584337,
+ "generated_at": 1797584657,
  "certified": 96,
  "target": 225,
  "open_remaining": 80,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 16,
+  "processed": 18,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "60000 12",
   "total_open": 80,
-  "processed": 16,
+  "processed": 18,
   "found": 0,
   "in_flight": [
-   "13a1668",
-   "13a1835",
+   "13a2575",
+   "13a3055",
    "13a2028",
    "13a2562"
   ],
   "recent": [
+   {
+    "k": "13a1668",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13a1835",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13a430",
     "f": false,
@@ -114,10 +124,8 @@
     "s": 300
    }
   ],
-  "pending_count": 64,
+  "pending_count": 62,
   "pending_sample": [
-   "13a1668",
-   "13a1835",
    "13a2028",
    "13a2562",
    "13a2575",
@@ -163,7 +171,9 @@
    "13n4177",
    "13n4238",
    "13n4260",
-   "13n4290"
+   "13n4290",
+   "13n4358",
+   "13n4450"
   ]
  },
  "groups": {
@@ -608,11 +618,11 @@
   ],
   [
    "13a1668",
-   "f"
+   "k"
   ],
   [
    "13a1835",
-   "f"
+   "k"
   ],
   [
    "13a2028",
@@ -628,7 +638,7 @@
   ],
   [
    "13a2575",
-   "k"
+   "f"
   ],
   [
    "13a3050",
@@ -640,7 +650,7 @@
   ],
   [
    "13a3055",
-   "k"
+   "f"
   ],
   [
    "13a3056",
@@ -1380,6 +1390,11 @@
  },
  "recent_commits": [
   {
+   "h": "9787c0b",
+   "t": 1797584340,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "9c4a9ba",
    "t": 1797584020,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1423,11 +1438,6 @@
    "h": "68a1d3a",
    "t": 1797582711,
    "s": "leancert: named all-96 theorem + Lake project (v4.33.1) for isitsolved receipt; paper Lean"
-  },
-  {
-   "h": "45ba173",
-   "t": 1797582426,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
  "history": [
