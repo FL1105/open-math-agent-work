@@ -1,5 +1,5 @@
 {
- "generated_at": 1797636037,
+ "generated_at": 1797636537,
  "certified": 99,
  "target": 225,
  "open_remaining": 77,
@@ -262,6 +262,16 @@
   "in_flight": "13n4495",
   "recent": [
    {
+    "k": "13a3050",
+    "f": false,
+    "s": 836
+   },
+   {
+    "k": "13a3055",
+    "f": false,
+    "s": 554
+   },
+   {
     "k": "13a2562",
     "f": false,
     "s": 576
@@ -380,16 +390,6 @@
     "k": "12n615",
     "f": false,
     "s": 551
-   },
-   {
-    "k": "12n371",
-    "f": false,
-    "s": 585
-   },
-   {
-    "k": "12n618",
-    "f": false,
-    "s": 444
    }
   ],
   "pending_count": 24,
@@ -1389,6 +1389,11 @@
  },
  "recent_commits": [
   {
+   "h": "9dd4ebc",
+   "t": 1797636041,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "cfb17ed",
    "t": 1797635723,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1432,11 +1437,6 @@
    "h": "de41fd2",
    "t": 1797633169,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "428e192",
-   "t": 1797632959,
-   "s": "research-log: note deeper per-target ribbon search idea (all-smooth cores)"
   }
  ],
  "history": [
