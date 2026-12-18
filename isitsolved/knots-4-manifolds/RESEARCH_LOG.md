@@ -240,3 +240,33 @@ live certificates.json; one native_decide checks ALL 96 partners => length 96, a
 (~4 s). So the Lean kernel now independently confirms the algebraic core of every topological cert.
 Remaining: sound R2/R3 + ribbon-trace emitter (for smooth certs), and an optional Mathlib layer to
 *prove* the move/alexander meta-theorems rather than just check instances.
+
+## 2026-12-18 — Ladder certificate loop + bound-progress map
+
+Set up a ladder analogue of the knots loop: continuous exact re-verification of our held
+ladder certificates plus a unified "bounds we're closing" visualization.
+
+- **search/ladder_status.py** — each driver window it pulls authoritative standings from the
+  board (`/api/ladders` + per-ladder entries), exactly re-verifies our held certificates in
+  container, and emits `ladders_data.json` (baseline / current / goal / gap / progress + a small
+  per-ladder history). Autocorrelation is re-squared exactly with FLINT (`2N·max(v∗v)/S²`,
+  cached by cert sha256) and must reproduce our board value; c1 is confirmed accepted by the
+  site's exact checker. Read + verify only — it never submits. `selftest` passes.
+- **ladders.html** — map of all 15 tracked ladders. Two races we currently lead with exact,
+  machine-checked certificates are shown with an interval bar (literature baseline → proven
+  goal) and our verified marker + remaining gap + % closed; Ramsey R(5,5)/R(4,6)/R(3,10)/R(3,11)
+  and the kissing number are shown as best-known vs proven bound; open constructions and
+  bounties below. Served live from the `knots-live` branch (driver-refreshed each window),
+  with an embedded offline fallback; also published as a claude.ai artifact snapshot.
+- **driver_auto.sh** (repo + scratchpad in sync) — `commit_dashboard` now refreshes, secret-scans
+  and commits `ladders_data.json` + `ladders.html` each window alongside the knots data.
+
+Current standings (both FL05 #1, exactly verified):
+- autocorrelation C₁ (min): **1.502743478425058** vs rival brbrk97 1.50274348624304; goal (certified
+  lower bound, Kim–Pilanci) 1.2937. The gain over the Atris baseline is ~8.3e-9 of a 0.21 interval.
+- Fourier 𝒞(1) (max): **1.1465108308** vs rival brbrk97 1.1465108170; goal (upper bound, CMQR 2024)
+  1.14731 — ~2.3% of the baseline→upper gap closed.
+
+Not expanded: heavy optimizers (autocorrelation L-BFGS, heilbronn basin-hopping) stay in the
+existing niced `ladder_loop.sh`; heilbronn is a confirmed clean negative across n=10..16, so the
+loop's value here is honest re-verification + the live map, not more restarts.
