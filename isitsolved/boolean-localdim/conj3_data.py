@@ -293,7 +293,9 @@ def table():
     assert z3 is not None, "z3 required"
     posets = [chain(3), antichain(3), antichain(4),
               standard_example(2), standard_example(3), standard_example(4),
-              boolean(2), boolean(3),
+              standard_example(5), standard_example(6), standard_example(7),
+              standard_example(8), standard_example(9),
+              boolean(2), boolean(3), boolean(4),
               boolean1(2), boolean1(3), boolean1(4)]
     rows = []
     for P in posets:

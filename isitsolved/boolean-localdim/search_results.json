@@ -1,0 +1,17 @@
+{
+ "generated_at": 1797582013,
+ "nmax": 6,
+ "counts_by_n": {
+  "2": 2,
+  "3": 5,
+  "4": 16,
+  "5": 63,
+  "6": 318
+ },
+ "sigma_gt_dim_examples": [],
+ "summary": {
+  "total": 404,
+  "sigma_gt_dim": 0,
+  "ldim_lt_dim": 0
+ }
+}

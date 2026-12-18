@@ -91,25 +91,50 @@ values (chains 1, antichains 2, standard examples S_n → n, B_n → n).
 | S₂ | 4 | 2 | 2 | 2 | |
 | S₃ | 6 | 3 | 3 | 3 | |
 | **S₄** | 8 | **4** | **3** | **4** | ldim < dim |
+| **S₅** | 10 | **5** | **3** | **5** | ldim < dim |
+| **S₆** | 12 | **6** | **3** | **6** | ldim < dim |
+| **S₇** | 14 | **7** | **3** | **7** | ldim < dim |
+| **S₈** | 16 | **8** | **3** | **8** | ldim < dim |
+| **S₉** | 18 | **9** | **3** | **9** | ldim < dim |
 | B₂ | 4 | 2 | 2 | 2 | |
 | B₃ | 8 | 3 | 3 | 3 | |
+| **B₄** | 16 | **4** | **3** | **4** | ldim < dim |
 | B¹₂ | 3 | 2 | 2 | 2 | |
 | B¹₃ | 7 | 3 | 3 | 3 | |
 | **B¹₄** | 15 | **4** | **3** | **4** | ldim < dim |
 
 All values are exact (every ldim lower bound is certified by infeasibility at ldim−1 under
-the sound part cap).
+the sound part cap; `dim` validated against known values, including `dim(Sₙ)=n`, `dim(Bₙ)=n`).
+
+### Exhaustive sweep of all small posets
+
+`boolldim_search.py` enumerates **every** poset up to isomorphism on `n ≤ 6` elements
+(validated against OEIS A000112: 2, 5, 16, 63, 318 for n = 2..6) and computes the triple
+for each. Result (`search_results.json`):
+
+```
+n ≤ 6 : 404 non-isomorphic posets, ALL with σ = ldim = dim.
+         No poset with ≤ 6 elements separates ldim from dim, or σ from dim.
+```
+
+The first separation `ldim < dim` appears only at 8 elements (S₄).
 
 **Findings.**
-1. `ldim(S₄) = ldim(B¹₄) = 3 < 4 = dim` — computed exactly; the first regime where local
-   dimension strictly beats dimension.
-2. **σ = dim in every case computed**, so `f(d) = d` suffices across all these instances —
-   consistent with Conjecture 3 and the first concrete σ-data for it.
-3. Whenever `ldim < dim`, we find `σ > ldim` (S₄, B¹₄: σ = 4 > ldim = 3): achieving the
+1. `ldim(Sₙ) = 3` for every `n ≥ 4` while `dim(Sₙ) = n → ∞` (computed exactly through S₉,
+   18 elements) — local dimension is bounded on the standard examples although their
+   dimension is unbounded. Likewise `ldim(B₄) = ldim(B¹₄) = 3 < 4`.
+2. **σ = dim in every one of the 404 + families computed** — so `f(d) = d` suffices across
+   all of them. This is the first systematic σ-data for Conjecture 3, and all of it is
+   consistent with the conjecture holding with the *linear* bound `f(d) = d`. (The authors
+   prove `f` cannot be linear *in general* — Theorem 4, via the B¹ₙ family for large `n` —
+   so `f(d)=d` is necessarily an artifact of this small regime; the data pins down exactly
+   where the linear bound still holds: through dim 9 for standard examples and dim 4 for the
+   B¹ family, i.e. right up to the edge of the exact method.)
+3. Whenever `ldim < dim`, we find `σ > ldim` (e.g. S₉: σ = 9 > ldim = 3): achieving the
    optimal frequency genuinely costs more parts than the frequency itself — a small, exact
-   instance of the size/frequency tension Conjecture 3 is about. For the family B¹ₙ this
-   tension is what the paper's Theorem 4 shows must grow superlinearly; n ≤ 4 is the regime
-   just before that blow-up, where σ still equals dim. Pushing to B¹₅ (31 elements) is the
-   natural next data point but is beyond this exact z3 approach as written.
+   instance of the size/frequency tension Conjecture 3 is about, and precisely the quantity
+   whose superlinear growth Theorem 4 asserts. B¹₅ (31 elements) is the natural next data
+   point but is beyond this exact z3 approach as written.
 
-Reproduce: `python3 conj3_data.py selftest` then `python3 conj3_data.py table`.
+Reproduce: `python3 conj3_data.py selftest` then `python3 conj3_data.py table`;
+`python3 boolldim_search.py run 6` for the exhaustive sweep.
