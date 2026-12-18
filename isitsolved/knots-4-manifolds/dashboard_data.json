@@ -1,5 +1,5 @@
 {
- "generated_at": 1797562943,
+ "generated_at": 1797563257,
  "certified": 96,
  "target": 225,
  "open_remaining": 80,
@@ -18,21 +18,31 @@
  },
  "escalation": {
   "level": "60000 12",
-  "processed": 36,
+  "processed": 38,
   "hits_this_pass": 0
  },
  "pass": {
   "level": "60000 12",
   "total_open": 80,
-  "processed": 36,
+  "processed": 38,
   "found": 0,
   "in_flight": [
-   "13n869",
-   "13n903",
+   "13n1255",
+   "13n1350",
    "13n1094",
    "13n1244"
   ],
   "recent": [
+   {
+    "k": "13n903",
+    "f": false,
+    "s": 300
+   },
+   {
+    "k": "13n869",
+    "f": false,
+    "s": 300
+   },
    {
     "k": "13n764",
     "f": false,
@@ -152,22 +162,10 @@
     "k": "13a281",
     "f": false,
     "s": 300
-   },
-   {
-    "k": "13a274",
-    "f": false,
-    "s": 300
-   },
-   {
-    "k": "13a127",
-    "f": false,
-    "s": 300
    }
   ],
-  "pending_count": 44,
+  "pending_count": 42,
   "pending_sample": [
-   "13n869",
-   "13n903",
    "13n1094",
    "13n1244",
    "13n1255",
@@ -299,6 +297,11 @@
   "in_flight": "13n4495",
   "recent": [
    {
+    "k": "12n811",
+    "f": false,
+    "s": 396
+   },
+   {
     "k": "12n808",
     "f": false,
     "s": 763
@@ -422,11 +425,6 @@
     "k": "11n36",
     "f": false,
     "s": 438
-   },
-   {
-    "k": "13a27",
-    "f": false,
-    "s": 442
    }
   ],
   "pending_count": 24,
@@ -846,11 +844,11 @@
   ],
   [
    "13n869",
-   "f"
+   "k"
   ],
   [
    "13n903",
-   "f"
+   "k"
   ],
   [
    "13n909",
@@ -882,7 +880,7 @@
   ],
   [
    "13n1255",
-   "k"
+   "f"
   ],
   [
    "13n1258",
@@ -894,7 +892,7 @@
   ],
   [
    "13n1350",
-   "k"
+   "f"
   ],
   [
    "13n1389",
@@ -1426,6 +1424,11 @@
  },
  "recent_commits": [
   {
+   "h": "4403897",
+   "t": 1797562944,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "7ae6d43",
    "t": 1797562626,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1469,11 +1472,6 @@
    "h": "5d71f22",
    "t": 1797560310,
    "s": "leancert: kernel-checked certificate-checker foundation (Lean 4, no Mathlib)"
-  },
-  {
-   "h": "0a919da",
-   "t": 1797560088,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
  "history": [
