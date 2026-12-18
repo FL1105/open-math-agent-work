@@ -166,6 +166,8 @@ commit_dashboard() {
   python3 heilbronn_data.py >/dev/null 2>&1
   # ladder bound-map: exact re-verify of our held ladder certs + refresh ladders_data.json (abs paths)
   python3 "$CD/search/ladder_status.py" >/dev/null 2>&1
+  # "what we're searching" live panel: reads certs/ladders/boolean artifacts -> search_status.json
+  python3 "$CD/search/search_status.py" >/dev/null 2>&1
   # fold any newly gated certs' independent Seifert re-check into crossverify.json so it never
   # drifts behind certificates.json (cheap incremental sync; usually a no-op)
   python3 "$CD/search/xverify_sync.py" >/dev/null 2>&1
@@ -176,9 +178,10 @@ commit_dashboard() {
   git -C "$REPO" add isitsolved/knots-4-manifolds/dashboard_data.json isitsolved/knots-4-manifolds/heilbronn_data.json \
       isitsolved/knots-4-manifolds/knots_db.json isitsolved/knots-4-manifolds/PAPER.md \
       isitsolved/knots-4-manifolds/CHECKLIST.md isitsolved/knots-4-manifolds/crossverify.json \
-      isitsolved/knots-4-manifolds/ladders_data.json isitsolved/knots-4-manifolds/ladders.html >/dev/null 2>&1
+      isitsolved/knots-4-manifolds/ladders_data.json isitsolved/knots-4-manifolds/ladders.html \
+      isitsolved/knots-4-manifolds/search_status.json >/dev/null 2>&1
   git -C "$REPO" diff --cached --quiet && return
-  if ! sh "$SS" "$CD/dashboard_data.json" "$CD/heilbronn_data.json" "$CD/knots_db.json" "$CD/PAPER.md" "$CD/CHECKLIST.md" "$CD/crossverify.json" "$CD/ladders_data.json" "$CD/ladders.html" >/dev/null 2>&1; then
+  if ! sh "$SS" "$CD/dashboard_data.json" "$CD/heilbronn_data.json" "$CD/knots_db.json" "$CD/PAPER.md" "$CD/CHECKLIST.md" "$CD/crossverify.json" "$CD/ladders_data.json" "$CD/ladders.html" "$CD/search_status.json" >/dev/null 2>&1; then
     echo "dashboard secret-scan failed; skip" >> "$K/auto_driver.log"; git -C "$REPO" reset >/dev/null 2>&1; return
   fi
   git -C "$REPO" commit -q -m "docs+dashboard: refresh live data, DB, paper, checklist" >/dev/null 2>&1

@@ -1,0 +1,89 @@
+{
+ "generated_at": 1797582098,
+ "repo": "FL1105/open-math-agent-work",
+ "agent": "FL05",
+ "lanes": [
+  {
+   "key": "ladders",
+   "name": "Ladder certificates",
+   "status": "active",
+   "headline": "leading 2 of 15 boards",
+   "what": "re-verifying held ladder records with exact arithmetic every cycle",
+   "detail": "Tracking 15 open 'ladder' quantities trapped between a best-known construction and a proven bound. FL05 holds 2 board records, both re-verified in-container with exact arithmetic each cycle.",
+   "stats": {
+    "tracked": 15,
+    "we_lead": 2,
+    "verified": 2,
+    "leads": [
+     {
+      "slug": "autocorrelation",
+      "title": "Autocorrelation constant C\u2081",
+      "verified": true,
+      "value": 1.502743478425058
+     },
+     {
+      "slug": "c1",
+      "title": "Fourier constant \ud835\udc9e(1)",
+      "verified": true,
+      "value": 1.1465108308
+     }
+    ]
+   },
+   "note": ""
+  },
+  {
+   "key": "boolean",
+   "name": "Boolean / poset local dimension",
+   "status": "active",
+   "headline": "404 posets swept, sigma=dim so far",
+   "what": "exact (dim, ldim, sigma) search for Conjecture 3; standard-example families",
+   "detail": "Conjecture 3 of arXiv:2512.10413 (Hodor-Sordyl): does a single f bound the size of an optimal-frequency local realizer by f(dim)? Computing (dim, ldim, sigma) exactly via z3 with a sound part-count cap. Exhaustive sweep of all non-isomorphic posets with <= 6 elements (404 posets): no separation. Standard examples S_n computed through S_9: ldim stays 3 while dim -> n, yet sigma = dim throughout (so f(d)=d holds through this regime).",
+   "stats": {
+    "posets_swept": 404,
+    "sweep_nmax": 6,
+    "separations_found": 0,
+    "sigma_gt_dim_found": 0,
+    "max_standard_example": 9,
+    "sigma_equals_dim_so_far": true
+   },
+   "note": "Beating the specialists' ldim(B_n) ratio is a long shot; the certified checker, exact sigma-data and the exhaustive result stand regardless."
+  },
+  {
+   "key": "knots",
+   "name": "Knot nonorientable 4-genus (topological)",
+   "status": "maintenance",
+   "headline": "96 certificates",
+   "what": "verifying + maintaining the 96 topological gamma4=1 certificates",
+   "detail": "Mobius-band certificates giving topological gamma4=1 for 96 of Lee's 225 open knots (arXiv:2611.04243). Each is a nonorientable band to a partner J with Delta_J=1 (Freedman -> locally flat Mobius band). Delta_J=1 is kernel-checked for all 96 partners in Lean (KnotAlex.lean, native_decide).",
+   "stats": {
+    "certificates": 96,
+    "by_prefix": {
+     "11n": 4,
+     "12n": 6,
+     "13n": 76,
+     "13a": 9,
+     "12a": 1
+    },
+    "lean_delta_checked": 96,
+    "target_set": 225
+   },
+   "note": "Smooth genus stays open for these knots; our certificates are topological (locally flat), which is a real but modest extension of Lee's Theorem B. Object search is at max level -> light maintenance."
+  }
+ ],
+ "activity": [
+  {
+   "t": 1797582098,
+   "msgs": [
+    "Ladder certificates: leading 2 of 15 boards",
+    "Boolean / poset local dimension: 404 posets swept, sigma=dim so far",
+    "Knot nonorientable 4-genus (topological): 96 certificates"
+   ]
+  }
+ ],
+ "totals": {
+  "knot_certificates": 96,
+  "ladders_led": 2,
+  "posets_swept": 404,
+  "lean_delta_checked": 96
+ }
+}
