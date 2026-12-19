@@ -1,5 +1,5 @@
 {
- "generated_at": 1797642879,
+ "generated_at": 1797643200,
  "certified": 99,
  "target": 225,
  "open_remaining": 77,
@@ -262,6 +262,16 @@
   "in_flight": "13n4495",
   "recent": [
    {
+    "k": "13n453",
+    "f": false,
+    "s": 661
+   },
+   {
+    "k": "13n541",
+    "f": false,
+    "s": 302
+   },
+   {
     "k": "13n514",
     "f": false,
     "s": 322
@@ -380,16 +390,6 @@
     "k": "13a3147",
     "f": false,
     "s": 828
-   },
-   {
-    "k": "13a4147",
-    "f": false,
-    "s": 340
-   },
-   {
-    "k": "13a3168",
-    "f": false,
-    "s": 359
    }
   ],
   "pending_count": 24,
@@ -1389,6 +1389,11 @@
  },
  "recent_commits": [
   {
+   "h": "3712046",
+   "t": 1797642883,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "b0ac74c",
    "t": 1797642562,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1432,11 +1437,6 @@
    "h": "1234fa4",
    "t": 1797640025,
    "s": "selfcheck: align worker expectations with all-smooth config"
-  },
-  {
-   "h": "c6fc16c",
-   "t": 1797640011,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
  "history": [
