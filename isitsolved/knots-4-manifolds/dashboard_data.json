@@ -1,5 +1,5 @@
 {
- "generated_at": 1797700273,
+ "generated_at": 1797700596,
  "certified": 99,
  "target": 225,
  "open_remaining": 77,
@@ -262,6 +262,11 @@
   "in_flight": null,
   "recent": [
    {
+    "k": "13n4192",
+    "f": false,
+    "s": 859
+   },
+   {
     "k": "13n3479",
     "f": false,
     "s": 1006
@@ -385,11 +390,6 @@
     "k": "13n3505",
     "f": false,
     "s": 682
-   },
-   {
-    "k": "13n3496",
-    "f": false,
-    "s": 415
    }
   ],
   "pending_count": 0,
@@ -1363,6 +1363,11 @@
  },
  "recent_commits": [
   {
+   "h": "0368711",
+   "t": 1797700276,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "9f31013",
    "t": 1797699957,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1406,11 +1411,6 @@
    "h": "68a871c",
    "t": 1797697649,
    "s": "selfcheck: plateau flag tracks smooth-lane progress, not frozen topo certs"
-  },
-  {
-   "h": "6af45ca",
-   "t": 1797697388,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
  "history": [
