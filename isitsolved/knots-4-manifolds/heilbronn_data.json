@@ -1,5 +1,5 @@
 {
- "generated_at": 1797708768,
+ "generated_at": 1797709090,
  "problem": "Heilbronn's triangle problem in the unit square",
  "slug": "heilbronn",
  "goal": "place n points in the unit square maximising the smallest triangle area",
