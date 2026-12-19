@@ -79,8 +79,8 @@ def main():
 
     flags = []
     if procs["driver"] == 0: flags.append("DRIVER DOWN")
-    if procs["escalation"] < 2 and open_now > 0: flags.append(f"escalation workers low ({procs['escalation']}/2)")
-    if procs["bandslice"] == 0: flags.append("bandslice worker down")
+    # Topological escalation intentionally PAUSED (2026-12-18, user: all 4 cores on smooth) -> 0 is expected, not flagged.
+    if procs["bandslice"] < 3: flags.append(f"bandslice shards low ({procs['bandslice']}/3)")
     if procs["smoothup"] == 0: flags.append("smoothup (Route-2 smooth) worker down")
     if vfail: flags.append(f"VERIFY REJECTS={vfail} (investigate correctness)")
     if errs > 5: flags.append(f"{errs} error lines in worker logs")
