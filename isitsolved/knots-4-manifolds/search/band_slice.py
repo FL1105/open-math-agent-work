@@ -133,27 +133,42 @@ def main():
     tl, out, w, nw = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
     ndiag = int(sys.argv[5]) if len(sys.argv) > 5 else 300
     kmax = int(sys.argv[6]) if len(sys.argv) > 6 else 6
-    _pass = os.environ.get("BS_PASS", "0")   # rotates per driver window -> the lane LOOPS
     tasks = [l.strip() for l in open(tl) if l.strip()]
-    for i, tk in enumerate(tasks):
-        if i % nw != w:
-            continue
-        # a real hit (smoothcert_) is permanent; the "done" marker is per-pass so fresh passes
-        # (new seeds / deeper diagrams) re-attack every knot instead of idling after one sweep.
-        if os.path.exists(os.path.join(KN, f"smoothcert_{tk}.json")) or os.path.exists(os.path.join(KN, f"bsdone_{tk}_p{_pass}")):
-            continue
-        t0 = time.time()
-        _seed = 4242 + int(os.environ.get("BS_PASS", "0")) * 6151   # fresh bands per pass
-        _budget = int(os.environ.get("BS_BUDGET", "1100"))          # per-knot wall-clock budget
-        r = attack(tk, ndiag, kmax, seed=_seed, budget_sec=_budget)
-        if r:
-            json.dump(r, open(os.path.join(KN, f"smoothcert_{tk}.json"), "w"))
-            open(out, "a").write(json.dumps({"task": tk, "found": True, "det": r["det"], "sec": round(time.time() - t0)}) + "\n")
-            print(f"{tk}: SMOOTH-HIT det={r['det']} ({round(time.time()-t0)}s)", flush=True)
-        else:
-            open(os.path.join(KN, f"bsdone_{tk}_p{_pass}"), "w").write("")
-            open(out, "a").write(json.dumps({"task": tk, "found": False, "sec": round(time.time() - t0)}) + "\n")
-            print(f"{tk}: none ({round(time.time()-t0)}s)", flush=True)
+    _budget = int(os.environ.get("BS_BUDGET", "1100"))          # per-knot wall-clock budget
+    # The lane LOOPS: it advances its OWN pass counter (fresh seeds / deeper diagrams) only AFTER a
+    # full sweep of this shard's targets is complete, then re-attacks them all -- so no core idles
+    # once a pass finishes, and no knot is starved mid-pass. (Decoupled from the topological te_pass,
+    # which no longer advances while topo escalation is paused.) A smoothcert_ hit is permanent;
+    # bsdone_<task>_p<pass> is per-pass scheduling only. Every hit is still independently re-verified
+    # downstream by apply_bandslice.py -- this changes scheduling, NOT verification.
+    p = int(os.environ.get("BS_PASS", "0"))
+    while True:
+        attempted = 0
+        live = 0
+        for i, tk in enumerate(tasks):
+            if i % nw != w:
+                continue
+            if os.path.exists(os.path.join(KN, f"smoothcert_{tk}.json")):
+                continue                      # permanently solved -> never re-attack
+            live += 1
+            if os.path.exists(os.path.join(KN, f"bsdone_{tk}_p{p}")):
+                continue                      # already attempted this pass
+            attempted += 1
+            t0 = time.time()
+            _seed = 4242 + p * 6151           # fresh bands per pass
+            r = attack(tk, ndiag, kmax, seed=_seed, budget_sec=_budget)
+            if r:
+                json.dump(r, open(os.path.join(KN, f"smoothcert_{tk}.json"), "w"))
+                open(out, "a").write(json.dumps({"task": tk, "found": True, "det": r["det"], "sec": round(time.time() - t0)}) + "\n")
+                print(f"{tk}: SMOOTH-HIT det={r['det']} ({round(time.time()-t0)}s)", flush=True)
+            else:
+                open(os.path.join(KN, f"bsdone_{tk}_p{p}"), "w").write("")
+                open(out, "a").write(json.dumps({"task": tk, "found": False, "sec": round(time.time() - t0)}) + "\n")
+                print(f"{tk}: none ({round(time.time()-t0)}s)", flush=True)
+        if live == 0:
+            break                             # this shard's whole partition is permanently solved
+        if attempted == 0:
+            p += 1                            # pass complete -> advance to fresh seeds and re-sweep
 
 if __name__ == "__main__":
     main()
