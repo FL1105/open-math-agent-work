@@ -1,5 +1,5 @@
 {
- "generated_at": 1797664820,
+ "generated_at": 1797665136,
  "certified": 99,
  "target": 225,
  "open_remaining": 77,
@@ -257,10 +257,15 @@
  },
  "bandslice": {
   "targets": 225,
-  "processed": 208,
+  "processed": 209,
   "hits": 0,
   "in_flight": "13n4726",
   "recent": [
+   {
+    "k": "13n4848",
+    "f": false,
+    "s": 445
+   },
    {
     "k": "13n4750",
     "f": false,
@@ -385,20 +390,14 @@
     "k": "13n4290",
     "f": false,
     "s": 1827
-   },
-   {
-    "k": "13n4205",
-    "f": false,
-    "s": 339
    }
   ],
-  "pending_count": 17,
+  "pending_count": 16,
   "pending_sample": [
    "13n4726",
    "13n4756",
    "13n4775",
    "13n4778",
-   "13n4848",
    "13n4852",
    "13n4860",
    "13n4886",
@@ -1382,6 +1381,11 @@
  },
  "recent_commits": [
   {
+   "h": "c206ab4",
+   "t": 1797664823,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "7892385",
    "t": 1797664503,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1424,11 +1428,6 @@
   {
    "h": "2da5cdc",
    "t": 1797661957,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "3eb5660",
-   "t": 1797661637,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
@@ -2059,6 +2058,10 @@
   },
   {
    "t": 1797662270,
+   "n": 99
+  },
+  {
+   "t": 1797665136,
    "n": 99
   }
  ],
