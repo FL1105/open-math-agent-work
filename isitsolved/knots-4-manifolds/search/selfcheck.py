@@ -70,12 +70,13 @@ def main():
     if os.path.exists(STATE):
         try: hist = json.load(open(STATE)).get("hist", [])
         except Exception: hist = []
-    hist.append({"t": now, "ncert": ncert, "proc": proc})
+    hist.append({"t": now, "ncert": ncert, "proc": proc, "bsdone": markers["bsdone"]})
     hist = hist[-60:]
     json.dump({"hist": hist}, open(STATE, "w"))
     # delta over last ~8h (previous recorded point)
     prev = hist[-2] if len(hist) >= 2 else None
     delta = {"since_prev_cert": ncert - prev["ncert"], "hours": round((now - prev["t"]) / 3600, 1)} if prev else {}
+    dbs = (markers["bsdone"] - prev["bsdone"]) if (prev and prev.get("bsdone") is not None) else 1
 
     flags = []
     if procs["driver"] == 0: flags.append("DRIVER DOWN")
@@ -86,8 +87,11 @@ def main():
     if errs > 5: flags.append(f"{errs} error lines in worker logs")
     if free < 300*1024*1024: flags.append(f"LOW DISK free={free//(1024*1024)}MB")
     if timing.get("over_1800s", 0) >= 3: flags.append(f"{timing['over_1800s']} knots exceed 30min/scan (CPU sink)")
-    if prev and delta.get("since_prev_cert") == 0 and delta.get("hours", 0) >= 6:
-        flags.append(f"PLATEAU: 0 new certs in {delta['hours']}h at level {level}")
+    # Topo escalation is intentionally paused (all cores on smooth), so frozen topo certs are
+    # expected and not alarming on their own. Only flag a genuine stall: no new certs AND the
+    # smooth lanes making no new search attempts (bsdone marker count flat) over the window.
+    if prev and delta.get("since_prev_cert") == 0 and dbs == 0 and delta.get("hours", 0) >= 6:
+        flags.append(f"STALL: no new certs and no smooth-search progress (bsdone flat) in {delta['hours']}h at level {level}")
 
     print(json.dumps({
         "at": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(now)),
