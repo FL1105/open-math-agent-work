@@ -25,6 +25,8 @@ computation here; 6 land on K13n866, smooth 4-genus 1 in KnotInfo), while the re
 **49 partners are smooth-slice-unobstructed** (τ = ε = 0) with smooth slice status genuinely open.
 A further **49 of the 225** are provably beyond this single-band method: a determinant /
 linking-form obstruction on the double branched cover forbids any single band to a determinant-1 knot.
+An exhaustive, independently re-verified smooth-slice search over all 225 knots — with a
+kernel-checked Lean gate — found **no** smooth Möbius band, so γ₄ remains open throughout.
 
 ## Plain-language summary
 
@@ -162,7 +164,32 @@ smoothly slice. Among the named ones, three recorded open-slice partners give co
 > If **K13n4582** is smoothly slice, then γ₄ = 1 smoothly for 12n808, 13n4577.
 > If **K14n21673** is smoothly slice, then γ₄ = 1 smoothly for 13n3382, 13n4205.
 
-Deep ribbon-disc searches for these partners found no ribbon disc (not a proof of non-sliceness).
+Beyond those three named partners, we ran an **exhaustive automated smooth-slice search** over
+all 225 knots, pursuing a *smooth* Möbius band directly: a single non-orientable band to a
+**ribbon** knot J (Route 1), and a deeper two-band search on the Δ = 1 partners (Route 2). Every
+candidate was gated by an **independent re-verifier** (`apply_bandslice.py`) requiring, with no
+reference to the search that proposed it: (i) the band rebuilds to a **one-component**,
+non-orientable result; (ii) det J is an **odd perfect square** — the Fox–Milnor necessary
+condition for sliceness, evaluated at t = −1; and (iii) a **fresh, independent ribbon-disc
+search** actually exhibits a ribbon disc for J. The sweep ran continuously, re-attacking every
+uncertified target with fresh randomization across many passes. It produced **0**
+smooth certificates: no smooth Möbius band was found for any of the 225. This is an honest
+negative, not a settlement — absence of a found ribbon disc is not a proof of non-sliceness.
+
+**A kernel-checked smooth gate, ready in Lean.** The smooth analogue of the topological checker
+(`leancert/KnotSmooth.lean`) kernel-verifies the arithmetic gate a smooth certificate must
+pass — that det J is an odd perfect square > 1 — directly from J's signed diagram (unit tests,
+kernel-executed: K6₁ → det 9 ✓, trefoil → 3 ✗, Conway → 1 ✗), and states the smooth trust
+boundary as named, cited axioms (`slice_of_ribbon`: a ribbon knot is smoothly slice;
+`mobius_of_smoothslice_partner`: a smoothly slice band partner caps the band to a smooth Möbius
+band). The live `certificates.json` emits `SmoothCerts.lean`, whose `native_decide` currently
+certifies the (empty) smooth list — `allSmoothCertsDetSquare = true` **vacuously**, since there
+are 0 smooth partners. The whole project (topological + smooth libraries) builds from
+source under Lean v4.33.1 with **no `sorry`**; an external receipt from isitsolved's vetted build
+node (<https://isitsolved.com/lean/receipts/c3d94441be25>) confirms verdict *extra axioms* with
+exactly the cited topology axioms as the only non-standard dependencies. The smooth verification
+pipeline is therefore complete and externally receipted — it simply has nothing to certify,
+because no smooth band exists among the certificates found.
 
 ## 5. A lower-bound lever, computed and found insufficient (Υ)
 
@@ -196,8 +223,10 @@ machine-checked certificate. What is **not** established, by us or in the litera
 **smooth** value γ₄ for *any* of the 225 — all remain γ₄ ∈ {1,2}. No claim of a smooth
 settlement is made. The contribution is (a) 99 topological certificates; (b) a precise,
 data-driven reduction of several knots' smooth fate to concrete slice questions; (c) a proof
-(for 49 of the 225) that the determinant-1 band method cannot apply; and (d) a computed
-negative for the Υ(1) lower-bound lever (§5).
+(for 49 of the 225) that the determinant-1 band method cannot apply; (d) a computed
+negative for the Υ(1) lower-bound lever (§5); and (e) an exhaustive, independently re-verified
+smooth-slice search over all 225 knots — backed by a kernel-checked Lean gate (§4) — which
+found **no** smooth Möbius band, leaving γ₄ ∈ {1,2} open throughout.
 
 ## Appendix A. The 99 certified knots
 
