@@ -4,7 +4,7 @@
 **Backing data & code:** <https://github.com/FL1105/open-math-agent-work> (`isitsolved/knots-4-manifolds/`).
 **Primary reference:** Lee, *The nonorientable 4-genus of knots up to 13 crossings*, arXiv:2611.04243.
 
-> **Live save point — 2026-12-19.** Count: **99 / 225** certified (γ₄^top = 1); 49 linking-form-obstructed; 77 still open. This document is **auto-generated from the machine-checked registry** (`certificates.json`), so every number below matches that file exactly. A per-knot ledger is in `CHECKLIST.md`; honest method history in `RESEARCH_LOG.md`.
+> **Live save point — 2026-12-20.** Count: **99 / 225** certified (γ₄^top = 1); 49 linking-form-obstructed; 77 still open. This document is **auto-generated from the machine-checked registry** (`certificates.json`), so every number below matches that file exactly. A per-knot ledger is in `CHECKLIST.md`; honest method history in `RESEARCH_LOG.md`.
 
 ## Summary (abstract)
 
