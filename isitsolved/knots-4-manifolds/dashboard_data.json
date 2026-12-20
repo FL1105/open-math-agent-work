@@ -1,5 +1,5 @@
 {
- "generated_at": 1797728449,
+ "generated_at": 1797728771,
  "certified": 99,
  "target": 225,
  "open_remaining": 77,
@@ -262,6 +262,16 @@
   "in_flight": null,
   "recent": [
    {
+    "k": "13n849",
+    "f": false,
+    "s": 310
+   },
+   {
+    "k": "13a4000",
+    "f": false,
+    "s": 668
+   },
+   {
     "k": "13n869",
     "f": false,
     "s": 367
@@ -380,16 +390,6 @@
     "k": "13a4693",
     "f": false,
     "s": 412
-   },
-   {
-    "k": "13a4154",
-    "f": false,
-    "s": 494
-   },
-   {
-    "k": "13a3517",
-    "f": false,
-    "s": 342
    }
   ],
   "pending_count": 0,
@@ -1363,6 +1363,16 @@
  },
  "recent_commits": [
   {
+   "h": "fd70762",
+   "t": 1797728719,
+   "s": "paper: fold in the exhaustive smooth-slice search (honest negative) + Lean smooth gate"
+  },
+  {
+   "h": "9ddb76a",
+   "t": 1797728453,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "7be36b2",
    "t": 1797728132,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1400,16 +1410,6 @@
   {
    "h": "f782e54",
    "t": 1797725897,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "319ee4f",
-   "t": 1797725575,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "1c00bee",
-   "t": 1797725254,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
