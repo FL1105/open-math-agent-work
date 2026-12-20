@@ -1,5 +1,5 @@
 {
- "generated_at": 1797728771,
+ "generated_at": 1797729088,
  "certified": 99,
  "target": 225,
  "open_remaining": 77,
@@ -262,6 +262,21 @@
   "in_flight": null,
   "recent": [
    {
+    "k": "13n903",
+    "f": false,
+    "s": 341
+   },
+   {
+    "k": "13a4147",
+    "f": false,
+    "s": 466
+   },
+   {
+    "k": "13n938",
+    "f": false,
+    "s": 415
+   },
+   {
     "k": "13n849",
     "f": false,
     "s": 310
@@ -375,21 +390,6 @@
     "k": "13a488",
     "f": false,
     "s": 1352
-   },
-   {
-    "k": "13n205",
-    "f": false,
-    "s": 334
-   },
-   {
-    "k": "13a4031",
-    "f": false,
-    "s": 733
-   },
-   {
-    "k": "13a4693",
-    "f": false,
-    "s": 412
    }
   ],
   "pending_count": 0,
@@ -1363,6 +1363,11 @@
  },
  "recent_commits": [
   {
+   "h": "fad6f54",
+   "t": 1797728775,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "fd70762",
    "t": 1797728719,
    "s": "paper: fold in the exhaustive smooth-slice search (honest negative) + Lean smooth gate"
@@ -1405,11 +1410,6 @@
   {
    "h": "14b0278",
    "t": 1797726214,
-   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "f782e54",
-   "t": 1797725897,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
   }
  ],
