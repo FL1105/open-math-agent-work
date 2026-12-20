@@ -1,0 +1,5 @@
+name = "zigzagcert"
+defaultTargets = ["ZigZag"]
+
+[[lean_lib]]
+name = "ZigZag"
