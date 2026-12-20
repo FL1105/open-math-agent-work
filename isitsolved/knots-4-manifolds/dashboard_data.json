@@ -1,5 +1,5 @@
 {
- "generated_at": 1797731814,
+ "generated_at": 1797732135,
  "certified": 99,
  "target": 225,
  "open_remaining": 77,
@@ -1363,6 +1363,11 @@
  },
  "recent_commits": [
   {
+   "h": "f4cbf80",
+   "t": 1797731818,
+   "s": "docs+dashboard: refresh live data, DB, paper, checklist"
+  },
+  {
    "h": "24a19c2",
    "t": 1797731498,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
@@ -1406,11 +1411,6 @@
    "h": "fad6f54",
    "t": 1797728775,
    "s": "docs+dashboard: refresh live data, DB, paper, checklist"
-  },
-  {
-   "h": "fd70762",
-   "t": 1797728719,
-   "s": "paper: fold in the exhaustive smooth-slice search (honest negative) + Lean smooth gate"
   }
  ],
  "history": [
