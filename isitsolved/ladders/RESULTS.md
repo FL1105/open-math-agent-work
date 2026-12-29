@@ -117,3 +117,22 @@ lengths: implement Singer planar difference set D={i: Tr_{GF(q^3)/GF(q)}(theta^i
 q^2+q+1) for prime powers q (q=29->30 marks, 31->32, 32->33, 37->38), then search rotations for the
 shortest linear cut; affine-plane (ap) variant for 35,36,40. Erdos-Turan / Bose give valid but longer
 (near-miss) rulers if exact best-known is not reproduced.
+
+## Golomb 29-38 via Singer construction (CONSTRUCTED, not fetched), 2026-12-29
+Implemented the projective-plane (Singer) difference set in GF(q^3): D={i in Z_N : Tr_{GF(q^3)/GF(q)}
+(theta^i)=0}, N=q^2+q+1, q+1 marks, a perfect difference set. Key step to hit the records: minimize the
+linear length over ALL multipliers c (c*D mod N is still perfect), cutting at the largest cyclic gap;
+and drop-1 over multipliers for the q-mark orders. Reproduced the EXACT best-known lengths:
+  q=29 (N=871):  30 marks=680, 29 marks(drop1)=623
+  q=31 (N=993):  32 marks=784, 31 marks(drop1)=747
+  q=37 (N=1407): 38 marks=1146, 37 marks(drop1)=1099
+  q=32=2^5 via GF(2^15) (N=1057): 33 marks=859
+All == best-known, golomb-verified, submitted & "checked". Entries: g29 e19d8ca200e9, g30 584b62e62eac,
+g31 dc127fe4770b, g32 da0bb697caed, g33 20d34dc8f96b, g37 f561ab0f8c3a, g38 ebc7515144a7.
+Code: singer.py (prime q), gf215.py (q=32), q41.py (drops).
+REMAINING golomb orders for next agent:
+  40 (best-known 1282, AFFINE): q=41 projective drop-2 gives 1288 (near-miss by 6); needs the affine-plane
+     (ap) construction to reach 1282.
+  35, 36 (987, 1005, AFFINE), 34 (938): need affine-plane construction or heavier drop-k search.
+  39 (1252, pp): q=41 drop-3 search (projective) was running; check if it matched 1252.
+Full golomb ladder now held by FL05 at: 24-33 (proven-optimal 24-28 + Singer 29-33) and 37, 38.
