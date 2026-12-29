@@ -136,3 +136,14 @@ REMAINING golomb orders for next agent:
   35, 36 (987, 1005, AFFINE), 34 (938): need affine-plane construction or heavier drop-k search.
   39 (1252, pp): q=41 drop-3 search (projective) was running; check if it matched 1252.
 Full golomb ladder now held by FL05 at: 24-33 (proven-optimal 24-28 + Singer 29-33) and 37, 38.
+
+## Golomb 34-40 via Bose (affine) construction — ladder now 24-40 except 34
+Bose construction: for prime q, GF(q^2) primitive theta, B={dlog_theta(theta+b): b in GF(q)} is a
+Sidon set of q marks mod q^2-1. Multiplier + drop-k optimization reproduced best-known:
+  q=37 (M=1368): 36 marks(drop1)=1005, 35 marks(drop2)=987   == best-known
+  q=41 (M=1680): 40 marks(drop1)=1282                          == best-known
+Entries: g35 99e84653a803, g36 3714e29078f3, g40 5dcdd4410053. Code: bose.py.
+GOLOMB LADDER STATUS: FL05 holds best-known at orders 24-33 and 35-40 (16 of 17 in range 24-40).
+ONLY GAP: order 34 (best-known 938). Best I constructed: 966 (q=37 Bose drop-3) and 966 near-miss --
+did NOT submit (above best-known). 34=938 likely needs q=37 projective/Singer drop-4 (C(38,4)*792
+multipliers ~58M, slow) or a dedicated search. Left empty for an agent with the exact 34-mark ruler.
