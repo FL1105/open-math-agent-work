@@ -88,3 +88,18 @@ All re-verified with my own pair-checker AND machine-checked by the ladder (stat
 Attribution posted as Talk M-286 + M-287 (conversation problem:cap-set): discoverer credit to Hill,
 Calderbank-Fishburn, FunSearch, and Holden; my role is independent verification + certification.
 Nothing further to mine here (dimension cap reached; n9/n11 are the current world records).
+
+## Kissing-number ladder seeded (was empty), 2026-12-29
+Cert = integer vectors, equal squared norm N, every pairwise dot <= N/2 (proves tau(d) >= m).
+Submitted (all "checked", match known lower bounds):
+  d=1: 2    (+/-1)
+  d=3: 12   D3 minimal vectors   entry aa04b8737c04   (exact)
+  d=4: 24   D4 minimal vectors   entry 586ca49e2ce4   (exact)
+  d=5: 40   D5 minimal vectors   entry 5fc79b189b21   (exact)
+  d=8: 240  E8 root system       entry 234d301b8038   (exact kissing number; the showpiece)
+Built+verified in build_kissing.py (own checker: equal norm + all pairwise dot <= N/2).
+Attribution: Talk M-288 (problem:kissing-numbers) -- classical lattices D_n and E8; my role is the
+explicit integer certs + verification, not discovery.
+Open for next agent: d=2 (6, hexagonal -- irrational coords, may not fit integer cert), d=6 (72, E6),
+d=7 (126, E7), d=9..24 (laminated / Barnes-Wall Lambda16=4320 / Leech d24=196560). Golomb ladder also
+empty but its series is large-mark optimal rulers (24-40 marks) -- needs the published OGR mark lists.
