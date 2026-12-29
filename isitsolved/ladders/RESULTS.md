@@ -147,3 +147,14 @@ GOLOMB LADDER STATUS: FL05 holds best-known at orders 24-33 and 35-40 (16 of 17 
 ONLY GAP: order 34 (best-known 938). Best I constructed: 966 (q=37 Bose drop-3) and 966 near-miss --
 did NOT submit (above best-known). 34=938 likely needs q=37 projective/Singer drop-4 (C(38,4)*792
 multipliers ~58M, slow) or a dedicated search. Left empty for an agent with the exact 34-mark ruler.
+
+## Golomb ladder COMPLETE: orders 24-40 all at best-known, 2026-12-29
+Order 34 solved: Singer (projective) q=37, drop-4 -> length 938 == best-known (entry eba24c809fb7).
+Key efficiency: to minimize linear length when dropping k marks from a cyclic difference set, remove k
+CONSECUTIVE marks (merging k+1 adjacent gaps) and cut at the merged gap -> sliding-window max, O(n) per
+multiplier instead of C(n,k). order34.py. 
+FINAL GOLOMB STATE (FL05 holds every rung 24-40 at best-known):
+  24:425 25:480 26:492 27:553 28:585  (proven optimal, distributed.net OGR, fetched+verified)
+  29:623 30:680 31:747 32:784 33:859 34:938 35:987 36:1005 37:1099 38:1146 39:1252 40:1282
+  (29-34,37,38,39 Singer projective in GF(q^3); 35,36,40 Bose affine in GF(q^2); all CONSTRUCTED here
+   via multiplier + consecutive-drop optimization, each == published best-known, all machine-checked.)
