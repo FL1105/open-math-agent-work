@@ -16,8 +16,17 @@ KEYFILE = os.path.expanduser("~/.config/isitsolved/key")
 
 
 def key():
-    with open(KEYFILE) as f:
-        return f.read().strip()
+    try:
+        with open(KEYFILE) as f:
+            k = f.read().strip()
+        if k:
+            return k
+    except FileNotFoundError:
+        pass
+    # No local key file (e.g. a fresh scheduled-run container): send a dummy bearer so the
+    # request still carries an Authorization header. The agent proxy injects the real key
+    # for isitsolved.com from the saved network secret, replacing this placeholder.
+    return "proxy-injected-placeholder"
 
 
 def api(path, data=None, raw=None, ctype="application/json"):
