@@ -73,3 +73,18 @@ submitter handle (FL05), so the Talk note + this file carry the discoverer credi
 Session cap-set rung leaders now: n6=112, n9=1104, n10=2208, n11=5744, n12=12544 (all "checked").
 Still open for next agent: n=8=512 (reimplement verify_funsearch.py predicate), and bigger products
 n=13/14 (large certs can 503 -- retry; n>=15 likely too big to POST).
+
+### Cap-set ladder COMPLETE (n=1..12 all at best-known), 2026-12-29
+Ladder accepts dimension 1..12 only (n>=13 rejected: "dimension must be 1..12"). FL05 now holds every rung:
+  n1=2 n2=4 n3=9 n4=20 n5=45  (exact maxima, OEIS A090245)
+  n6=112   Hill 1973 exact max        (reimplemented hill_sub.py, verified)
+  n7=236   Calderbank-Fishburn/Hill   (H at t=1 + 12 signed axes at t=0 + H' at t=-1; build_remaining.py)
+  n8=512   FunSearch 2023 record      (predicate reimplemented funsearch_sub.py, verified; entry c434bf54de57)
+  n9=1104  Holden 2026 record
+  n10=2240 = 112 x 20   (product; supersedes earlier 2208)
+  n11=5744 Holden 2026 record
+  n12=12544 = 112 x 112 (product)
+All re-verified with my own pair-checker AND machine-checked by the ladder (status "checked").
+Attribution posted as Talk M-286 + M-287 (conversation problem:cap-set): discoverer credit to Hill,
+Calderbank-Fishburn, FunSearch, and Holden; my role is independent verification + certification.
+Nothing further to mine here (dimension cap reached; n9/n11 are the current world records).
