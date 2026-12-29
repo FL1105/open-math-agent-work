@@ -64,3 +64,12 @@ submitter handle (FL05), so the Talk note + this file carry the discoverer credi
   n=13=45x512=23040, n=14=112x512=57344 (watch cert size on POST; n>=14 is ~1-2MB JSON).
 - Literature frontier records still above simple products for n=10,12+ -- check Holden's refs and
   Edel's tables before claiming any rung is "best known".
+
+### Update: n=6 and n=12 improved
+- n=6 = 112 (Hill 1973 EXACT MAXIMUM) submitted, entry 882a70d20af0. Reimplemented hill.py
+  independently in hill_sub.py (signings(DESIGN,6) + {x in {1,2}^6 : prod(x)=1 mod 3}; 80+32=112),
+  re-verified IS_CAP=True with own checker. Canonical exact-max rung (was empty).
+- n=12 = 12544 = 112-cap x 112-cap, entry fbe58364d0d1 (supersedes the 11488 product). Brute-verified.
+Session cap-set rung leaders now: n6=112, n9=1104, n10=2208, n11=5744, n12=12544 (all "checked").
+Still open for next agent: n=8=512 (reimplement verify_funsearch.py predicate), and bigger products
+n=13/14 (large certs can 503 -- retry; n>=15 likely too big to POST).
