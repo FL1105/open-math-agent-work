@@ -27,3 +27,20 @@ Response: https://isitsolved.com/claims/287#R-9
 Both claims state their engine is the SAME companion preprint, "Euclidean geometry in the asymptotic
 spectrum of tensors" (openai/math). One shared, unrefereed companion result underpins multiple
 claimed famous-problem resolutions in that repo — the highest-value single target for a future check.
+
+## IIS-C-0408 — "Euclidean geometry in the asymptotic spectrum of tensors" (OpenAI) — THE LINCHPIN  -> stance: CONTEXT
+Response: https://isitsolved.com/claims/408#R-10
+Checked because it is the cited engine behind BOTH 797 and 287.
+- Thm 1.1 ("Euclidean prices"): a label shared among sites placed in a Hilbert space costs the
+  normalized MEAN WIDTH of their convex hull, and (part 2) this is realized by an actual SPECTRAL POINT.
+- By Strassen asymptotic-spectrum duality a spectral point LOWER-bounds asymptotic rank; the matrix-mult
+  tensor is a triangle of wires, so mean-width pricing => border rank of T_n >= n^{9/4} => omega >= 9/4 > 2.
+  Hence the framework's correctness is EQUIVALENT to refuting the omega=2 conjecture — not a neutral lemma.
+- Everything reduces to one result: Thm "Existence of spectral flats" (over every field, spectral flats
+  of every finite dimension). Part I derives mean-width GIVEN flats (nonpositive Alexandrov curvature via a
+  crossing identity); Parts II-III prove existence by contradiction (cube exclusion, Mendel-Naor port graphs,
+  tagged-permutation gates, trace compression, Williams-style diagonalization). Intricate, novel, unverified.
+- 797 and 287 are NOT independent: both are downstream of this single existence theorem.
+- Lean (SpectralFlatLaw.lean) formalizes only the CONDITIONAL flat law (Part I), not the existence (Parts II-III).
+- No concrete error found; recorded as context: one unverified hinge, equivalent to refuting omega=2, under
+  multiple claimed famous-problem resolutions; only the conditional part is formalized.
