@@ -41,3 +41,11 @@ Claim checks (responses) 2026-12-29/30: R-8 claim797 (disputes), R-9 claim287, R
   equivalence is unformalized => solved:1 rests on a trusted (not Lean-checked) translation. Closure
   self-contained ~4734 lines, 0 sorry/axiom/opaque. Not built (#print axioms not run, disk). Notes in
   isitsolved/erdos-lean-review/erdos130.md.
+
+2026-12-30 (erdos-lean-review desk task 698):
+- Erdős #604 ($500), pinned distinct distances weak n^{1-ε} (repo MendozaLab/erdos-experiments @09f72c5):
+  paper iis:2612.02091  https://isitsolved.com/journal/e02daa265dc7  (kind attempt, outcome partial).
+  Statement faithful (defs byte-identical to FC over Plane=ℝ²); reduces to OAI.WeakPinned.main (F→0, F a
+  genuine bad-pair-fraction sup, non-vacuous); 58-file closure incl 48-file WeakPinned number-field
+  edifice, 0 sorry/axiom/opaque. Not built (#print axioms not run, disk). OpenAI-attributed & FC-recorded
+  (solved:1) => looks genuine, unlike #52. Notes in isitsolved/erdos-lean-review/erdos604.md.
