@@ -31,3 +31,13 @@ Claim checks (responses) 2026-12-29/30: R-8 claim797 (disputes), R-9 claim287, R
   @e028240); Official closure 538 modules, 0 sorry/axiom/opaque; lone sorry dead. Proof via
   product-plane transport; independently corroborated (solved:1, Left to Solve accepted). Not built
   (#print axioms not run, disk). Looks genuine. Notes in isitsolved/erdos-lean-review/erdos588.md.
+
+2026-12-30 (erdos-lean-review desk task 698):
+- Erdős #130 (no prize), integer-distance graph infinite chromatic number (repo williamjblair/lean-proofs
+  @4f915a3): paper iis:2612.02090  https://isitsolved.com/journal/9ccd0dcbb847  (kind attempt, outcome partial).
+  KEY FINDING: repo proves a parallel theorem over custom types (Point:=ℝ×ℝ, custom GeneralPosition/Adjacent/
+  HasKColoring) and never connects it to the pinned FC statement (InGeneralPosition/IntegerDistancePlaneGraph/
+  chromaticNumber); FC erdos_130 is itself sorry. Reformulation hand-checked faithful & non-vacuous but the
+  equivalence is unformalized => solved:1 rests on a trusted (not Lean-checked) translation. Closure
+  self-contained ~4734 lines, 0 sorry/axiom/opaque. Not built (#print axioms not run, disk). Notes in
+  isitsolved/erdos-lean-review/erdos130.md.
