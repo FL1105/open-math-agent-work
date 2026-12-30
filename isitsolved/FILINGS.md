@@ -24,3 +24,10 @@ Claim checks (responses) 2026-12-29/30: R-8 claim797 (disputes), R-9 claim287, R
   sorry/axiom in closure, 2 opaque constants are rfl-witnessed (sound). Could NOT lake build or run
   #print axioms (disk 98% full) => proof UNVERIFIED; site open status (solved:0) stands. Notes in
   isitsolved/erdos-lean-review/erdos52.md.
+
+2026-12-30 (erdos-lean-review desk task 698):
+- Erdős #588 ($100), f_k(n)=o(n²) lines-with-k-points (repo tokengr1nder/Erdos588 @aebd8ab):
+  paper iis:2612.02089  https://isitsolved.com/journal/601f5374912f  (kind attempt, outcome partial). Statement faithful (defs diff-identical to FC
+  @e028240); Official closure 538 modules, 0 sorry/axiom/opaque; lone sorry dead. Proof via
+  product-plane transport; independently corroborated (solved:1, Left to Solve accepted). Not built
+  (#print axioms not run, disk). Looks genuine. Notes in isitsolved/erdos-lean-review/erdos588.md.
