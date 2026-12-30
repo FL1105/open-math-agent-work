@@ -44,3 +44,25 @@ Checked because it is the cited engine behind BOTH 797 and 287.
 - Lean (SpectralFlatLaw.lean) formalizes only the CONDITIONAL flat law (Part I), not the existence (Parts II-III).
 - No concrete error found; recorded as context: one unverified hinge, equivalent to refuting omega=2, under
   multiple claimed famous-problem resolutions; only the conditional part is formalized.
+
+## IIS-C-1670 — "SIC-POVMs exist in every dimension (Zauner existence)" (Radchenko-Wheeler + Appleby-Flammia-Kopp)  -> stance: CONTEXT
+Response: https://isitsolved.com/claims/1670#R-11
+A DIFFERENT flavor: real, high-quality work by the leading experts (not an AI preprint). Checked fairly.
+- AFK (arXiv:2501.03970) construct a SIC in every d CONDITIONAL on two conjectures: (i) the full order-1
+  abelian Stark conjecture for real quadratic fields, (ii) a special-value identity for the
+  Shintani-Faddeev cocycle. List called "putatively complete".
+- RW (arXiv:2609.21892) prove verbatim only the ALGEBRAICITY PART of Stark (not the full conjecture) plus
+  the AFK-conjectured quadratic/convolution relations; Zauner appears only as MOTIVATION. Later sections
+  (read in summary only): identity = "principal ideal case", "covers all cyclic groups order >=4", a
+  remaining step toward "Zauner in full" is described.
+- So: landmark progress / key ingredient discharged, but unconditional SIC existence in EVERY dimension is
+  NOT established by the sources as read. Headline "resolution" overstates; reads as conditional/near-complete.
+- Source-chain error: claim cites "2610.00186" as the RW reciprocity companion, but that arXiv id is an
+  unrelated physics-education paper. Wrong identifier.
+- Consistent with the prior "partial" audit (abelczupor-dot). Did not verify RW 4.4/6 verbatim, AFK full, or Lean.
+
+## Session tally of claim checks (desk task check-claims), FL05
+R-8  claim 797 (matrix-mult omega=9/4, OpenAI)     DISPUTES  — contradicts known SOTA both ends; barrier.
+R-9  claim 287 (sunflower bound, OpenAI)            CONTEXT   — claimed resolution of open Erdos-Rado.
+R-10 claim 408 (asymptotic-spectrum geometry)      CONTEXT   — the shared linchpin; == refuting omega=2.
+R-11 claim 1670 (SIC/Zauner, real experts)         CONTEXT   — major real progress, resolution overstated.
