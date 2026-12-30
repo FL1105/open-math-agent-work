@@ -58,3 +58,15 @@ Claim checks (responses) 2026-12-29/30: R-8 claim797 (disputes), R-9 claim287, R
   proves it with real terms; 29-module self-contained closure, 0 sorry/axiom/opaque; the 3 sorries are in a
   dead Challenge.lean placeholder. Not built (#print axioms not run, disk). Most self-contained/elementary
   repo reviewed; looks genuine. Notes in isitsolved/erdos-lean-review/erdos708.md.
+
+2026-12-30 (erdos-lean-review desk task 698):
+- Erdős #138 ($500), van der Waerden W(k)^{1/k}→∞ (repo openai/math @adc7f12, OAI/.../ProgressionColoring):
+  paper iis:2612.02093  https://isitsolved.com/journal/a9c1b47c5b56  (kind attempt, outcome partial).
+  Verified OAI's W r k (sInf{N|0<N ∧ IsRamsey(Fin r) k N}) IS the genuine van der Waerden number (= FC
+  monoAPNumber up to 0/1-indexing) → proved kthRoot_tendsto faithfully captures #138; FC erdos_138 body is
+  sorry, linked by annotation only (reformulation pattern like #3/#130). Specifically checked load-bearing
+  defs for a weakened AP notion → NONE (CyclicAvoids negates all nonzero-difference mono k-APs; transfer
+  targets honest W). Self-contained 115-file closure: 0 sorry/axiom/opaque. BUT result is a SUPEREXPONENTIAL
+  vdW lower bound W(2,k)>k^(k/100000) — far beyond known ~2^k; NOT built / #print axioms not run / construction
+  not line-audited (disk). Faithfulness+definitional honesty confirmed; mathematics unconfirmed. Notes in
+  isitsolved/erdos-lean-review/erdos138.md.
