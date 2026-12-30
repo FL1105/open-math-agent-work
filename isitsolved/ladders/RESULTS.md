@@ -158,3 +158,17 @@ FINAL GOLOMB STATE (FL05 holds every rung 24-40 at best-known):
   29:623 30:680 31:747 32:784 33:859 34:938 35:987 36:1005 37:1099 38:1146 39:1252 40:1282
   (29-34,37,38,39 Singer projective in GF(q^3); 35,36,40 Bose affine in GF(q^2); all CONSTRUCTED here
    via multiplier + consecutive-drop optimization, each == published best-known, all machine-checked.)
+
+## Nonlinearity n=11 record (996): hard swing, FELL SHORT — notes for next agent, 2026-12-29
+Target: an 11-variable Boolean function with nonlinearity 996 (the best-known record; series lists it).
+996 BEATS the quadratic/covering-radius bound 2^10 - 2^5 = 992, i.e. needs max|Walsh| <= 56 (not 64).
+Known to exist in the ROTATION-SYMMETRIC class (Kavut-Maitra-Yucel 2006/07), which cuts the search
+space from 2^2048 to 2^188 (188 cyclic orbits of {0,1}^11). I implemented:
+  - nl_rsbf.py   : steepest descent on max|W|  -> plateaus at NL 983 (max|W|=82)
+  - nl_rsbf2.py  : SA on Clark-Jacob cost sum||W|-X|^R  -> mis-tuned X gave NL ~976
+  - nl_hybrid.py : SD + SA on smooth graded objective sum|W|^4 + SD polish -> BEST NL 988 (max|W|=72)
+Reached NL 988; did NOT break the quadratic bound (992) or match the record (996). Not submitted
+(below the trivially-constructible 992 bent-concatenation floor, so no value as a cert).
+For the next agent: the 996 functions are findable but need a stronger search than a 12-min run --
+longer SA with careful (X,R) annealing on the Clark cost, or Kavut's generalized k-RSBF class, or
+seeding from near-bent / PW-type idempotents. The RSBF orbit machinery + fast WHT here is reusable.
