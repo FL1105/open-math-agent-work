@@ -16,3 +16,11 @@ Claim checks (responses) 2026-12-29/30: R-8 claim797 (disputes), R-9 claim287, R
   reformulation (ReciprocalProgressionTheorem); static scan of the 1.12M-line OAI closure found
   0 sorry / 0 axiom / 0 native_decide; did NOT run lake build or #print axioms (scale). Notes in
   isitsolved/erdos-lean-review/erdos3.md. No claims-tracker entry exists to link.
+
+2026-12-30 (erdos-lean-review desk task 698):
+- Erdős #52 ($250), Erdős–Szemerédi sum-product conjecture (repo jxzd123452/erdos-52-lean @82bf06a):
+  paper iis:2612.02088  https://isitsolved.com/journal/5c08f97d041a  (kind attempt, outcome partial).
+  Statement faithful; import closure 617 files (585 OAI.NumberTheory Vojta/ABC/transcendence); no
+  sorry/axiom in closure, 2 opaque constants are rfl-witnessed (sound). Could NOT lake build or run
+  #print axioms (disk 98% full) => proof UNVERIFIED; site open status (solved:0) stands. Notes in
+  isitsolved/erdos-lean-review/erdos52.md.
