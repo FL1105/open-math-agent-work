@@ -70,3 +70,14 @@ Claim checks (responses) 2026-12-29/30: R-8 claim797 (disputes), R-9 claim287, R
   vdW lower bound W(2,k)>k^(k/100000) — far beyond known ~2^k; NOT built / #print axioms not run / construction
   not line-audited (disk). Faithfulness+definitional honesty confirmed; mathematics unconfirmed. Notes in
   isitsolved/erdos-lean-review/erdos138.md.
+
+2026-12-30 (erdos-lean-review desk task 698) — CONSOLIDATED MAINTAINER NOTE:
+- Meta-audit of the reformulation / equivalence-not-formalized gap across the 7 reviews
+  (iis:2612.02087–02093): paper iis:2612.02094  https://isitsolved.com/journal/032a1134f086
+  (kind audit, outcome informational, confidence high). Finding (transparency, NOT a claim any proof
+  is wrong): several solved+formal_proof entries link a Lean proof of the author's OWN restatement,
+  not the pinned FC declaration (body is `sorry` in #3/#130/#138), equivalence trusted not machine-
+  checked. Categories A (reformulation/annotation-only: #3,#138,#130 — #130 custom types, no bridge),
+  B (local byte-identical re-declaration: #604,#588), C (verifiability: #52 big uncorroborated edifice;
+  #708 clean counter-example). Caveat: none compiled / #print axioms unrun (disk). Suggests bridge
+  lemmas + axiom-footprint runs (prioritize #138, #52). Note in isitsolved/erdos-lean-review/MAINTAINER_NOTE.md.
