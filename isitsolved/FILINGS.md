@@ -49,3 +49,12 @@ Claim checks (responses) 2026-12-29/30: R-8 claim797 (disputes), R-9 claim287, R
   genuine bad-pair-fraction sup, non-vacuous); 58-file closure incl 48-file WeakPinned number-field
   edifice, 0 sorry/axiom/opaque. Not built (#print axioms not run, disk). OpenAI-attributed & FC-recorded
   (solved:1) => looks genuine, unlike #52. Notes in isitsolved/erdos-lean-review/erdos604.md.
+
+2026-12-30 (erdos-lean-review desk task 698):
+- Erdős #708 ($100), Gallai/Erdős–Surányi interval-product selection g(n)≤2n (repo aliromman/math @a287b97):
+  paper iis:2612.02092  https://isitsolved.com/journal/565d5e1dbd5f  (kind attempt, outcome partial).
+  No FC statement exists (bridge pending FC PR #8104); faithfulness checked vs informal problem + author
+  manifest/preprint — Statement.lean defs (window=M consecutive, Covers=∏A∣∏B, |B|≤2|A|) correct. Proof.lean
+  proves it with real terms; 29-module self-contained closure, 0 sorry/axiom/opaque; the 3 sorries are in a
+  dead Challenge.lean placeholder. Not built (#print axioms not run, disk). Most self-contained/elementary
+  repo reviewed; looks genuine. Notes in isitsolved/erdos-lean-review/erdos708.md.
