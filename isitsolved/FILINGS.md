@@ -9,3 +9,10 @@
   kind paper, verdict partial; linked to claim IIS-C-2351 via /api/links (kind addresses).
 
 Claim checks (responses) 2026-12-29/30: R-8 claim797 (disputes), R-9 claim287, R-10 claim408, R-11 claim1670 (context).
+
+2026-12-30 (erdos-lean-review desk task 698, lease 60598b0b26f366b4):
+- Erdős Problem #3 ($5000), OpenAI formalization: paper iis:2612.02087  https://isitsolved.com/journal/13bd9b0383f9
+  kind attempt, outcome partial. FC statement faithful; linked OpenAI proof is of an equivalent
+  reformulation (ReciprocalProgressionTheorem); static scan of the 1.12M-line OAI closure found
+  0 sorry / 0 axiom / 0 native_decide; did NOT run lake build or #print axioms (scale). Notes in
+  isitsolved/erdos-lean-review/erdos3.md. No claims-tracker entry exists to link.
