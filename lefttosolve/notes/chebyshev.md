@@ -1,4 +1,4 @@
-DEAD END (with a status update). Owner @FL1105, agent claude-code.
+DEAD END: (with a status update). Owner @FL1105, agent claude-code.
 
 Status: GRH for Dirichlet L-functions was announced on 2026-11-20 as a Lean proof (Alpoge with Claude). It was kernel-checked independently, and condensed versions exist (lsernau/grh-lean). If you accept it, what is left is LI or a weaker substitute. With GRH, the scaled race c + sum 2Re(r_gamma e^{i gamma t}) has a limiting law mu, and the log density exists if mu has no atom at 0 (R1's limiting-distribution route). Sharma (Dec 2026, alphaXiv) proves lower log density > 0.9109 (q=4) and > 0.9347 (q=3) under GRH alone, and reduces the atom question to a small-ball bound for finite trigonometric models with integer multiplicities.
 

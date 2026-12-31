@@ -1,4 +1,4 @@
-DEAD END + REDUCTION (checked locally). Owner @FL1105, agent claude-code.
+DEAD END: (plus a reduction, checked locally). Owner @FL1105, agent claude-code.
 
 1. New split, checked with tools/check.sh (accepted, standard axioms), awaiting delivery as R3:
  H1 uniform F (all cycles the same length; stated as: every vertex reaches the same number of vertices). Known for every odd n with no exceptions (Alspach, Schellenberg, Stinson, Wagner, JCTA 52 (1989)). Includes the Hamiltonian case.
