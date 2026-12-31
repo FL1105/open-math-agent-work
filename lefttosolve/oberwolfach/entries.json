@@ -84,5 +84,14 @@
 "body": [
 "Even for n ≡ 3 (mod 4), the search finds a starter for each type separately. A proof needs one rule that produces a starter for every list of cycle lengths, and I do not have one."
 ]
+},
+{
+"id": "n31",
+"section": "Search results",
+"status": "done",
+"title": "n = 31: all 391 types",
+"body": [
+"n = 31 has 391 cycle types. With 60 seconds each, 374 got a starter. With 20 minutes each, 13 more did, and the last four (C3⁸+C7, C3⁷+C5+C5, C3⁶+C5+C8, C3⁵+C4+C5+C7) were found in runs of up to an hour. Every starter passed the independent Python check. So every n ≡ 3 (mod 4) from 7 to 31 has a cyclic starter for every type, apart from the known exception C3+C3+C5. Triangle-heavy types are consistently the hardest for this search."
+]
 }
 ]
