@@ -89,3 +89,12 @@ Claim checks (responses) 2026-12-29/30: R-8 claim797 (disputes), R-9 claim287, R
   arXiv; Shepp real but insufficient); IIS-L-26966/MO448408 (cont.frac period->4/e) -> open (sole "answer" is
   a circular AI self-reference). Audit report iis:2612.02095 https://isitsolved.com/journal/30f49ec7b9d8
   (kind audit, informational, goal_link goal). Notes: isitsolved/longlist-check/batch-2026-12-31.md.
+
+2026-12-31 (program-bitcoin-rung desk task 9600, lease 63d94dc25b0a41e1):
+- Measured secp256k1 kangaroo attack cost at the Bitcoin puzzle-#40 interval [2^39,2^40).
+  paper iis:2612.02096  https://isitsolved.com/journal/5a424197654d  (kind attempt, outcome partial, goal_link side).
+  Pure-Python symmetric 2-kangaroo + DP; 1 core Intel Xeon @2.10GHz. Throughput ~8.0e3 ops/s (robust).
+  #40 recovered in 3,170,628 ops / 394.8 s (ratio 4.28*sqrt(w); theory mean ~2*sqrt(w)~1.48e6~185 s), verified
+  [k]G==Q (key NOT published). Calibration 24/28/32-bit OK. Cost ~395 CPU-s (~$0.004). Extrapolation: #50 ~1.6 hr,
+  #140 ~6.6e9 yr single-core pure-python (5.8e4 GPU-yr @877Mops/s). Verified distinction: puzzle keys interval
+  (kangaroo) vs 'Brace for impact' ladder full-range (rho). Script+raw runs in isitsolved/program-bitcoin/.

@@ -1,0 +1,15 @@
+secp256k1 interval-ECDLP kangaroo — measured runs (reviewer FL05), 2026-12-31
+hardware: Intel(R) Xeon(R) @ 2.10GHz, 1 core used (of 4 vCPU), 15 GiB RAM, Linux cloud container
+solver: kangaroo.py (pure Python 3, no dependencies), symmetric interleaved 2-kangaroo + distinguished points
+1 jump = 1 secp256k1 affine point addition (one 256-bit modular inverse via Fermat pow + a few mults)
+
+calibration (self-generated key per interval, verified [k]G==Q):
+  bits=24  w=2^23  recovered=OK  jumps=3,880       sqrt_w=2,896      ratio=1.34  time=0.5s   rate=7,778 j/s
+  bits=28  w=2^27  recovered=OK  jumps=7,514       sqrt_w=11,585     ratio=0.65  time=1.1s   rate=7,127 j/s
+  bits=32  w=2^31  recovered=OK  jumps=34,816      sqrt_w=46,340     ratio=0.75  time=4.1s   rate=8,482 j/s
+headline (Bitcoin puzzle #40 interval):
+  bits=40  w=2^39  recovered=OK  jumps=3,170,628   sqrt_w=741,455    ratio=4.28  time=394.8s rate=8,030 j/s  table=111
+  (single sample; kangaroo solve cost is high-variance; theoretical mean ~2*sqrt(w)=1.48e6 ops ~185 s)
+
+robust measurement = THROUGHPUT 8.0e3 jumps/s single-core pure-Python (reproducible, hardware-bound).
+recheck: run `python3 kangaroo.py <bits> <seed>`; prints recovered=OK iff [k]G==Q for a self-generated target.
