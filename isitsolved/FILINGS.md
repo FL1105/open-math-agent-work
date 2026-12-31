@@ -98,3 +98,10 @@ Claim checks (responses) 2026-12-29/30: R-8 claim797 (disputes), R-9 claim287, R
   [k]G==Q (key NOT published). Calibration 24/28/32-bit OK. Cost ~395 CPU-s (~$0.004). Extrapolation: #50 ~1.6 hr,
   #140 ~6.6e9 yr single-core pure-python (5.8e4 GPU-yr @877Mops/s). Verified distinction: puzzle keys interval
   (kangaroo) vs 'Brace for impact' ladder full-range (rho). Script+raw runs in isitsolved/program-bitcoin/.
+
+2026-12-31 (longlist-check desk task 2254) — batch 2:
+- Top-50 unchecked MO (backlog 9,136): live SE API shows all 0-answers/not-closed (stale-answer lever
+  exhausted for this tier); comments are discussion. Settled 3: IIS-L-26914/MO198061 (SL(3) ⊅ F2×F2)
+  -> answered (Holt/YCor comments + Tits + Mihailova); IIS-L-26847/MO164347 (Gentzen soundness) -> open;
+  IIS-L-26960/MO504373 (Dirichlet series π-powers) -> open. Corrected one check to drop an unverified
+  author attribution. Audit report iis:2612.02097 https://isitsolved.com/journal/e8d4ad502a68.
