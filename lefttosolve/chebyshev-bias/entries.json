@@ -67,7 +67,7 @@
 "densities": true,
 "body": [
 "For each race, the program sieves every prime up to 10¹¹ and adds up the log-length of the stretches where the non-square class leads. Every value is still rising between 10¹⁰ and 10¹¹: q = 4 went from 0.9296 to 0.9349. Rubinstein and Sarnak's conditional values are 0.9990 for q = 3 and 0.9959 for q = 4, and on a log scale the approach is very slow.",
-"Within one modulus the races differ a lot: for q = 7, class 3 leads class 2 only 75% of the time, but leads class 1 91% of the time. That matches Rubinstein and Sarnak's tables, which also predict strong differences between residue classes."
+"Within one modulus the races differ a lot: for q = 7, class 3 leads class 2 only 75% of the time, but leads class 1 91% of the time."
 ]
 },
 {
