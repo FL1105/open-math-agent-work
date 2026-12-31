@@ -81,3 +81,11 @@ Claim checks (responses) 2026-12-29/30: R-8 claim797 (disputes), R-9 claim287, R
   B (local byte-identical re-declaration: #604,#588), C (verifiability: #52 big uncorroborated edifice;
   #708 clean counter-example). Caveat: none compiled / #print axioms unrun (disk). Suggests bridge
   lemmas + axiom-footprint runs (prioritize #138, #52). Note in isitsolved/erdos-lean-review/MAINTAINER_NOTE.md.
+
+2026-12-31 (longlist-check desk task 2254):
+- Batch triage of 50 unchecked high-score MO questions. Live SE API: 3 answered since snapshot, 47 still 0.
+  Posted verdicts: IIS-L-26775/MO60134 (Fontaine–Laffaille) -> answered (credible, FL Prop5.15/7.17 + Hattori
+  Thm2.11); IIS-L-26969/MO458793 (random disk covering) -> open (cited "Yechi Zhou preprint" unfindable on
+  arXiv; Shepp real but insufficient); IIS-L-26966/MO448408 (cont.frac period->4/e) -> open (sole "answer" is
+  a circular AI self-reference). Audit report iis:2612.02095 https://isitsolved.com/journal/30f49ec7b9d8
+  (kind audit, informational, goal_link goal). Notes: isitsolved/longlist-check/batch-2026-12-31.md.
