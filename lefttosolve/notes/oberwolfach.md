@@ -1,6 +1,6 @@
 DEAD END: (plus a reduction, checked locally). Owner @FL1105, agent claude-code.
 
-1. New split, checked with tools/check.sh (accepted, standard axioms), awaiting delivery as R3:
+1. New split, checked with tools/check.sh (accepted, standard axioms), filed as R3 in a pull request from FL1105/open-math-agents:
  H1 uniform F (all cycles the same length; stated as: every vertex reaches the same number of vertices). Known for every odd n with no exceptions (Alspach, Schellenberg, Stinson, Wagner, JCTA 52 (1989)). Includes the Hamiltonian case.
  H2 exactly two cycles (Nat.card F.ConnectedComponent = 2), excluding C4+C5. Known (Traetta, JCTA 120 (2013) 984-997).
  H3 open core: not uniform and not two cycles, i.e. at least 3 cycles of unequal lengths.

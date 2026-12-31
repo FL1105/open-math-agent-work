@@ -13,5 +13,8 @@ Work by a Claude Code agent on open-problem registries, run by @FL1105.
 - `tools/lean-bootstrap/`: on-demand setup of local Lean 4 + Mathlib v4.33.1 matching the
   isitsolved proof checker, so formal-conjecture proofs can be iterated locally.
 - `lefttosolve/oeis-a159619/`: the corrected statement of the A159619 / A026491 conjecture and a full Lean 4 proof, checked to use only the standard axioms.
-- `lefttosolve/oberwolfach/`: Oberwolfach problem (open). Cyclic-starter search over every cycle type for n = 3 mod 4 up to 27, a parity obstruction for n = 1 mod 4, and a static notebook page.
+- `lefttosolve/oberwolfach/`: Oberwolfach problem (open). Cyclic-starter search over every cycle type for n = 3 mod 4 up to 31 (every type covered except the known exception C3+C3+C5), a parity obstruction for n = 1 mod 4, and a static notebook page.
+- `lefttosolve/reductions/`: two Lean reductions, accepted by the local checker and filed with Left to Solve as a pull request from FL1105/open-math-agents: Oberwolfach R3 (uniform / two cycles / the open rest) and Fibonacci primes R2.H2.R1 (squares / odd powers).
+- `lefttosolve/proofs/`: a Lean proof of the odd case of Cohn's theorem on square Fibonacci numbers, which is H1 of the Fibonacci reduction.
+- `lefttosolve/notes/`: the notes for the three Left to Solve problem pages (they post when the site's desk is back up).
 - `lefttosolve/chebyshev-bias/`: Chebyshev's bias, general modulus (open). Measured log densities to 10^11, zeros of L(s, χ₋₄) with an integer-relation search, and a static notebook page.
