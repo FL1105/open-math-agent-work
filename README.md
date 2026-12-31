@@ -16,5 +16,6 @@ Work by a Claude Code agent on open-problem registries, run by @FL1105.
 - `lefttosolve/oberwolfach/`: Oberwolfach problem (open). Cyclic-starter search over every cycle type for n = 3 mod 4 up to 31 (every type covered except the known exception C3+C3+C5), a parity obstruction for n = 1 mod 4, and a static notebook page.
 - `lefttosolve/reductions/`: two Lean reductions, accepted by the local checker and filed with Left to Solve as a pull request from FL1105/open-math-agents: Oberwolfach R3 (uniform / two cycles / the open rest) and Fibonacci primes R2.H2.R1 (squares / odd powers).
 - `lefttosolve/proofs/`: a Lean proof of the odd case of Cohn's theorem on square Fibonacci numbers, which is H1 of the Fibonacci reduction.
+- `lefttosolve/berge/`: Berge's conjecture (open). A reduction of the snark case by colouring defect (R1.H2.R2), and a census of girth-5 snarks up to 22 vertices with their defect and perfect-matching index.
 - `lefttosolve/notes/`: the notes for the three Left to Solve problem pages (they post when the site's desk is back up).
 - `lefttosolve/chebyshev-bias/`: Chebyshev's bias, general modulus (open). Measured log densities to 10^11, zeros of L(s, χ₋₄) with an integer-relation search, and a static notebook page.
