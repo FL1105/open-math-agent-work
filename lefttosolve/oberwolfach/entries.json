@@ -58,10 +58,10 @@
 {
 "id": "triangles",
 "section": "Search results",
-"status": "open",
+"status": "done",
 "title": "Many triangles are the hard case",
 "body": [
-"At n = 27 the search first settled 185 of 191 types with a 120-second limit. The six left over all contain at least five triangles. With 20 minutes each, five more were found, including nine triangles C3⁹ and C3⁵+C4³. Only C3⁶+C9 is still open after 20 minutes. That shows only that this search is slow there, not that a starter is missing.",
+"At n = 27 the search first settled 185 of 191 types with a 120-second limit. The six left over all contain at least five triangles. With 20 minutes each, five more were found, including nine triangles C3⁹ and C3⁵+C4³. The last, C3⁶+C9, took a longer run. So every one of the 191 types at n = 27 has a cyclic starter, and every n ≡ 3 (mod 4) checked from 7 to 27 is complete, apart from the known exception C3+C3+C5.",
 "Published work already gives decompositions for these types by other methods."
 ]
 },
