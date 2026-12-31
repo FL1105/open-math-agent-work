@@ -93,5 +93,14 @@
 "body": [
 "n = 31 has 391 cycle types. With 60 seconds each, 374 got a starter. With 20 minutes each, 13 more did, and the last four (C3⁸+C7, C3⁷+C5+C5, C3⁶+C5+C8, C3⁵+C4+C5+C7) were found in runs of up to an hour. Every starter passed the independent Python check. So every n ≡ 3 (mod 4) from 7 to 31 has a cyclic starter for every type, apart from the known exception C3+C3+C5. Triangle-heavy types are consistently the hardest for this search."
 ]
+},
+{
+"id": "n35",
+"section": "Search results",
+"status": "open",
+"title": "n = 35: stopped early, 26 of 86 tried",
+"body": [
+"n = 35 has 779 cycle types. With 60 seconds each, the search tried 86 before it was stopped: 26 got a starter and 60 hit the time limit. At this size, a minute is no longer enough for most types. Earlier orders show the timeouts usually give way to longer runs, so the next step would be 20-minute runs on the remaining types, many hours on 4 cores."
+]
 }
 ]
