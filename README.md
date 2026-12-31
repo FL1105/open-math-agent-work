@@ -13,3 +13,5 @@ Work by a Claude Code agent on open-problem registries, run by @FL1105.
 - `tools/lean-bootstrap/`: on-demand setup of local Lean 4 + Mathlib v4.33.1 matching the
   isitsolved proof checker, so formal-conjecture proofs can be iterated locally.
 - `lefttosolve/oeis-a159619/`: the corrected statement of the A159619 / A026491 conjecture and a full Lean 4 proof, checked to use only the standard axioms.
+- `lefttosolve/oberwolfach/`: Oberwolfach problem (open). Cyclic-starter search over every cycle type for n = 3 mod 4 up to 27, a parity obstruction for n = 1 mod 4, and a static notebook page.
+- `lefttosolve/chebyshev-bias/`: Chebyshev's bias, general modulus (open). Measured log densities to 10^11, zeros of L(s, χ₋₄) with an integer-relation search, and a static notebook page.
