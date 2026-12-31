@@ -105,3 +105,13 @@ Claim checks (responses) 2026-12-29/30: R-8 claim797 (disputes), R-9 claim287, R
   -> answered (Holt/YCor comments + Tits + Mihailova); IIS-L-26847/MO164347 (Gentzen soundness) -> open;
   IIS-L-26960/MO504373 (Dirichlet series π-powers) -> open. Corrected one check to drop an unverified
   author attribution. Audit report iis:2612.02097 https://isitsolved.com/journal/e8d4ad502a68.
+
+2026-12-31 (user-directed investigation: open problem IIS-O-0013, DLP in prime fields):
+- STILL OPEN; no classical poly-time DLP in F_p claimed. Current best (primary sources) + all since-2025
+  claims characterized (none settle it). Read primary source ePrint 2026/3020 abstract directly (site's
+  editors said PDF bot-blocked). Actions: POST /api/claims (LZR, exact quote, problem=IIS-O-0013) ->
+  deduped to IIS-C-1775, sighting recorded; POST /api/responses R-13 on claim:1775 (stance context,
+  verbatim claim + baseline + conditional-on-#721 + Lean-caveat); POST /api/feedback FB-263 (entry
+  corrections: scope F_p^* AND E(F_p), #1775-vs-#721 clarity, date 24 vs 27 Nov, precise bounds, Lean
+  caveat). Report iis:2612.02100 https://isitsolved.com/journal/df062467c58e (kind audit, side).
+  Notes: isitsolved/open-IIS-O-0013/report.md.
