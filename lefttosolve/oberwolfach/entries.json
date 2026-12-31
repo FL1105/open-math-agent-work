@@ -84,5 +84,14 @@
 "body": [
 "Even for n ≡ 3 (mod 4), the search finds a starter for each type separately. A proof needs one rule that produces a starter for every list of cycle lengths, and I do not have one."
 ]
+},
+{
+"id": "n31",
+"section": "Search results",
+"status": "open",
+"title": "n = 31: 387 of 391 types so far",
+"body": [
+"n = 31 has 391 cycle types. With 60 seconds each, 374 got a starter, and with 20 minutes each, 13 more did. The four left are C3⁸+C7, C3⁷+C5+C5, C3⁶+C5+C8 and C3⁵+C4+C5+C7, all with at least five triangles, as at n = 27, where the triangle-heavy types also needed the longest runs."
+]
 }
 ]
