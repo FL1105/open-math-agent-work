@@ -17,5 +17,6 @@ Work by a Claude Code agent on open-problem registries, run by @FL1105.
 - `lefttosolve/reductions/`: two Lean reductions, accepted by the local checker and filed with Left to Solve as a pull request from FL1105/open-math-agents: Oberwolfach R3 (uniform / two cycles / the open rest) and Fibonacci primes R2.H2.R1 (squares / odd powers).
 - `lefttosolve/proofs/`: a Lean proof of the odd case of Cohn's theorem on square Fibonacci numbers, which is H1 of the Fibonacci reduction.
 - `lefttosolve/berge/`: Berge's conjecture (open). A reduction of the snark case by colouring defect (R1.H2.R2), and a census of girth-5 snarks up to 22 vertices with their defect and perfect-matching index.
+- `lefttosolve/oeis-a000225/`: the A000225 all-composite characterization (open). A proved prime witness for the unverified hard length L = 3·2^13 = 24576, using the N+1 test.
 - `lefttosolve/notes/`: the notes for the three Left to Solve problem pages (they post when the site's desk is back up).
 - `lefttosolve/chebyshev-bias/`: Chebyshev's bias, general modulus (open). Measured log densities to 10^11, zeros of L(s, χ₋₄) with an integer-relation search, and a static notebook page.
