@@ -18,3 +18,9 @@ for `s = 14`).
 - `prove.py`: a **deterministic proof** by the N+1 test (Brillhart–Lehmer–Selfridge 1975, Thm 15). Here `N + 1 = 2^j · (odd)` and `2^j > √N + 1`, because `j > L/2`. So one Lucas sequence with `(D/N) = -1`, `N | U_{N+1}` and `gcd(U_{(N+1)/2}, N) = 1` proves `N` prime. Both witnesses are proved prime with `P = 1`, `Q = -3`. Controls at `L = 384`: the known prime `(195, 323)` is proved, and the composite `(200, 328)` is not.
 
 So `AllComposite 24575` is false, as the conjecture predicts. Any witness with its lower zero above `L/2` can be proved prime in the same way, in seconds.
+
+## Started, not finished: L = 3·2^15 = 98304
+
+`search_hi.py 15 s15.log` searches only witnesses the N+1 test can prove (`k = j + D`, `L/2 + 1 < j < L - D`, which leaves 16,384 candidates). At this size each Fermat test takes about 48 s with gmpy2, so a full scan is about 4-5 hours on 4 cores. It was stopped during the sieve. It can be resumed: rerun the same command with the same log file.
+
+Idea not pursued: proving in Lean an N+1 (Lucas-sequence) primality theorem would let witnesses with `j > L/2` be kernel-checked with no factoring. The existing `m ≤ 128` proof instead uses Lucas's N-1 test with a full factorization, which does not scale beyond a few hundred bits.
