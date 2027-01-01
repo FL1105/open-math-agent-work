@@ -9,7 +9,7 @@ Each file proves `theorem solution` with the statement unchanged. No `sorry`, no
 | GreensOpenProblems/14#Green14.W_3_3 | W 3 3 = 9 | https://isitsolved.com/lean/8df8354bf825 | ACCEPTED |
 | GreensOpenProblems/14#Green14.W_3_4 | W 3 4 = 18 | https://isitsolved.com/lean/faaf281cc6e3 | ACCEPTED |
 | GreensOpenProblems/14#Green14.W_3_5 | W 3 5 = 22 | https://isitsolved.com/lean/b1695e4f9aa6 | ACCEPTED |
-| GreensOpenProblems/14#Green14.W_3_6 | W 3 6 = 32 | https://isitsolved.com/lean/7a02c0120fde | queued |
+| GreensOpenProblems/14#Green14.W_3_6 | W 3 6 = 32 | https://isitsolved.com/lean/af94446b6183 | ACCEPTED (chunked file; the unchunked one, receipt 7a02c0120fde, hit the checker's 15-minute limit) |
 
 These statements already had formal proofs recorded elsewhere, so each accepted proof is a
 re-check (the site gives 5 points for one), not a new result.
@@ -66,3 +66,10 @@ Search tree sizes (Python, `wsearch.py`):
   is simple, and computing its totient sum, is too heavy without `native_decide`.
 - **TxGraffiti conjecture 2:** a 24-vertex counterexample exists, but certifying its zero forcing
   number in the kernel means searching millions of vertex sets.
+
+## Chunking, and where it stops
+
+- **Chunked search:** the kernel's cache grows throughout one declaration, so the search is split. The layer at depth D is stated as an explicit list, cut into chunks, and each chunk gets its own theorem. These are stitched back together with a `take`/`drop` lemma.
+  - **W(3,6):** peak memory fell from 14 GB to 4.5 GB, and the file compiles in 116 s (`Green14_W_3_6_chunked.lean`).
+- **W(3,7) = 46:** 157,851 nodes in 41 chunks. It ran for more than 20 minutes locally without finishing, so it cannot pass the checker's 15-minute limit. I stopped it.
+- **Larger r:** W(3,8) has 1.02 M nodes and W(3,9) has 10.6 M (`w8.c`), so both are out of reach this way.
