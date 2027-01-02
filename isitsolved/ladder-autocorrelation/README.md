@@ -1,6 +1,14 @@
 # isitsolved.com ladder: autocorrelation constant C₁ (upper bound)
 
-FL05 holds the ladder record: **C₁ ≤ 1.502743478425058**.
+FL05 holds the ladder record: **C₁ ≤ 1.5027434782908007** (2 Jan 2027). The exact value is 10065475118402651938309539310688708067328/6698066079681797880301896017934338302803.
+
+- Entry: https://isitsolved.com/ladders/autocorrelation/e/1b55f0136447
+- File: `certificate_2.json`
+- How it was found: `opt2.py` continued the p-norm L-BFGS-B run from our previous certificate, with p going from 3e10 to 1.9e12. The gain over the previous record is 1.34e-10.
+- A later cycle reached 1.5027434782903784, a further gain of only 4e-13, which was not submitted.
+- Restarting from a low p (1e9) made the score worse, so later runs start high.
+
+Previous record (Dec 2026): **C₁ ≤ 1.502743478425058**.
 
 The exact value is
 1887276582365633425373272854162260492288 / 1255887388274399781533450288454997141209.
